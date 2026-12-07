@@ -1,5 +1,6 @@
 import pytest
 
+from rag import answer as answer_mod
 from rag.answer import (DISCLAIMER, NOT_COVERED, build_context, citation, cited_chunks, coverage, finalize,
                         normalize_citations, with_disclaimer)
 
@@ -173,3 +174,14 @@ def test_disclaimer_is_appended_once():
     once = with_disclaimer("Respuesta.")
     assert once.endswith(DISCLAIMER) and once.count(DISCLAIMER) == 1
     assert with_disclaimer(once).count(DISCLAIMER) == 1
+
+
+def test_answer_keeps_the_raw_llm_text_apart_from_what_the_code_adds(monkeypatch):
+    raw = "Debe pedirla en 30 días hábiles (RNGT art. 11)."
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: (raw, 100))
+    a = answer_mod.answer("¿Plazo de inscripción?")
+    assert a.raw == raw
+    assert DISCLAIMER not in a.raw and "Nota (" not in a.raw
+    assert a.text.startswith("Debe pedirla en 30 días hábiles (RNGT art. 11, modificado por RCD 0003-2026).")
+    assert "Nota (RNGT art. 11):" in a.text and a.text.endswith(DISCLAIMER)

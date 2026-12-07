@@ -226,6 +226,7 @@ def warmup(rerank: bool = True) -> None:
 class Answer:
     question: str
     text: str                 # exact citations + notes of cited chunks + disclaimer
+    raw: str                  # the LLM output as generated, before finalize() (for the eval: model vs code)
     coverage: str             # none | partial | full
     retrieved: list[dict]     # chunks given to the LLM, with "label", "citation", "cited"
     t_search: float
@@ -246,4 +247,4 @@ def answer(question: str, rerank: bool = True, k: int = TOP_K) -> Answer:
     cited_ids = {c["chunk_id"] for c in cited}
     for label, c in zip(LABELS, chunks):
         c.update(label=label, citation=citation(c), cited=c["chunk_id"] in cited_ids)
-    return Answer(question, text, coverage(raw), chunks, t_search, t_generate, tokens)
+    return Answer(question, text, raw, coverage(raw), chunks, t_search, t_generate, tokens)
