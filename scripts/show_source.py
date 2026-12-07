@@ -102,6 +102,9 @@ def main() -> None:
     if args.eval:
         question, eval_sources = eval_refs(args.eval)
         print(f"eval #{args.eval}: {question}\n")
+        if not eval_sources and not refs:
+            print("no expected sources for this row (e.g. out_of_scope)")
+            return
         refs += eval_sources
     if not refs:
         p.error("give at least one reference or --eval ID")
