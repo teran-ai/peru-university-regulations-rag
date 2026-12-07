@@ -143,7 +143,8 @@ def test_rcd_nested_rngt_articles_and_own_articles():
         "RCD 0003-2026 art. 4",
     ]
     rngt9 = units[3]
-    assert rngt9.note == "in force within max 60 business days from 2026-01-17 (RCD 0003-2026 art. 3)"
+    assert rngt9.note == RCD_0003_2026.article_notes["RNGT art. 9"]
+    assert "already in force" in rngt9.note
     assert units[2].note == ""
 
 

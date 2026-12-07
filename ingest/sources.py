@@ -95,8 +95,10 @@ RCD_0003_2026 = DocSpec(
     ),
     end_marker=re.compile(r"^Regístrese y publíquese"),   # closing formula and signature
     article_notes={
-        "RNGT art. 9": "in force within max 60 business days from 2026-01-17 (RCD 0003-2026 art. 3)",
-        "RNGT art. 11": "in force within max 60 business days from 2026-01-17 (RCD 0003-2026 art. 3)",
+        "RNGT art. 9": ("Amendment took effect within max 60 business days counted from 2026-01-17 "
+                         "(RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force."),
+        "RNGT art. 11": ("Amendment took effect within max 60 business days counted from 2026-01-17 "
+                         "(RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force."),
     },
 )
 

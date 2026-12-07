@@ -25,6 +25,7 @@ The PDFs live in `data/` and are **not versioned** (`data/*.pdf` is in `.gitigno
   Ley 30220 first final disposition (Ley 31520, art. 3). RENATI arts. 17–18 are not printed in the integrated
   text: their chunks are built from the note "Capítulo eliminado al haberse derogado sus dos únicos artículos".
 - **RCD 0003-2026** quotes the RNGT articles it amends: they are indexed as `RNGT art. N (amended by RCD
-  0003-2026 art. 1)`. RNGT arts. 9 and 11 carry the note "in force within max 60 business days from 2026-01-17
-  (RCD 0003-2026 art. 3)".
+  0003-2026 art. 1)`. RNGT arts. 9 and 11 carry the note "Amendment took effect within max 60 business days
+  counted from 2026-01-17 (RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force." The date
+  is resolved in the note so the LLM never computes it.
 - **Ley 30220** includes articles 42-A, 65-A, 96-A, 96-B and 96-C, added by later laws.
