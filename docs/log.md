@@ -41,3 +41,10 @@
   (`docs/notes/`) en español; código, tests y commits siguen en inglés. Regla actualizada en `CLAUDE.md`.
 - **Hecho:** se tradujeron `docs/log.md` y `docs/sources.md`; nuevo `docs/notes/playbook.md`, escrito desde cero con lo
   aprendido en este repo.
+
+## 2026-12-07 · Fix de ingesta: título de capítulo partido por el corte de columnas
+
+- **Causa:** la línea "EN EL RECOLECTOR DIGITAL RENATI (*)" (RENATI, cap. VIII) no cruza el centro con ninguna palabra, se partió en columnas: "DIGITAL RENATI (*)" cayó en el art. 20 y "EN EL RECOLECTOR" se repitió en la ruta.
+- **Regla:** una línea es de ancho completo si el espacio en el centro es < 8 pt (aquí 4,5 pt); el canal entre columnas mide ≥ 11,3 pt (RENATI) y ≥ 16,9 pt (Ley).
+- **Chequeo nuevo** en `report_chunks.py` (sección 5): texto de títulos en el cuerpo de artículos y texto repetido en la ruta; 0 tras el fix.
+- **Afectados:** 4 de 331 fragmentos (`renati-0032`..`0035`, arts. 20–23); reindexado, 88 tests OK.
