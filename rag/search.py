@@ -8,7 +8,7 @@ import os
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
-from config import (EMBEDDING_MODEL, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL, TOP_K,
+from config import (EMBEDDING_MODEL, MAX_PER_DOC, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL, TOP_K,
                     embedding_device)
 from ingest.index import open_collection
 
@@ -52,9 +52,26 @@ def warmup(rerank: bool = True) -> None:
     _release_gpu_cache()
 
 
-def search(question: str, k: int = TOP_K, rerank: bool = True) -> list[dict]:
-    """Top-k chunks: {chunk_id, text, score, **metadata}, best first."""
-    n = max(k, RERANK_CANDIDATES) if rerank else k
+def cap_per_document(hits: list[dict], k: int, max_per_doc: int | None) -> list[dict]:
+    """Top-k of hits (best first) with at most max_per_doc chunks of the same file. If the other documents do not
+    have enough candidates, the skipped chunks fill the remaining places in their order: always k results."""
+    if not max_per_doc:
+        return hits[:k]
+    kept, skipped, per_doc = [], [], {}
+    for h in hits:
+        if per_doc.get(h["file"], 0) < max_per_doc:
+            kept.append(h)
+            per_doc[h["file"]] = per_doc.get(h["file"], 0) + 1
+        else:
+            skipped.append(h)
+        if len(kept) == k:
+            return kept
+    return kept + skipped[: k - len(kept)]
+
+
+def search(question: str, k: int = TOP_K, rerank: bool = True, max_per_doc: int | None = MAX_PER_DOC) -> list[dict]:
+    """Top-k chunks: {chunk_id, text, score, **metadata}, best first. max_per_doc: see cap_per_document."""
+    n = max(k, RERANK_CANDIDATES) if (rerank or max_per_doc) else k
     vector = _embedder().encode([question], normalize_embeddings=True).tolist()
     res = _collection().query(query_embeddings=vector, n_results=n)
     hits = [
@@ -67,4 +84,4 @@ def search(question: str, k: int = TOP_K, rerank: bool = True) -> list[dict]:
             h["score"] = float(s)
         hits.sort(key=lambda h: h["score"], reverse=True)
     _release_gpu_cache()
-    return hits[:k]
+    return cap_per_document(hits, k, max_per_doc)

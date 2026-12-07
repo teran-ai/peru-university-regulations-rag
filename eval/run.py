@@ -3,6 +3,7 @@
     python -m eval.run --rerank on  --label baseline-rerank
     python -m eval.run --rerank off --label baseline-norerank
     python -m eval.run --recheck eval/runs/<date>_<label>.jsonl   # checks again, without the LLM
+    python -m eval.run --rerank on --diversity 4 --label exp-diversity --suggest-from 2026-12-07_baseline-rerank
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
@@ -20,7 +21,7 @@ import subprocess
 import sys
 import time
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -53,8 +54,8 @@ def _checks(c) -> dict:
                         "coverage_ok": c.coverage_ok, "failed": c.failed()}
 
 
-def ask(row: dict, rerank: bool, chunks: list[dict]) -> dict:
-    a = answer_mod.answer(row["question"], rerank=rerank)
+def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None) -> dict:
+    a = answer_mod.answer(row["question"], rerank=rerank, max_per_doc=max_per_doc)
     cited = [c for c in a.retrieved if c["cited"]]
     c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
     return {
@@ -66,15 +67,15 @@ def ask(row: dict, rerank: bool, chunks: list[dict]) -> dict:
     }
 
 
-def run(rows: list[dict], rerank: bool, repeats: int) -> list[dict]:
+def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None) -> list[dict]:
     chunks = load_chunks()
     answer_mod.warmup(rerank)
     records = []
     for row in rows:
-        first = ask(row, rerank, chunks)
+        first = ask(row, rerank, chunks, max_per_doc)
         reps = []
         if first["checks"]["failed"]:
-            reps = [ask(row, rerank, chunks) for _ in range(repeats)]
+            reps = [ask(row, rerank, chunks, max_per_doc) for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
                                               "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
@@ -132,6 +133,25 @@ def recheck(path) -> None:
     print(f"→ {path}\n→ {xlsx}")
 
 
+def suggest_from(records: list[dict], base_stem: str) -> None:
+    """Rows identical to the baseline run (same retrieved chunks and same full answer) get the baseline's manual
+    verdict as "suggested"; the rest are marked as changed and left for the manual review."""
+    with open(RUNS_DIR / f"{base_stem}.jsonl", encoding="utf-8") as f:
+        base = {r["id"]: r for r in (json.loads(line) for line in f) if "id" in r}
+    ws = load_workbook(RESULTS_DIR / f"{base_stem}.xlsx")["results"]
+    head = [c.value for c in ws[1]]
+    verdict = {str(row[head.index("id")]): row[head.index("verdict")] for row in ws.iter_rows(min_row=2, values_only=True)}
+    for r in records:
+        b = base.get(r["id"])
+        changes = [] if b else ["not in baseline"]
+        if b and [x["chunk_id"] for x in b["retrieved"]] != [x["chunk_id"] for x in r["retrieved"]]:
+            changes.append("retrieved chunks")
+        if b and b["text"] != r["text"]:
+            changes.append("answer text")
+        r["vs_baseline"] = f"same as {base_stem}" if not changes else "changed: " + ", ".join(changes)
+        r["suggested"] = verdict.get(r["id"]) if not changes else None
+
+
 # ---------------------------------------------------------------- xlsx
 
 def _pct(x: float | None) -> str | float:
@@ -173,6 +193,8 @@ RESULT_COLUMNS = [  # (header, width, value)
     ("t_search (s)", 8, lambda r: r["t_search"]),
     ("t_generate (s)", 8, lambda r: r["t_generate"]),
     ("prompt_tokens", 8, lambda r: r["prompt_tokens"]),
+    ("vs baseline", 22, lambda r: r.get("vs_baseline")),
+    ("suggested", 9, lambda r: r.get("suggested")),
     ("verdict", 9, lambda r: None),
     ("comment", 40, lambda r: None),
 ]
@@ -209,13 +231,15 @@ def _summary_rows(records: list[dict]) -> list[list]:
 
 
 def write_xlsx(path, records: list[dict], meta: dict) -> None:
+    columns = [c for c in RESULT_COLUMNS  # "vs baseline"/"suggested" only for a run compared with a baseline
+               if c[0] not in ("vs baseline", "suggested") or any("suggested" in r for r in records)]
     wb = Workbook()
     ws = wb.active
     ws.title = "results"
-    ws.append([h for h, _, _ in RESULT_COLUMNS])
+    ws.append([h for h, _, _ in columns])
     for r in records:
-        ws.append([f(r) for _, _, f in RESULT_COLUMNS])
-    for i, (h, width, _) in enumerate(RESULT_COLUMNS, start=1):
+        ws.append([f(r) for _, _, f in columns])
+    for i, (h, width, _) in enumerate(columns, start=1):
         col = get_column_letter(i)
         ws.column_dimensions[col].width = width
         ws[f"{col}1"].font, ws[f"{col}1"].fill = HEAD, (MANUAL_FILL if h in ("verdict", "comment") else HEAD_FILL)
@@ -225,7 +249,7 @@ def write_xlsx(path, records: list[dict], meta: dict) -> None:
                 cell.fill = MANUAL_FILL
     ws.freeze_panes = "D2"
     ws.auto_filter.ref = ws.dimensions
-    verdict_col = get_column_letter([h for h, _, _ in RESULT_COLUMNS].index("verdict") + 1)
+    verdict_col = get_column_letter([h for h, _, _ in columns].index("verdict") + 1)
     dv = DataValidation(type="list", formula1=f'"{VERDICTS}"', allow_blank=True)
     dv.add(f"{verdict_col}2:{verdict_col}{len(records) + 1}")
     ws.add_data_validation(dv)
@@ -262,6 +286,9 @@ def main() -> None:
     p.add_argument("--recheck", metavar="JSONL", help="check a saved run again, without the LLM")
     p.add_argument("--repeats", type=int, default=2, help="extra runs of a question with a failed check")
     p.add_argument("--ids", help="only these row ids, comma separated (for a quick check)")
+    p.add_argument("--diversity", type=int, metavar="N", help="experiment: at most N chunks per document in top-k")
+    p.add_argument("--suggest-from", metavar="STEM", help="baseline run (e.g. 2026-12-07_baseline-rerank): copy its "
+                   "manual verdict to the column 'suggested' for identical rows")
     args = p.parse_args()
     if args.recheck:
         return recheck(args.recheck)
@@ -277,11 +304,15 @@ def main() -> None:
     meta = {"label": args.label, "date": date.today().isoformat(), "commit": git_commit(), "llm": LLM_MODEL,
             "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": TOP_K,
             "rerank_candidates": RERANK_CANDIDATES if rerank else "—", "questions": len(rows),
-            "repeats on failure": args.repeats}
+            "max_per_doc": args.diversity or "—", "repeats on failure": args.repeats}
+    if args.suggest_from:
+        meta["suggested from"] = args.suggest_from + " (manual verdict copied only for identical rows)"
     print(" · ".join(f"{k} {v}" for k, v in meta.items()), flush=True)
 
     t0 = time.perf_counter()
-    records = run(rows, rerank, args.repeats)
+    records = run(rows, rerank, args.repeats, args.diversity)
+    if args.suggest_from:
+        suggest_from(records, args.suggest_from)
     meta["wall time (s)"] = round(time.perf_counter() - t0, 1)
 
     RUNS_DIR.mkdir(parents=True, exist_ok=True)

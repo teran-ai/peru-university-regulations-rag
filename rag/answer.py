@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 
-from config import (LLM_MODEL, LLM_NUM_CTX, LLM_SEED, LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL,
+from config import (LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED, LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL,
                     PROMPT_TEMPLATE, TOP_K)
 from ingest.sources import ALL_DOCS
 from rag import search as search_mod
@@ -234,9 +234,9 @@ class Answer:
     prompt_tokens: int
 
 
-def answer(question: str, rerank: bool = True, k: int = TOP_K) -> Answer:
+def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int | None = MAX_PER_DOC) -> Answer:
     t0 = time.perf_counter()
-    chunks = search_mod.search(question, k=k, rerank=rerank)
+    chunks = search_mod.search(question, k=k, rerank=rerank, max_per_doc=max_per_doc)
     t_search = time.perf_counter() - t0
 
     t0 = time.perf_counter()

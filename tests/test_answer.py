@@ -178,7 +178,7 @@ def test_disclaimer_is_appended_once():
 
 def test_answer_keeps_the_raw_llm_text_apart_from_what_the_code_adds(monkeypatch):
     raw = "Debe pedirla en 30 días hábiles (RNGT art. 11)."
-    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc: [dict(RNGT11)])
     monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: (raw, 100))
     a = answer_mod.answer("¿Plazo de inscripción?")
     assert a.raw == raw
