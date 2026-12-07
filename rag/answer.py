@@ -1,8 +1,9 @@
 """Answer a question with the local LLM, using only the retrieved chunks.
 
 Each chunk reaches the LLM with a ready-made CITA (built here from its metadata, never by the LLM), its
-ÁMBITO (law/SUNEDU vs UTP only), its VIGENCIA and its NOTA. Cited sources are found by exact match of
-the CITA in the answer. The disclaimer line is appended by code, so it is always exact.
+ÁMBITO (law/SUNEDU vs UTP only), its VIGENCIA and its NOTA. After generation the code rewrites citations
+that the LLM altered into the exact CITA, appends "Nota (…): …" for every cited chunk with a note, and
+appends the disclaimer, so these parts never depend on the LLM.
 """
 
 from dataclasses import dataclass
@@ -85,6 +86,60 @@ def cited_chunks(answer_text: str, chunks: list[dict]) -> list[dict]:
     "art. 13" and "art. 17" does not match "art. 17-A"."""
     text = _norm(answer_text)
     return [c for c in chunks if re.search(re.escape(_norm(_citation_core(c))) + r"(?![\w-])", text)]
+
+
+def _matching_chunk(part: str, chunks: list[dict]) -> dict | None:
+    """The context chunk a citation written by the LLM refers to, despite a changed suffix or variation.
+
+    Matches when the written part starts with the chunk's citation core ("Ley 30220, art. 45 — otra cosa"), or
+    is a shortened core that ends at a word boundary ("RNGT art. 11" for "RNGT art. 11, modificado por …").
+    Ambiguous shortenings ("Ley 30220") match nothing."""
+    p = _norm(part)
+    # after the core only a suffix may follow (" - versión …", ", modificado …"): "art. 17 y 18" is left as is
+    full = [c for c in chunks if re.match(re.escape(_norm(_citation_core(c))) + r"(?:\s*[-,].*)?$", p)]
+    if full:
+        return max(full, key=lambda c: len(_citation_core(c)))
+    short = [c for c in chunks if re.match(re.escape(p) + r"(?![\w-])", _norm(_citation_core(c)))]
+    names_provision = re.search(r"\bart\. ?\S|\bDisp\.", p)       # "Ley 30220" alone names no article
+    return short[0] if names_provision and len({_citation_core(c) for c in short}) == 1 else None
+
+
+def normalize_citations(answer_text: str, chunks: list[dict]) -> str:
+    """Rewrite every citation that refers to a context chunk as that chunk's exact CITA. Grouped citations
+    "(A; B)" keep their grouping; parentheses that cite nothing in the context are left untouched."""
+    def fix(m: re.Match) -> str:
+        parts = [s.strip() for s in m.group(1).split(";")]
+        hits = [_matching_chunk(s, chunks) for s in parts]
+        if not any(hits):
+            return m.group(0)
+        return "(" + "; ".join(citation(c)[1:-1] if c else s for s, c in zip(parts, hits)) + ")"
+    return re.sub(r"\(([^()]+)\)", fix, answer_text)
+
+
+def _note_ref(meta: dict) -> str:
+    """'RNGT art. 11' · 'Reglamento RENATI, art. 17' · 'Ley 30220, art. 45'."""
+    core = _citation_core(meta)
+    return core.split(",")[0] if core.startswith("RNGT ") else core
+
+
+def note_lines(cited: list[dict]) -> list[str]:
+    """'Nota (RNGT art. 11): …' for each cited chunk that has a note, in citation order, without repeats."""
+    lines = []
+    for c in cited:
+        line = f"Nota ({_note_ref(c)}): {c['note']}"
+        if c["note"] and line not in lines:
+            lines.append(line)
+    return lines
+
+
+def finalize(raw: str, chunks: list[dict]) -> tuple[str, list[dict]]:
+    """Exact citations, then the notes of the cited chunks, then the disclaimer. Returns (text, cited chunks)."""
+    text = normalize_citations(raw, chunks)
+    cited = cited_chunks(text, chunks)
+    notes = note_lines(cited)
+    if notes:
+        text = text.rstrip() + "\n\n" + "\n".join(notes)
+    return with_disclaimer(text), cited
 
 
 # ---------------------------------------------------------------- context and coverage
@@ -170,7 +225,7 @@ def warmup(rerank: bool = True) -> None:
 @dataclass
 class Answer:
     question: str
-    text: str                 # with disclaimer
+    text: str                 # exact citations + notes of cited chunks + disclaimer
     coverage: str             # none | partial | full
     retrieved: list[dict]     # chunks given to the LLM, with "label", "citation", "cited"
     t_search: float
@@ -187,7 +242,8 @@ def answer(question: str, rerank: bool = True, k: int = TOP_K) -> Answer:
     raw, tokens = call_llm(build_prompt(question, chunks))
     t_generate = time.perf_counter() - t0
 
-    cited_ids = {c["chunk_id"] for c in cited_chunks(raw, chunks)}
+    text, cited = finalize(raw, chunks)
+    cited_ids = {c["chunk_id"] for c in cited}
     for label, c in zip(LABELS, chunks):
         c.update(label=label, citation=citation(c), cited=c["chunk_id"] in cited_ids)
-    return Answer(question, with_disclaimer(raw), coverage(raw), chunks, t_search, t_generate, tokens)
+    return Answer(question, text, coverage(raw), chunks, t_search, t_generate, tokens)

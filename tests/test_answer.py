@@ -1,7 +1,7 @@
 import pytest
 
-from rag.answer import (DISCLAIMER, NOT_COVERED, build_context, citation, cited_chunks, coverage,
-                        with_disclaimer)
+from rag.answer import (DISCLAIMER, NOT_COVERED, build_context, citation, cited_chunks, coverage, finalize,
+                        normalize_citations, with_disclaimer)
 
 LEY = "ley-30220_actualizada_2026-07-02.pdf"
 RENATI = "sunedu_renati_texto-integrado_2023.pdf"
@@ -100,6 +100,73 @@ def test_cited_chunks_does_not_confuse_article_numbers():
     rngt17 = chunk(RCD, "RNGT art. 17 (amended by RCD 0003-2026 art. 1)", chunk_id="n17")
     text = "(Reglamento GyT UTP v13, art. 13) y (RNGT art. 17-A, incorporado por RCD 0003-2026)"
     assert cited_chunks(text, [art1, rngt17]) == []
+
+
+# --- citation normalization ----------------------------------------------------------------------
+
+UTP13 = chunk(UTP, "Artículo 13", chunk_id="u13")
+UTP22 = chunk(UTP, "Artículo 22", chunk_id="u22")
+LEY45 = chunk(LEY, "Artículo 45", chunk_id="l45")
+RNGT11 = chunk(RCD, "RNGT art. 11 (amended by RCD 0003-2026 art. 1)", chunk_id="n11",
+               note="Amendment took effect within max 60 business days counted from 2026-01-17 "
+                    "(RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force.")
+
+
+def test_invented_suffix_is_replaced_by_the_exact_citation():
+    text = "Puede revisar la tesis (Reglamento GyT UTP v13, art. 13 — versión vigente; Reglamento GyT UTP v13, art. 22 — versión vigente)."
+    assert normalize_citations(text, [UTP13, UTP22]) == \
+        "Puede revisar la tesis (Reglamento GyT UTP v13, art. 13; Reglamento GyT UTP v13, art. 22)."
+
+
+def test_missing_or_altered_version_and_dash_are_fixed():
+    assert normalize_citations("Requiere bachiller (Ley 30220, art. 45 - version 2026).", [LEY45]) == \
+        "Requiere bachiller (Ley 30220, art. 45 — versión 02/07/2026)."
+    assert normalize_citations("Plazo de 30 días (RNGT art. 11).", [RNGT11]) == \
+        "Plazo de 30 días (RNGT art. 11, modificado por RCD 0003-2026)."
+
+
+def test_parentheses_that_are_not_context_citations_are_untouched():
+    text = "Dentro de treinta (30) días hábiles (Ley 30220, art. 99) según la Ley 30220."
+    assert normalize_citations(text, [LEY45]) == text           # art. 99 is not in the context
+    assert normalize_citations("Según (Ley 30220).", [LEY45]) == "Según (Ley 30220)."   # ambiguous: no article
+
+
+def test_normalization_does_not_turn_one_article_into_another():
+    text = "(Reglamento GyT UTP v13, art. 1)"
+    assert normalize_citations(text, [UTP13]) == text
+
+
+def test_normalization_never_drops_a_second_article():
+    r17 = chunk(RENATI, "Artículo 17", chunk_id="r17")
+    r18 = chunk(RENATI, "Artículo 18", chunk_id="r18")
+    for text in ("(Reglamento RENATI, art. 17 y 18 — texto integrado 03/2023)", "(Reglamento RENATI, arts. 17 y 18)"):
+        assert normalize_citations(text, [r17, r18]) == text
+
+
+# --- notes of cited chunks -----------------------------------------------------------------------
+
+def test_note_of_a_cited_chunk_goes_after_the_answer_and_before_the_disclaimer():
+    text, cited = finalize("Plazo de 30 días hábiles (RNGT art. 11, modificado por RCD 0003-2026).", [RNGT11, LEY45])
+    body, notes, disclaimer = text.split("\n\n")
+    assert notes == f"Nota (RNGT art. 11): {RNGT11['note']}"
+    assert disclaimer == DISCLAIMER
+    assert [c["chunk_id"] for c in cited] == ["n11"]
+
+
+def test_no_note_when_the_chunk_with_note_is_not_cited():
+    text, _ = finalize("Requiere bachiller (Ley 30220, art. 45 — versión 02/07/2026).", [RNGT11, LEY45])
+    assert "Nota (" not in text
+
+
+def test_notes_are_not_repeated_and_follow_citation_order():
+    derog = "derogado por el Artículo 6 de la RCD N° 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019"
+    r17 = chunk(RENATI, "Artículo 17", in_force=False, note=derog, chunk_id="r17")
+    r18 = chunk(RENATI, "Artículo 18", in_force=False, note=derog, chunk_id="r18")
+    text, _ = finalize("Derogado (Reglamento RENATI, art. 17 — texto integrado 03/2023; "
+                       "Reglamento RENATI, art. 17 — texto integrado 03/2023; "
+                       "Reglamento RENATI, art. 18 — texto integrado 03/2023).", [r17, r18])
+    assert text.count("Nota (Reglamento RENATI, art. 17)") == 1
+    assert text.index("Nota (Reglamento RENATI, art. 17)") < text.index("Nota (Reglamento RENATI, art. 18)")
 
 
 def test_disclaimer_is_appended_once():
