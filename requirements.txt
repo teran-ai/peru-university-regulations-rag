@@ -3,5 +3,6 @@ transformers==5.26.0
 sentence-transformers==6.3.0
 chromadb==1.5.9
 pytest==9.2.0
+openpyxl==3.1.5
 # torch is not pinned here: PyPI on Windows only ships the CPU build. For the GPU, install
 # torch==2.15.0+cu134 from the PyTorch index (see README, "How to run").

@@ -1,0 +1,242 @@
+"""Run the approved questions of eval/questions.csv through the RAG and measure each answer.
+
+    python -m eval.run --rerank on  --label baseline-rerank
+    python -m eval.run --rerank off --label baseline-norerank
+
+Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
+"results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
+(--repeats times) to see whether the LLM varies. No verdict is computed: the xlsx has empty "verdict" and
+"comment" columns for the manual review.
+"""
+
+import argparse
+import csv
+from dataclasses import asdict
+from datetime import date
+import json
+import subprocess
+import sys
+import time
+
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
+
+from config import LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, RERANK_CANDIDATES, ROOT, TOP_K
+from eval.compare import Checks, check
+from rag import answer as answer_mod
+from scripts.show_source import EVAL_PATH, load_chunks
+
+RUNS_DIR = ROOT / "eval" / "runs"
+RESULTS_DIR = ROOT / "eval" / "results"
+VERDICTS = "✅,⚠️,❌"
+
+
+def load_rows() -> list[dict]:
+    with open(EVAL_PATH, encoding="utf-8-sig", newline="") as f:
+        return [r for r in csv.DictReader(f, delimiter=";") if r["verified"] == "approved"]
+
+
+def git_commit() -> str:
+    out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+    return out.stdout.strip() + ("+dirty" if dirty else "")
+
+
+def ask(row: dict, rerank: bool, chunks: list[dict]) -> dict:
+    a = answer_mod.answer(row["question"], rerank=rerank)
+    cited = [c for c in a.retrieved if c["cited"]]
+    c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
+    return {
+        "text": a.text, "raw": a.raw, "coverage": a.coverage,
+        "retrieved": [{"label": x["label"], "chunk_id": x["chunk_id"], "score": round(float(x["score"]), 4),
+                       "citation": x["citation"], "cited": x["cited"]} for x in a.retrieved],
+        "checks": asdict(c) | {"retrieval_recall": c.retrieval_recall, "citation_recall": c.citation_recall,
+                               "coverage_ok": c.coverage_ok, "failed": c.failed()},
+        "t_search": round(a.t_search, 2), "t_generate": round(a.t_generate, 2), "prompt_tokens": a.prompt_tokens,
+    }
+
+
+def run(rows: list[dict], rerank: bool, repeats: int) -> list[dict]:
+    chunks = load_chunks()
+    answer_mod.warmup(rerank)
+    records = []
+    for row in rows:
+        first = ask(row, rerank, chunks)
+        reps = []
+        if first["checks"]["failed"]:
+            reps = [ask(row, rerank, chunks) for _ in range(repeats)]
+        records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
+                        **first, "repeats": [{"same_text": r["text"] == first["text"],
+                                              "failed": r["checks"]["failed"], "text": r["text"]} for r in reps]})
+        f = first["checks"]["failed"]
+        rep = "" if not reps else "  repeats: " + " / ".join(
+            ("same" if r["text"] == first["text"] else "DIFFERENT") + f" {r['checks']['failed'] or 'ok'}"
+            for r in reps)
+        print(f"#{row['id']:>2} {row['type']:<12} {first['t_search'] + first['t_generate']:5.1f}s  "
+              f"{'ok' if not f else 'FAILED ' + ', '.join(f)}{rep}", flush=True)
+    return records
+
+
+# ---------------------------------------------------------------- xlsx
+
+def _pct(x: float | None) -> str | float:
+    return "—" if x is None else round(x, 3)
+
+
+def _joined(items: list[str]) -> str:
+    return " | ".join(items)
+
+
+RESULT_COLUMNS = [  # (header, width, value)
+    ("id", 5, lambda r: int(r["id"])),
+    ("type", 12, lambda r: r["type"]),
+    ("question", 40, lambda r: r["question"]),
+    ("expected_answer", 45, lambda r: r["row"]["expected_answer"]),
+    ("answer (full)", 70, lambda r: r["text"]),
+    ("answer (LLM only)", 50, lambda r: r["raw"]),
+    ("checks_failed", 22, lambda r: _joined(r["checks"]["failed"])),
+    ("must_say", 22, lambda r: r["row"]["must_say"]),
+    ("must_say missing (full)", 18, lambda r: _joined(r["checks"]["must_say_missing_full"])),
+    ("must_say missing (LLM)", 18, lambda r: _joined(r["checks"]["must_say_missing_raw"])),
+    ("must_not_say", 16, lambda r: r["row"]["must_not_say"]),
+    ("must_not_say found (full)", 16, lambda r: _joined(r["checks"]["must_not_say_found_full"])),
+    ("must_not_say found (LLM)", 16, lambda r: _joined(r["checks"]["must_not_say_found_raw"])),
+    ("expected_sources", 28, lambda r: r["row"]["expected_sources"]),
+    ("retrieval_recall", 10, lambda r: _pct(r["checks"]["retrieval_recall"])),
+    ("not retrieved", 22, lambda r: _joined(r["checks"]["sources_not_retrieved"])),
+    ("citation_recall", 10, lambda r: _pct(r["checks"]["citation_recall"])),
+    ("not cited", 22, lambda r: _joined(r["checks"]["sources_not_cited"])),
+    ("coverage", 9, lambda r: r["coverage"]),
+    ("coverage expected", 9, lambda r: r["checks"]["coverage_expected"]),
+    ("citations", 40, lambda r: "\n".join(x["citation"] for x in r["retrieved"] if x["cited"])),
+    ("retrieved (id · score · cited)", 40, lambda r: "\n".join(
+        f"[{x['label']}] {x['chunk_id']} · {x['score']:.3f}{' · cited' if x['cited'] else ''}"
+        for x in r["retrieved"])),
+    ("repeats (same config)", 30, lambda r: "\n".join(
+        f"{'same text' if x['same_text'] else 'DIFFERENT text'}: {', '.join(x['failed']) or 'all checks ok'}"
+        for x in r["repeats"])),
+    ("t_search (s)", 8, lambda r: r["t_search"]),
+    ("t_generate (s)", 8, lambda r: r["t_generate"]),
+    ("prompt_tokens", 8, lambda r: r["prompt_tokens"]),
+    ("verdict", 9, lambda r: None),
+    ("comment", 40, lambda r: None),
+]
+
+HEAD = Font(bold=True)
+HEAD_FILL = PatternFill("solid", fgColor="DDE4EE")
+MANUAL_FILL = PatternFill("solid", fgColor="FFF5CC")
+WRAP = Alignment(wrap_text=True, vertical="top")
+
+
+def _mean(xs: list) -> float | None:
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def _summary_rows(records: list[dict]) -> list[list]:
+    groups = [("all", records)] + [(t, [r for r in records if r["type"] == t])
+                                   for t in dict.fromkeys(r["type"] for r in records)]
+    rows = [["group", "n", "must_say ok (full)", "must_say ok (LLM)", "must_not_say ok (full)",
+             "must_not_say ok (LLM)", "retrieval_recall (mean)", "citation_recall (mean)", "coverage ok",
+             "all checks ok", "varied on repeat", "mean time (s)"]]
+    for name, rs in groups:
+        ck = [r["checks"] for r in rs]
+        rows.append([
+            name, len(rs),
+            sum(not c["must_say_missing_full"] for c in ck), sum(not c["must_say_missing_raw"] for c in ck),
+            sum(not c["must_not_say_found_full"] for c in ck), sum(not c["must_not_say_found_raw"] for c in ck),
+            _pct(_mean([c["retrieval_recall"] for c in ck])), _pct(_mean([c["citation_recall"] for c in ck])),
+            sum(c["coverage_ok"] for c in ck), sum(not c["failed"] for c in ck),
+            sum(any(not x["same_text"] for x in r["repeats"]) for r in rs),
+            round(_mean([r["t_search"] + r["t_generate"] for r in rs]), 2),
+        ])
+    return rows
+
+
+def write_xlsx(path, records: list[dict], meta: dict) -> None:
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "results"
+    ws.append([h for h, _, _ in RESULT_COLUMNS])
+    for r in records:
+        ws.append([f(r) for _, _, f in RESULT_COLUMNS])
+    for i, (h, width, _) in enumerate(RESULT_COLUMNS, start=1):
+        col = get_column_letter(i)
+        ws.column_dimensions[col].width = width
+        ws[f"{col}1"].font, ws[f"{col}1"].fill = HEAD, (MANUAL_FILL if h in ("verdict", "comment") else HEAD_FILL)
+        for cell in ws[col][1:]:
+            cell.alignment = WRAP
+            if h in ("verdict", "comment"):
+                cell.fill = MANUAL_FILL
+    ws.freeze_panes = "D2"
+    ws.auto_filter.ref = ws.dimensions
+    verdict_col = get_column_letter([h for h, _, _ in RESULT_COLUMNS].index("verdict") + 1)
+    dv = DataValidation(type="list", formula1=f'"{VERDICTS}"', allow_blank=True)
+    dv.add(f"{verdict_col}2:{verdict_col}{len(records) + 1}")
+    ws.add_data_validation(dv)
+
+    sm = wb.create_sheet("summary")
+    for k, v in meta.items():
+        sm.append([k, v])
+    sm.append([])
+    first = sm.max_row + 1
+    for row in _summary_rows(records):
+        sm.append(row)
+    for cell in sm[first]:
+        cell.font, cell.fill = HEAD, HEAD_FILL
+    sm.append([])
+    sm.append(["manual verdict (from sheet results)", "count"])
+    for cell in sm[sm.max_row]:
+        cell.font, cell.fill = HEAD, MANUAL_FILL
+    rng = f"results!{verdict_col}2:{verdict_col}{len(records) + 1}"
+    for v in VERDICTS.split(","):
+        sm.append([v, f'=COUNTIF({rng},"{v}")'])
+    sm.append(["not graded", f'=COUNTBLANK({rng})'])
+    sm.column_dimensions["A"].width = 34
+    for col in "BCDEFGHIJKL":
+        sm.column_dimensions[col].width = 14
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--rerank", choices=["on", "off"], required=True)
+    p.add_argument("--label", required=True, help="e.g. baseline-rerank")
+    p.add_argument("--repeats", type=int, default=2, help="extra runs of a question with a failed check")
+    p.add_argument("--ids", help="only these row ids, comma separated (for a quick check)")
+    args = p.parse_args()
+
+    rows = load_rows()
+    if args.ids:
+        wanted = set(args.ids.split(","))
+        rows = [r for r in rows if r["id"] in wanted]
+    rerank = args.rerank == "on"
+    stem = f"{date.today().isoformat()}_{args.label}"
+    meta = {"label": args.label, "date": date.today().isoformat(), "commit": git_commit(), "llm": LLM_MODEL,
+            "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": TOP_K,
+            "rerank_candidates": RERANK_CANDIDATES if rerank else "—", "questions": len(rows),
+            "repeats on failure": args.repeats}
+    print(" · ".join(f"{k} {v}" for k, v in meta.items()), flush=True)
+
+    t0 = time.perf_counter()
+    records = run(rows, rerank, args.repeats)
+    meta["wall time (s)"] = round(time.perf_counter() - t0, 1)
+
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    jsonl = RUNS_DIR / f"{stem}.jsonl"
+    with open(jsonl, "w", encoding="utf-8") as f:
+        f.write(json.dumps({"meta": meta}, ensure_ascii=False) + "\n")
+        for r in records:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    xlsx = RESULTS_DIR / f"{stem}.xlsx"
+    write_xlsx(xlsx, records, meta)
+    print(f"→ {jsonl}\n→ {xlsx}")
+
+
+if __name__ == "__main__":
+    main()
