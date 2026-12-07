@@ -1,0 +1,138 @@
+"""Registry of source documents (mirrors docs/sources.md) and their per-file extraction rules."""
+
+from dataclasses import dataclass, field
+import re
+
+
+@dataclass(frozen=True)
+class DocSpec:
+    file: str
+    doc_id: str              # short slug used in chunk_id
+    document: str
+    short: str               # label at the start of each chunk ("Ley 30220 > ...")
+    issuer: str
+    version_date: str
+    in_force: bool
+    pages: tuple[int, int]   # 1-based, inclusive range to index
+    article_rx: tuple[re.Pattern, ...]            # article header; group 1 = article number
+    preamble_label: str = "Preámbulo"             # label for text before the first heading/article
+    columns: int = 1
+    body_box: tuple[float, float] | None = None   # (top, bottom) crop that drops header/footer zones
+    drop: tuple[re.Pattern, ...] = field(default_factory=tuple)  # lines removed on every page
+    end_marker: re.Pattern | None = None          # this line and everything after it is dropped
+    article_notes: dict[str, str] = field(default_factory=dict)  # article label -> note
+    available: bool = True
+
+
+def _rx(*patterns: str) -> tuple[re.Pattern, ...]:
+    return tuple(re.compile(p) for p in patterns)
+
+
+LEY_30220 = DocSpec(
+    file="ley-30220_actualizada_2026-07-02.pdf",
+    doc_id="ley30220",
+    document="Ley 30220, Ley Universitaria",
+    short="Ley 30220",
+    issuer="Congreso / El Peruano",
+    version_date="2026-07-02",
+    in_force=True,
+    pages=(4, 35),            # 1 = cover, 2-3 = table of contents
+    columns=2,
+    body_box=(70, 745),       # header: page no. + "NORMAS LEGALES ACTUALIZADAS" + "Ley Universitaria"; footer: "Ley Universitaria", "Inicio"
+    # modified articles open with a quote: “Artículo 1. Objeto de la Ley
+    article_rx=_rx(r"^[“\"]?Artículo (\d+(?:-[A-Z])?)\.\s+\S"),
+    end_marker=re.compile(r"^Comuníquese al señor Presidente"),   # promulgation formula and signatures
+)
+
+RENATI = DocSpec(
+    file="sunedu_renati_texto-integrado_2023.pdf",
+    doc_id="renati",
+    document="Reglamento RENATI (texto integrado)",
+    short="Reglamento RENATI",
+    issuer="SUNEDU",
+    version_date="2023-03",
+    in_force=True,
+    pages=(5, 27),            # 1-4 = cover, credits, table of contents; 28-48 = statement of reasons (excluded)
+    columns=2,
+    body_box=(70, 585),       # header: "REGLAMENTO DEL REGISTRO..." + "MARZO 2023"; footer: "- N -"
+    preamble_label="Presentación",
+    article_rx=_rx(
+        r"^ARTÍCULO ([IVX]+)\s*\.\s*-",           # Título Preliminar: ARTÍCULO I.- Principio de Legalidad
+        r"^Artículo (\d+)°\s*\.?\s*-",            # Artículo 8°.- / Artículo 1°. -
+    ),
+    drop=_rx(                  # safety net in case a header falls inside the body box
+        r"^MARZO 2023$",
+        r"^REGLAMENTO DEL REGISTRO NACIONAL DE TRABAJOS$",
+        r"^CONDUCENTES A GRADOS Y TÍTULOS - RENATI( MARZO 2023)?$",
+        r"^- \d+ -$",
+    ),
+)
+
+RCD_0003_2026 = DocSpec(
+    file="sunedu_rcd-0003-2026.pdf",
+    doc_id="rcd0003",
+    document="RCD N° 0003-2026-SUNEDU-CD (modifica el Reglamento del Registro Nacional de Grados y Títulos)",
+    short="RCD 0003-2026-SUNEDU-CD",
+    issuer="SUNEDU",
+    version_date="2026-01-15",
+    in_force=True,
+    pages=(1, 12),
+    preamble_label="Considerandos",
+    article_rx=_rx(r"^Artículo (\d+(?:-A)?)\.-"),
+    drop=_rx(
+        # browser print header: date/time + page title (same line), every page
+        r"^\d{1,2}/\d{1,2}/\d{2}, \d{1,2}:\d{2} [ap]\. ?m\.",
+        r"^Aprueban modificación del Reglamento del Registro Nacional de Grados y Títulos - RESOLUCI",
+        # browser print footer: URL + "n/12", every page
+        r"^https://busquedas\.elperuano\.pe/\S+( \d{1,2}/12)?$",
+        r"^\d{1,2}/12$",
+        # page 1 search bar and buttons
+        r"^Buscar por palabra, OP \(formato",
+        r"^((Buscar|Filtros|PDF|Cuadernillo|HTML)\s*)+$",
+        # last page footer
+        r"^Buscador El Peruano",
+        r"^2477436-1$",
+    ),
+    end_marker=re.compile(r"^Regístrese y publíquese"),   # closing formula and signature
+    article_notes={
+        "RNGT art. 9": "in force within max 60 business days from 2026-01-17 (RCD 0003-2026 art. 3)",
+        "RNGT art. 11": "in force within max 60 business days from 2026-01-17 (RCD 0003-2026 art. 3)",
+    },
+)
+
+_UTP_DROP = _rx(
+    r"^Reglamento de Grados y Títulos$",
+    r"^Código: REC – RG002$",
+    r"^Versión: \d+$",
+    r"^Página \d+ de \d+$",
+    r"^Prohibida la reproducción total o parcial de este documento",
+)
+
+UTP_V13 = DocSpec(
+    file="utp_ggtt_v13_2026.pdf",
+    doc_id="utp_v13",
+    document="Reglamento de Grados y Títulos UTP v13",
+    short="Reglamento GyT UTP v13",
+    issuer="UTP",
+    version_date="2026-10-21",
+    in_force=True,
+    pages=(3, 22),            # 1 = cover, 2 = table of contents
+    article_rx=_rx(r"^Artículo (\d+)\.\s"),
+    drop=_UTP_DROP,
+)
+
+UTP_V05 = DocSpec(
+    file="utp_ggtt_v05_2022.pdf",
+    doc_id="utp_v05",
+    document="Reglamento de Grados y Títulos UTP v05",
+    short="Reglamento GyT UTP v05",
+    issuer="UTP",
+    version_date="2022-12-07",
+    in_force=False,           # replaced by v13: trap document
+    pages=(3, 22),            # to confirm when the real v05 is available
+    article_rx=_rx(r"^Artículo (\d+)\.\s"),
+    drop=_UTP_DROP,
+    available=False,          # pending: real v05 not found (see docs/sources.md)
+)
+
+ALL_DOCS = (LEY_30220, RENATI, RCD_0003_2026, UTP_V13, UTP_V05)

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data: source PDFs are not versioned (see docs/sources.md)
+data/*.pdf
+data/processed/
+data/index/
