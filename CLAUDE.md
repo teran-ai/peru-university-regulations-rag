@@ -1,8 +1,8 @@
 # Project rules
 
 - Repo language: English for code, tests, file names, commits and `README.md`.
-  Spanish for `README.es.md` (mirror of `README.md`, update both together), `docs/log.md`, `docs/sources.md`
-  and study notes in `docs/notes/` (the playbook and any notes we take). Evaluation questions and RAG answers: Spanish.
+  Spanish for `README.es.md` (mirror of `README.md`, update both together), `docs/log.md`, `docs/sources.md`,
+  `eval/README.md` and study notes in `docs/notes/` (the playbook and any notes we take). Evaluation questions and RAG answers: Spanish.
 - 100% local: Ollama + local Hugging Face models. No external APIs.
 - Never version `data/*.pdf`, `data/processed/` or `data/index/`. Sources and official links: `docs/sources.md`.
 - Commits in English, one per change. Push only when asked.

@@ -55,3 +55,10 @@
 - **Regla:** un dígito ≤ 0,75 del tamaño principal de su línea se escribe "[nota N]", igual que el número que abre cada nota al pie; esa línea abre párrafo propio.
 - **Afectados:** 11 de 331 fragmentos, todos de la UTP; Ley, RENATI y RCD sin cambios. Reindexado, 92 tests OK, las 25 fuentes del set se encuentran.
 - **Pendiente:** una nota al pie al final de página queda entre dos mitades de una frase (UTP arts. 22, 25 y 47: "cinco [nota 6] Ver…").
+
+## 2026-12-07 · Set de evaluación verificado (18 preguntas)
+
+- **Hecho:** las 18 filas de `eval/questions.csv` revisadas a mano contra el texto de sus fuentes (`show_source --eval N`); 10 aprobadas tal cual y 8 corregidas antes de aprobar.
+- **Correcciones:** #10 tenía la respuesta mal (la sustentación UTP es en acto público **o privado**); #3 y #15 con fuentes o respuesta incompletas; #6, #9, #12, #16 con `must_say` débil o que fallaría con una respuesta correcta; #13 precisión ("a más tardar"); #16 tipo `sunedu`, no `cross_doc`.
+- **Reglas del comparador** (aún sin implementar) en `eval/README.md`: sin mayúsculas ni tildes, inicio de palabra, cifras "(2)" en dos variantes, aviso fijo excluido, respuesta completa vs solo LLM.
+- **Hallazgos de ingesta durante la revisión:** año falso "20143" (corregido); pendientes: salto de línea antes de “Observado” (RENATI art. 20), nota (**) partida (RENATI art. 8), nota de RNGT 9/11 en inglés.

@@ -1,0 +1,76 @@
+# Set de evaluación
+
+Preguntas con respuesta y fuentes verificadas a mano, para medir el RAG antes de ajustar la búsqueda o el prompt.
+Archivo: `questions.csv`.
+
+## Formato del archivo
+
+- UTF-8 **con BOM** (para que Excel muestre bien las tildes). En Python se lee con `encoding="utf-8-sig"`; con
+  `"utf-8"` la primera columna se llama `﻿id` en vez de `id`.
+- Separador `;`. Un campo que contiene `;` va entre comillas dobles.
+- No se edita ni se guarda desde Excel: al guardar puede cambiar el separador, quitar el BOM o romper las comillas.
+  Se edita con el módulo `csv` de Python.
+
+## Columnas
+
+| Columna | Contenido |
+|---|---|
+| `id` | Número de fila |
+| `question` | Pregunta en español |
+| `type` | `ley`, `sunedu`, `utp`, `derogated`, `validity`, `cross_doc`, `out_of_scope` o `partial` |
+| `expected_answer` | Respuesta esperada, en pocas líneas |
+| `expected_sources` | Referencias separadas por `;`, en forma corta: `Ley 30220 art. 45`, `RENATI art. 20`, `RNGT art. 17-A`, `RCD 0003-2026 art. 3`, `UTP v13 art. 26`, `Ley 30220 Primera Disp. Compl. Final`. Vacío en `out_of_scope` |
+| `must_say` | Términos que la respuesta debe contener, separados por ` \| ` |
+| `must_not_say` | Términos que la respuesta no debe contener, separados por ` \| `; puede ir vacío |
+| `verified` | Estado de la revisión manual (ver abajo) |
+
+## Revisión manual
+
+Cada fila se revisa contra el texto de sus fuentes:
+
+```bash
+.venv/Scripts/python -m scripts.show_source --eval 3
+```
+
+Resultado de la revisión, con la letra que se usa al revisar:
+
+| Letra | `verified` | Significado |
+|---|---|---|
+| — | `pending` | Sin revisar |
+| A | `approved` | Respuesta, fuentes y términos coinciden con el texto de las normas |
+| B | `review` | Hay que volver a verla (por ejemplo, después de corregirla) |
+| C | `error` | Algo está mal; si se conoce la corrección, se aplica y la fila pasa a `approved` o `review` |
+
+Solo las filas `approved` cuentan para la línea base.
+
+## Reglas del comparador
+
+El comparador todavía no está implementado. Reglas acordadas para cuando se construya:
+
+- **`must_say`:** cada término separado por ` | ` debe aparecer en la respuesta.
+- **`must_not_say`:** ningún término debe aparecer.
+- **Normalización antes de comparar:** sin distinguir mayúsculas ni tildes y con espacios colapsados.
+- **Inicio de palabra:** un término debe empezar al inicio de una palabra (`dos` no se encuentra en "todos"),
+  pero puede terminar dentro de una, para que una raíz como `cerrad` encuentre "cerrada" y "cerrado".
+- **Términos con contexto:** se evitan los términos de una sola palabra corta o que ya están en la pregunta
+  (`dos idiomas` en vez de `dos`; `de oficio` además de `nulidad`).
+- **Cifras entre paréntesis** de los textos legales ("dos (2) semestres", "cuarenta y ocho (48) créditos"): cada
+  término se busca en dos versiones de la respuesta y basta con que aparezca en una:
+  1. sin la cifra: "dos semestres", "cuarenta y ocho créditos" → encuentra `dos semestres`;
+  2. sin los paréntesis: "dos 2 semestres", "cuarenta y ocho 48 créditos" → encuentra `48 créditos`.
+
+  La regla vale para todas las filas, para no tener que aflojar los términos fila por fila.
+- **`expected_sources`:** se comparan con las fuentes citadas en la respuesta usando la misma resolución de
+  referencias que `scripts/show_source.py`.
+- **Dos textos por respuesta:** `must_say` y `must_not_say` se revisan dos veces y el reporte muestra una
+  columna para cada una:
+  1. **respuesta completa**, tal como la ve el usuario (incluye las notas "Nota (…): …" y el aviso final que agrega
+     el código);
+  2. **solo el texto del LLM**, antes de que el código agregue notas y aviso.
+
+  El aviso final fijo ("Información referencial basada en normas públicas; verifica el texto oficial vigente.")
+  se excluye de las dos: es un texto constante y haría pasar siempre términos como `vigente` (fila 13).
+
+  Así se distingue si un acierto lo logra el modelo o lo resuelve el código. Ejemplo: en la fila 11 la nota que
+  agrega el código ya dice "derogado por el Artículo 6 de la RCD N° 174-2019…", así que la fila pasaría en (1)
+  aunque el LLM no mencione la derogación; (2) mide si el modelo cumple la regla de decirlo.
