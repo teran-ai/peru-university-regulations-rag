@@ -69,3 +69,10 @@
 - **Nota (\*\*) partida (RENATI art. 8):** "8.1, 8.2 y 8.3 del…" se leía como inicio del numeral 8.1. Un numeral abre párrafo solo si lo sigue una mayúscula; el art. 8 pasa de 3 a 2 partes con la nota entera. Igual en Ley art. 98 y RENATI art. 19.
 - **Nota de vigencia de RNGT 9 y 11:** ahora en español, porque el usuario la lee en la respuesta.
 - Fragmentos: RENATI 53 → 52, RCD 20 → 21 (considerandos en 5 partes), total 331. Reindexado, 96 tests OK, las 25 fuentes del set se encuentran.
+
+## 2026-12-07 · Pendiente de ingesta: marcadores de nota copiados en la respuesta
+
+- **Visto en la línea base:** el LLM copia en la respuesta los marcadores "[nota N]" y el texto de la nota al pie, o los mete dentro de una cita.
+- **Casos:** #1 con reranker ("… [nota 5] Artículo 40 de la Ley N° 30220, Ley Universitaria.") y #15 sin reranker ("(Reglamento GyT UTP v13, art. 11 [nota 4] — versión vigente)", presentando la nota de la UTP como si fuera la Ley).
+- **Causa probable:** la nota al pie queda dentro del texto del artículo (a veces a mitad de frase, en el salto de página) y el LLM la toma como parte de la norma.
+- **Estado:** sin tocar; se trata como experimento aparte después de calificar la línea base.
