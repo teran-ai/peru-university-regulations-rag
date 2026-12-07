@@ -1,0 +1,123 @@
+"""Automatic checks of one answer against its row of eval/questions.csv (rules in eval/README.md).
+
+Pure functions, no models. They measure; they never decide the verdict (that is done by hand in the xlsx).
+"""
+
+from dataclasses import dataclass, field
+import re
+import unicodedata
+
+from rag.answer import DISCLAIMER
+from scripts.show_source import find, split_refs
+
+# expected coverage by row type: the rest must be answered in full
+EXPECTED_COVERAGE = {"out_of_scope": "none", "partial": "partial"}
+
+
+# ---------------------------------------------------------------- text matching
+
+def normalize(text: str) -> str:
+    """Lowercase, no accents, spaces collapsed."""
+    s = unicodedata.normalize("NFKD", text)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def without_disclaimer(text: str) -> str:
+    return text.replace(DISCLAIMER, "")
+
+
+def variants(text: str) -> list[str]:
+    """The two readings of legal numerals in parentheses: "dos (2) semestres" → "dos semestres" and
+    "dos 2 semestres". A term found in either counts."""
+    t = normalize(text)
+    return [re.sub(r"\s*\((\d+)\)", "", t), re.sub(r"\((\d+)\)", r"\1", t)]
+
+
+def term_found(term: str, text: str) -> bool:
+    """The term must start at a word start; it may end inside a word ("cerrad" finds "cerrada")."""
+    rx = re.compile(r"(?<![a-z0-9])" + re.escape(normalize(term)))
+    return any(rx.search(v) for v in variants(text))
+
+
+def split_terms(value: str) -> list[str]:
+    return [t.strip() for t in value.split("|") if t.strip()]
+
+
+# ---------------------------------------------------------------- one answer
+
+@dataclass
+class Checks:
+    must_say_missing_full: list[str] = field(default_factory=list)
+    must_say_missing_raw: list[str] = field(default_factory=list)
+    must_not_say_found_full: list[str] = field(default_factory=list)
+    must_not_say_found_raw: list[str] = field(default_factory=list)
+    sources_expected: list[str] = field(default_factory=list)
+    sources_not_retrieved: list[str] = field(default_factory=list)
+    sources_not_cited: list[str] = field(default_factory=list)
+    coverage: str = ""
+    coverage_expected: str = ""
+    n_cited: int = 0
+
+    @property
+    def retrieval_recall(self) -> float | None:
+        n = len(self.sources_expected)
+        return None if not n else (n - len(self.sources_not_retrieved)) / n
+
+    @property
+    def citation_recall(self) -> float | None:
+        n = len(self.sources_expected)
+        return None if not n else (n - len(self.sources_not_cited)) / n
+
+    @property
+    def coverage_ok(self) -> bool:
+        ok = self.coverage == self.coverage_expected
+        if self.coverage_expected == "none":
+            ok = ok and self.n_cited == 0
+        return ok
+
+    def failed(self) -> list[str]:
+        """Names of the checks that did not pass (a measurement, not a verdict)."""
+        out = []
+        if self.must_say_missing_full:
+            out.append("must_say(full)")
+        if self.must_say_missing_raw:
+            out.append("must_say(raw)")
+        if self.must_not_say_found_full:
+            out.append("must_not_say(full)")
+        if self.must_not_say_found_raw:
+            out.append("must_not_say(raw)")
+        if self.sources_not_retrieved:
+            out.append("retrieval")
+        if self.sources_not_cited:
+            out.append("citation")
+        if not self.coverage_ok:
+            out.append("coverage")
+        return out
+
+
+def check(row: dict, full_text: str, raw_text: str, retrieved: list[dict], cited: list[dict],
+          coverage: str, chunks: list[dict]) -> Checks:
+    """row: a row of questions.csv · full_text: what the user sees · raw_text: the LLM output alone ·
+    retrieved/cited: chunks given to the LLM / cited in the answer · chunks: the whole corpus (to resolve refs)."""
+    full, raw = without_disclaimer(full_text), without_disclaimer(raw_text)
+    say, not_say = split_terms(row["must_say"]), split_terms(row["must_not_say"])
+    refs = split_refs([row["expected_sources"]])
+    got = {c["chunk_id"] for c in retrieved}
+    cit = {c["chunk_id"] for c in cited}
+    ids = {r: {c["chunk_id"] for c in find(r, chunks)} for r in refs}
+    unresolved = [r for r in refs if not ids[r]]
+    if unresolved:
+        raise ValueError(f"row {row['id']}: expected sources not found in the corpus: {unresolved}")
+    return Checks(
+        must_say_missing_full=[t for t in say if not term_found(t, full)],
+        must_say_missing_raw=[t for t in say if not term_found(t, raw)],
+        must_not_say_found_full=[t for t in not_say if term_found(t, full)],
+        must_not_say_found_raw=[t for t in not_say if term_found(t, raw)],
+        sources_expected=refs,
+        sources_not_retrieved=[r for r in refs if not ids[r] & got],
+        sources_not_cited=[r for r in refs if not ids[r] & cit],
+        coverage=coverage,
+        coverage_expected=EXPECTED_COVERAGE.get(row["type"], "full"),
+        n_cited=len(cit),
+    )
