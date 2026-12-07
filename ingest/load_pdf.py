@@ -26,12 +26,31 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text.translate(_LIGATURES)).strip()
 
 
+# A line with words on both sides of the page centre is one full-width line (a centred title) when the space
+# around the centre is a normal word space. The gutter between columns is wider: >= 11.3 pt in RENATI and
+# >= 16.9 pt in the Ley; the title line "EN EL RECOLECTOR DIGITAL RENATI (*)" has 4.5 pt between two words.
+MAX_WORD_GAP_AT_CENTRE = 8.0
+
+
+def _crosses_centre(line_words: list[dict], mid: float) -> bool:
+    words = sorted(line_words, key=lambda w: w["x0"])
+    if any(w["x0"] < mid < w["x1"] for w in words):
+        return True
+    left = [w for w in words if w["x1"] <= mid]
+    right = [w for w in words if w["x0"] >= mid]
+    return bool(left and right) and right[0]["x0"] - left[-1]["x1"] < MAX_WORD_GAP_AT_CENTRE
+
+
 def _spanning_bands(body, mid: float) -> list[tuple[float, float]]:
     """Vertical bands holding text that crosses the gutter (centered titles): read full width."""
+    lines: dict[int, list[dict]] = {}
+    for w in body.extract_words():
+        lines.setdefault(round(w["top"]), []).append(w)
     bands: list[list[float]] = []
-    for w in sorted(body.extract_words(), key=lambda w: w["top"]):
-        if w["x0"] < mid < w["x1"]:
-            top, bottom = w["top"] - 1, w["bottom"] + 1
+    for _, words in sorted(lines.items()):
+        if _crosses_centre(words, mid):
+            top = min(w["top"] for w in words) - 1
+            bottom = max(w["bottom"] for w in words) + 1
             if bands and top <= bands[-1][1] + 2:
                 bands[-1][1] = max(bands[-1][1], bottom)
             else:
