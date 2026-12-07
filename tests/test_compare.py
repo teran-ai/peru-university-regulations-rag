@@ -35,6 +35,22 @@ def test_term_found(term, text, found):
     assert term_found(term, text) is found
 
 
+@pytest.mark.parametrize("text, found", [
+    ("prescribe a los dos años", True),
+    ("prescribe a los dos (2) años", True),
+    ("prescribe a los 2 años", True),
+    ("prescribe al año", False),
+])
+def test_alternatives_in_one_term(text, found):
+    assert term_found("2 años / dos años", text) is found
+
+
+def test_alternatives_in_must_not_say():
+    c = check(row(must_not_say="vigente / en vigor"), "Ya está en vigor.", "Ya está en vigor.", [], [], "full",
+              CORPUS)
+    assert c.must_not_say_found_full == ["vigente / en vigor"]
+
+
 # ---------------------------------------------------------------- one answer
 
 def chunk(chunk_id, file, article):

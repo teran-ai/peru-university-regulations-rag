@@ -2,6 +2,7 @@
 
     python -m eval.run --rerank on  --label baseline-rerank
     python -m eval.run --rerank off --label baseline-norerank
+    python -m eval.run --recheck eval/runs/<date>_<label>.jsonl   # checks again, without the LLM
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
@@ -14,6 +15,7 @@ import csv
 from dataclasses import asdict
 from datetime import date
 import json
+import pathlib
 import subprocess
 import sys
 import time
@@ -24,8 +26,9 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from config import LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, RERANK_CANDIDATES, ROOT, TOP_K
-from eval.compare import Checks, check
+from eval.compare import check
 from rag import answer as answer_mod
+from rag.answer import DISCLAIMER
 from scripts.show_source import EVAL_PATH, load_chunks
 
 RUNS_DIR = ROOT / "eval" / "runs"
@@ -45,6 +48,11 @@ def git_commit() -> str:
     return out.stdout.strip() + ("+dirty" if dirty else "")
 
 
+def _checks(c) -> dict:
+    return asdict(c) | {"retrieval_recall": c.retrieval_recall, "citation_recall": c.citation_recall,
+                        "coverage_ok": c.coverage_ok, "failed": c.failed()}
+
+
 def ask(row: dict, rerank: bool, chunks: list[dict]) -> dict:
     a = answer_mod.answer(row["question"], rerank=rerank)
     cited = [c for c in a.retrieved if c["cited"]]
@@ -53,8 +61,7 @@ def ask(row: dict, rerank: bool, chunks: list[dict]) -> dict:
         "text": a.text, "raw": a.raw, "coverage": a.coverage,
         "retrieved": [{"label": x["label"], "chunk_id": x["chunk_id"], "score": round(float(x["score"]), 4),
                        "citation": x["citation"], "cited": x["cited"]} for x in a.retrieved],
-        "checks": asdict(c) | {"retrieval_recall": c.retrieval_recall, "citation_recall": c.citation_recall,
-                               "coverage_ok": c.coverage_ok, "failed": c.failed()},
+        "checks": _checks(c),
         "t_search": round(a.t_search, 2), "t_generate": round(a.t_generate, 2), "prompt_tokens": a.prompt_tokens,
     }
 
@@ -70,7 +77,9 @@ def run(rows: list[dict], rerank: bool, repeats: int) -> list[dict]:
             reps = [ask(row, rerank, chunks) for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
-                                              "failed": r["checks"]["failed"], "text": r["text"]} for r in reps]})
+                                              "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
+                                              "cited": [x["chunk_id"] for x in r["retrieved"] if x["cited"]]}
+                                             for r in reps]})
         f = first["checks"]["failed"]
         rep = "" if not reps else "  repeats: " + " / ".join(
             ("same" if r["text"] == first["text"] else "DIFFERENT") + f" {r['checks']['failed'] or 'ok'}"
@@ -78,6 +87,49 @@ def run(rows: list[dict], rerank: bool, repeats: int) -> list[dict]:
         print(f"#{row['id']:>2} {row['type']:<12} {first['t_search'] + first['t_generate']:5.1f}s  "
               f"{'ok' if not f else 'FAILED ' + ', '.join(f)}{rep}", flush=True)
     return records
+
+
+def _raw_from_text(text: str) -> str:
+    """For repeats saved without the LLM text: the answer without the disclaimer and the "Nota (…): …" lines the
+    code appends (citations stay normalized: close enough for the term checks)."""
+    lines = text.replace(DISCLAIMER, "").rstrip().split("\n")
+    while lines and (lines[-1].startswith("Nota (") or not lines[-1].strip()):
+        lines.pop()
+    return "\n".join(lines)
+
+
+def recheck(path) -> None:
+    """Checks a saved run again with the current questions.csv and comparator. No LLM, no search: same answers."""
+    with open(path, encoding="utf-8") as f:
+        meta, *records = [json.loads(line) for line in f]
+    meta = meta["meta"]
+    rows = {r["id"]: r for r in load_rows()}
+    chunks = load_chunks()
+    by_id = {c["chunk_id"]: c for c in chunks}
+    approx = 0
+    for r in records:
+        row = rows[r["id"]]
+        retrieved = [by_id[x["chunk_id"]] for x in r["retrieved"]]
+        cited = [by_id[x["chunk_id"]] for x in r["retrieved"] if x["cited"]]
+        r["row"] = row
+        r["checks"] = _checks(check(row, r["text"], r["raw"], retrieved, cited, r["coverage"], chunks))
+        for x in r["repeats"]:  # same search as the first answer (retrieval does not vary)
+            if "raw" not in x:
+                approx += 1
+            raw = x.get("raw") or _raw_from_text(x["text"])
+            rep_cited = ([by_id[i] for i in x["cited"]] if "cited" in x
+                         else answer_mod.cited_chunks(raw, retrieved))  # notes not counted, as in finalize()
+            x["failed"] = check(row, x["text"], raw, retrieved, rep_cited, answer_mod.coverage(raw), chunks).failed()
+        print(f"#{r['id']:>2} {r['type']:<12} {'ok' if not r['checks']['failed'] else 'FAILED ' + ', '.join(r['checks']['failed'])}")
+    meta["rechecked"] = f"{date.today().isoformat()} · commit {git_commit()} · questions.csv and comparator at that commit"
+    if approx:
+        meta["rechecked"] += f" · {approx} repeat(s) saved without LLM text: rebuilt from the full answer"
+    with open(path, "w", encoding="utf-8") as f:
+        for item in [{"meta": meta}, *records]:
+            f.write(json.dumps(item, ensure_ascii=False) + "\n")
+    xlsx = RESULTS_DIR / (pathlib.Path(path).stem + ".xlsx")
+    write_xlsx(xlsx, records, meta)
+    print(f"→ {path}\n→ {xlsx}")
 
 
 # ---------------------------------------------------------------- xlsx
@@ -205,11 +257,16 @@ def write_xlsx(path, records: list[dict], meta: dict) -> None:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--rerank", choices=["on", "off"], required=True)
-    p.add_argument("--label", required=True, help="e.g. baseline-rerank")
+    p.add_argument("--rerank", choices=["on", "off"])
+    p.add_argument("--label", help="e.g. baseline-rerank")
+    p.add_argument("--recheck", metavar="JSONL", help="check a saved run again, without the LLM")
     p.add_argument("--repeats", type=int, default=2, help="extra runs of a question with a failed check")
     p.add_argument("--ids", help="only these row ids, comma separated (for a quick check)")
     args = p.parse_args()
+    if args.recheck:
+        return recheck(args.recheck)
+    if not (args.rerank and args.label):
+        p.error("--rerank and --label are required (or use --recheck)")
 
     rows = load_rows()
     if args.ids:

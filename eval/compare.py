@@ -35,9 +35,14 @@ def variants(text: str) -> list[str]:
 
 
 def term_found(term: str, text: str) -> bool:
-    """The term must start at a word start; it may end inside a word ("cerrad" finds "cerrada")."""
-    rx = re.compile(r"(?<![a-z0-9])" + re.escape(normalize(term)))
-    return any(rx.search(v) for v in variants(text))
+    """The term must start at a word start; it may end inside a word ("cerrad" finds "cerrada").
+    Alternatives separated by " / " ("2 años / dos años"): any of them counts."""
+    vs = variants(text)
+    for alt in (a.strip() for a in term.split(" / ")):
+        rx = re.compile(r"(?<![a-z0-9])" + re.escape(normalize(alt)))
+        if alt and any(rx.search(v) for v in vs):
+            return True
+    return False
 
 
 def split_terms(value: str) -> list[str]:
