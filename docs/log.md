@@ -76,3 +76,19 @@
 - **Casos:** #1 con reranker ("… [nota 5] Artículo 40 de la Ley N° 30220, Ley Universitaria.") y #15 sin reranker ("(Reglamento GyT UTP v13, art. 11 [nota 4] — versión vigente)", presentando la nota de la UTP como si fuera la Ley).
 - **Causa probable:** la nota al pie queda dentro del texto del artículo (a veces a mitad de frase, en el salto de página) y el LLM la toma como parte de la norma.
 - **Estado:** sin tocar; se trata como experimento aparte después de calificar la línea base.
+
+## 2026-12-07 · Línea base calificada a mano (18 preguntas, gemma4:26b, top-5)
+
+- **Con reranker:** 16 ✅ / 0 ⚠️ / 2 ❌ (#1 solo UTP, sin RENATI ni RNGT; #17 responde los supuestos de licencia denegada en vez de "no cubren").
+- **Sin reranker:** 15 ✅ / 1 ⚠️ / 2 ❌ (#1 ⚠️ trae RENATI art. 20 pero no arts. 21, 22 ni RNGT 17-A; #15 ❌ no trae la Ley art. 45; #17 ❌ igual).
+- **Cada config gana una:** sin reranker gana en #1, con reranker gana en #15. La diversidad por documento (mejora 1) busca las dos a la vez.
+- **Controles automáticos vs mano:** #3 y #15 (con reranker) fallan el control pero son ✅: la regla es demasiado estricta (mejora 5).
+- Archivos: `eval/results/2026-12-07_baseline-*.xlsx`. El valor por defecto (con reranker) no cambia.
+
+## 2026-12-07 · Mejoras pendientes tras la línea base (en este orden, una a la vez)
+
+1. **Búsqueda:** diversidad por documento en el top-5 (#1: el reranker trae solo UTP).
+2. **Prompt:** si piden algo concreto (lista, nombres) y no está en los fragmentos, "no cubren" (#17).
+3. **Prompt:** el LLM no escribe las notas; las agrega el código (nota repetida en #13 y #16).
+4. **Ingesta:** quitar los marcadores "[nota N]" del texto que llega al LLM (#1).
+5. **Eval:** alternativas " / " en `expected_sources` (#3: art. 43 / art. 45) y `must_say` de #15 ("todas / general").
