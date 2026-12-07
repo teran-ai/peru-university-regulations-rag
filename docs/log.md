@@ -48,3 +48,10 @@
 - **Regla:** una línea es de ancho completo si el espacio en el centro es < 8 pt (aquí 4,5 pt); el canal entre columnas mide ≥ 11,3 pt (RENATI) y ≥ 16,9 pt (Ley).
 - **Chequeo nuevo** en `report_chunks.py` (sección 5): texto de títulos en el cuerpo de artículos y texto repetido en la ruta; 0 tras el fix.
 - **Afectados:** 4 de 331 fragmentos (`renati-0032`..`0035`, arts. 20–23); reindexado, 88 tests OK.
+
+## 2026-12-07 · Fix de ingesta: llamadas a nota al pie pegadas al texto (UTP)
+
+- **Causa:** las llamadas a nota son dígitos más chicos que su línea (8 pt en texto de 12 pt) y pdfplumber los pegaba a la palabra: "10 de julio de 20143" (año falso), "créditos.9", "rigurosidad10".
+- **Regla:** un dígito ≤ 0,75 del tamaño principal de su línea se escribe "[nota N]", igual que el número que abre cada nota al pie; esa línea abre párrafo propio.
+- **Afectados:** 11 de 331 fragmentos, todos de la UTP; Ley, RENATI y RCD sin cambios. Reindexado, 92 tests OK, las 25 fuentes del set se encuentran.
+- **Pendiente:** una nota al pie al final de página queda entre dos mitades de una frase (UTP arts. 22, 25 y 47: "cinco [nota 6] Ver…").
