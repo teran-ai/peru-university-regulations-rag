@@ -108,7 +108,14 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
    .venv/Scripts/python ask.py --no-rerank "..."   # solo embeddings, sin el reranker
    ```
 
-4. **Tests:** `.venv/Scripts/python -m pytest -q tests` (no necesitan Ollama ni GPU).
+4. **Revisar una fuente a mano** (texto completo del fragmento y sus metadatos, sin cargar modelos):
+
+   ```bash
+   .venv/Scripts/python -m scripts.show_source "RENATI art. 20" "RNGT art. 17; RNGT art. 17-A"
+   .venv/Scripts/python -m scripts.show_source --eval 6   # expected_sources de la fila 6 de eval/questions.csv
+   ```
+
+5. **Tests:** `.venv/Scripts/python -m pytest -q tests` (no necesitan Ollama ni GPU).
 
 ## Límites
 

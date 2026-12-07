@@ -105,7 +105,14 @@ If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (`ingest.chunker
    .venv/Scripts/python ask.py --no-rerank "..."   # embeddings only, without the reranker
    ```
 
-4. **Tests:** `.venv/Scripts/python -m pytest -q tests` (no Ollama or GPU needed).
+4. **Check a source by hand** (full chunk text and metadata, no models needed):
+
+   ```bash
+   .venv/Scripts/python -m scripts.show_source "RENATI art. 20" "RNGT art. 17; RNGT art. 17-A"
+   .venv/Scripts/python -m scripts.show_source --eval 6   # expected_sources of row 6 of eval/questions.csv
+   ```
+
+5. **Tests:** `.venv/Scripts/python -m pytest -q tests` (no Ollama or GPU needed).
 
 ## Limits
 
