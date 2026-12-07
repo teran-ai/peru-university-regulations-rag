@@ -1,0 +1,70 @@
+"""Retrieval: bge-m3 embeddings → Chroma top RERANK_CANDIDATES → bge-reranker-v2-m3 → top k.
+
+score = reranker score with rerank (higher is better), cosine similarity (1 - distance) without it.
+"""
+
+from functools import lru_cache
+import os
+
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
+from config import (EMBEDDING_MODEL, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL, TOP_K,
+                    embedding_device)
+from ingest.index import open_collection
+
+
+def _model_kwargs() -> dict:
+    """fp16 on GPU: the LLM shares the 24 GB card; with both models in fp32 (5.1 GiB) Windows spilled to shared
+    memory and generation went from ~3 s to ~60 s. fp16 (2.1 GiB) gave the same top-5 on the smoke questions."""
+    return {"model_kwargs": {"torch_dtype": "float16"}} if embedding_device() == "cuda" else {}
+
+
+def _release_gpu_cache() -> None:
+    if embedding_device() == "cuda":
+        import torch
+        torch.cuda.empty_cache()   # hand the activations' memory back before the LLM runs
+
+
+@lru_cache(maxsize=1)
+def _embedder():
+    from sentence_transformers import SentenceTransformer
+    return SentenceTransformer(EMBEDDING_MODEL, device=embedding_device(), **_model_kwargs())
+
+
+@lru_cache(maxsize=1)
+def _reranker():
+    from sentence_transformers import CrossEncoder
+    return CrossEncoder(RERANKER_MODEL, max_length=RERANKER_MAX_LENGTH, device=embedding_device(),
+                        **_model_kwargs())
+
+
+@lru_cache(maxsize=1)
+def _collection():
+    return open_collection()
+
+
+def warmup(rerank: bool = True) -> None:
+    """Load models and index outside any timer."""
+    _collection()
+    _embedder().encode(["warmup"], normalize_embeddings=True)
+    if rerank:
+        _reranker().predict([("warmup", "warmup")])
+    _release_gpu_cache()
+
+
+def search(question: str, k: int = TOP_K, rerank: bool = True) -> list[dict]:
+    """Top-k chunks: {chunk_id, text, score, **metadata}, best first."""
+    n = max(k, RERANK_CANDIDATES) if rerank else k
+    vector = _embedder().encode([question], normalize_embeddings=True).tolist()
+    res = _collection().query(query_embeddings=vector, n_results=n)
+    hits = [
+        {"chunk_id": cid, "text": doc, "score": 1 - dist, **meta}
+        for cid, doc, dist, meta in zip(res["ids"][0], res["documents"][0], res["distances"][0], res["metadatas"][0])
+    ]
+    if rerank:
+        scores = _reranker().predict([(question, h["text"]) for h in hits])
+        for h, s in zip(hits, scores):
+            h["score"] = float(s)
+        hits.sort(key=lambda h: h["score"], reverse=True)
+    _release_gpu_cache()
+    return hits[:k]

@@ -15,6 +15,7 @@
 .venv/Scripts/python -m ingest.chunker        # PDFs → data/processed/chunks.jsonl
 .venv/Scripts/python -m ingest.index          # chunks → Chroma data/index/ (collection pe_regs, recreated)
 .venv/Scripts/python -m scripts.report_chunks # counts, samples, anomalies, coverage, surviving junk
+.venv/Scripts/python ask.py "pregunta"           # answer + sources + timings (needs Ollama)
 .venv/Scripts/python -m pytest -q tests
 ```
 

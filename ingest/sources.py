@@ -22,6 +22,10 @@ class DocSpec:
     end_marker: re.Pattern | None = None          # this line and everything after it is dropped
     article_notes: dict[str, str] = field(default_factory=dict)  # article label -> note
     available: bool = True
+    # how answers cite this document: "(<cite_name>, art. 45 — <cite_version>)"
+    cite_name: str = ""
+    cite_version: str = ""
+    scope: str = "general"   # general = law / SUNEDU, applies to every university · utp = only UTP
 
 
 def _rx(*patterns: str) -> tuple[re.Pattern, ...]:
@@ -33,6 +37,8 @@ LEY_30220 = DocSpec(
     doc_id="ley30220",
     document="Ley 30220, Ley Universitaria",
     short="Ley 30220",
+    cite_name="Ley 30220",
+    cite_version="versión 02/07/2026",
     issuer="Congreso / El Peruano",
     version_date="2026-07-02",
     in_force=True,
@@ -49,6 +55,8 @@ RENATI = DocSpec(
     doc_id="renati",
     document="Reglamento RENATI (texto integrado)",
     short="Reglamento RENATI",
+    cite_name="Reglamento RENATI",
+    cite_version="texto integrado 03/2023",
     issuer="SUNEDU",
     version_date="2023-03",
     in_force=True,
@@ -73,6 +81,7 @@ RCD_0003_2026 = DocSpec(
     doc_id="rcd0003",
     document="RCD N° 0003-2026-SUNEDU-CD (modifica el Reglamento del Registro Nacional de Grados y Títulos)",
     short="RCD 0003-2026-SUNEDU-CD",
+    cite_name="RCD 0003-2026",
     issuer="SUNEDU",
     version_date="2026-01-15",
     in_force=True,
@@ -115,6 +124,8 @@ UTP_V13 = DocSpec(
     doc_id="utp_v13",
     document="Reglamento de Grados y Títulos UTP v13",
     short="Reglamento GyT UTP v13",
+    cite_name="Reglamento GyT UTP v13",
+    scope="utp",
     issuer="UTP",
     version_date="2026-10-21",
     in_force=True,
@@ -128,6 +139,8 @@ UTP_V05 = DocSpec(
     doc_id="utp_v05",
     document="Reglamento de Grados y Títulos UTP v05",
     short="Reglamento GyT UTP v05",
+    cite_name="Reglamento GyT UTP v05",
+    scope="utp",
     issuer="UTP",
     version_date="2022-12-07",
     in_force=False,           # replaced by v13: trap document

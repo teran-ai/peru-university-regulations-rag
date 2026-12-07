@@ -19,6 +19,23 @@ def embedding_device() -> str:
     import torch
     return "cuda" if torch.cuda.is_available() else "cpu"
 
+
+# Retrieval: RERANK_CANDIDATES by embeddings, reordered by the reranker, TOP_K go to the LLM
+RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"   # Apache-2.0, no trust_remote_code
+RERANKER_MAX_LENGTH = 512
+RERANK_CANDIDATES = 50
+TOP_K = 5
+
+# Generation: local LLM in Ollama
+OLLAMA_URL = "http://localhost:11434"
+LLM_MODEL = "gemma4:26b"
+LLM_TEMPERATURE = 0
+LLM_SEED = 42
+LLM_NUM_CTX = 8192          # fail if the prompt reaches it (prompt_eval_count)
+LLM_THINK = False           # gemma4 supports thinking: off, we want the answer only
+LLM_TIMEOUT_S = 300
+PROMPT_TEMPLATE = ROOT / "prompts" / "answer_es.txt"
+
 # Chroma
 COLLECTION = "pe_regs"
 
