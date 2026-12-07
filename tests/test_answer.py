@@ -74,7 +74,7 @@ def test_context_marks_derogated_chunks_and_scope():
 
 
 def test_context_includes_note_of_in_force_chunk():
-    note = "Amendment took effect within max 60 business days counted from 2026-01-17"
+    note = "La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el 17/01/2026"
     ctx = build_context([chunk(RCD, "RNGT art. 11 (amended by RCD 0003-2026 art. 1)", note=note)])
     assert f"NOTA: {note}" in ctx and "VIGENCIA: vigente" in ctx
 
@@ -108,8 +108,8 @@ UTP13 = chunk(UTP, "Artículo 13", chunk_id="u13")
 UTP22 = chunk(UTP, "Artículo 22", chunk_id="u22")
 LEY45 = chunk(LEY, "Artículo 45", chunk_id="l45")
 RNGT11 = chunk(RCD, "RNGT art. 11 (amended by RCD 0003-2026 art. 1)", chunk_id="n11",
-               note="Amendment took effect within max 60 business days counted from 2026-01-17 "
-                    "(RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force.")
+               note="La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el "
+                    "17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.")
 
 
 def test_invented_suffix_is_replaced_by_the_exact_citation():

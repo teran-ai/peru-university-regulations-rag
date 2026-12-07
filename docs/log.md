@@ -62,3 +62,10 @@
 - **Correcciones:** #10 tenía la respuesta mal (la sustentación UTP es en acto público **o privado**); #3 y #15 con fuentes o respuesta incompletas; #6, #9, #12, #16 con `must_say` débil o que fallaría con una respuesta correcta; #13 precisión ("a más tardar"); #16 tipo `sunedu`, no `cross_doc`.
 - **Reglas del comparador** (aún sin implementar) en `eval/README.md`: sin mayúsculas ni tildes, inicio de palabra, cifras "(2)" en dos variantes, aviso fijo excluido, respuesta completa vs solo LLM.
 - **Hallazgos de ingesta durante la revisión:** año falso "20143" (corregido); pendientes: salto de línea antes de “Observado” (RENATI art. 20), nota (**) partida (RENATI art. 8), nota de RNGT 9/11 en inglés.
+
+## 2026-12-07 · Fix de ingesta: comillas, numerales en frase y nota del RNGT en español
+
+- **“Observado” (RENATI art. 20):** una línea que empieza con “ abría párrafo siempre. Ahora sigue la frase si la anterior está inconclusa (termina en minúscula, coma o guion) y la línea cierra la comilla o la anterior acaba en artículo/preposición. Lo mismo arregló RENATI art. 15, RNGT art. 16 y los considerandos de la RCD.
+- **Nota (\*\*) partida (RENATI art. 8):** "8.1, 8.2 y 8.3 del…" se leía como inicio del numeral 8.1. Un numeral abre párrafo solo si lo sigue una mayúscula; el art. 8 pasa de 3 a 2 partes con la nota entera. Igual en Ley art. 98 y RENATI art. 19.
+- **Nota de vigencia de RNGT 9 y 11:** ahora en español, porque el usuario la lee en la respuesta.
+- Fragmentos: RENATI 53 → 52, RCD 20 → 21 (considerandos en 5 partes), total 331. Reindexado, 96 tests OK, las 25 fuentes del set se encuentran.

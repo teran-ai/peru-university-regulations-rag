@@ -76,6 +76,10 @@ RENATI = DocSpec(
     ),
 )
 
+# Validity of the RNGT arts. 9 and 11 amendments, resolved here so the LLM never computes the date.
+_RNGT_VALIDITY_NOTE = ("La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el 17/01/2026 "
+                       "(RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.")
+
 RCD_0003_2026 = DocSpec(
     file="sunedu_rcd-0003-2026.pdf",
     doc_id="rcd0003",
@@ -104,10 +108,9 @@ RCD_0003_2026 = DocSpec(
     ),
     end_marker=re.compile(r"^Regístrese y publíquese"),   # closing formula and signature
     article_notes={
-        "RNGT art. 9": ("Amendment took effect within max 60 business days counted from 2026-01-17 "
-                         "(RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force."),
-        "RNGT art. 11": ("Amendment took effect within max 60 business days counted from 2026-01-17 "
-                         "(RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force."),
+        # in Spanish: the user reads it in the answer ("Nota (RNGT art. 11): …")
+        "RNGT art. 9": _RNGT_VALIDITY_NOTE,
+        "RNGT art. 11": _RNGT_VALIDITY_NOTE,
     },
 )
 

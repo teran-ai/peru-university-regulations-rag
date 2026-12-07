@@ -32,9 +32,26 @@ CHAPTER_REMOVED_RX = re.compile(
     r"Capítulo eliminado al haberse derogado sus dos únicos artículos (\d+)° y (\d+)° por (.+?\d{4})\.", re.DOTALL
 )
 # a paragraph starts at a numeral, a literal, a note or after a sentence end
-# "[nota N]" opens a footnote line (see ingest.load_pdf._line_text)
-BLOCK_START_RX = re.compile(r"^(Nota del capítulo:|\[nota \d+\]|\d+\.\d+|[a-zñ]\)|[ivx]+\)|\(\*+\)|•|-\s|“)")
+# "[nota N]" opens a footnote line (see ingest.load_pdf._line_text). A numeral opens a paragraph only when a
+# capital follows ("8.2 Las…"): "8.1, 8.2 y 8.3 del…", "98.2 los…" or "4.5 de los…" are references inside a
+# sentence. "“" is handled in _quote_opens_block.
+BLOCK_START_RX = re.compile(
+    r"^(Nota del capítulo:|\[nota \d+\]|\d+(?:\.\d+)+\.?\s+(?![a-zñ])|[a-zñ]\)|[ivx]+\)|\(\*+\)|•|-\s)"
+)
 NOTE_START_RX = re.compile(r"^\(\*+\)")
+# words a sentence cannot end with: a line ending in one continues on the next line
+_OPEN_WORDS = frozenset("el la los las lo del de al a en con por para y o u un una sus su que".split())
+
+
+def _quote_opens_block(prev: str, line: str) -> bool:
+    """A line opening with “ starts a paragraph (the Ley quotes amended numerals: “45.1 …, “Artículo 12 …) unless it
+    continues an unfinished sentence with a quoted term: 'el rótulo ⏎ “Observado” en…', 'de acuerdo con las ⏎
+    “Directrices…', 'Anexo N° 04 - ⏎ “Manual…”'."""
+    if not line.startswith("“"):
+        return False
+    unfinished = re.search(r"[a-záéíóúñü,\-]$", prev) is not None
+    last_word = prev.split()[-1].lower() if prev.split() else ""
+    return not (unfinished and ("”" in line or last_word in _OPEN_WORDS))
 
 
 # ---------------------------------------------------------------- units
@@ -222,6 +239,7 @@ def paragraphs(lines: list[Line], vocab: frozenset[str] | None = None) -> list[P
         new_block = (
             prev is None
             or BLOCK_START_RX.match(ln.text)
+            or _quote_opens_block(prev.text, ln.text)
             or (prev.text[-1:] in ".:;" and (ln.text[:1].isupper() or ln.text[:1].isdigit()))
         )
         if new_block:

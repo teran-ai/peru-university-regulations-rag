@@ -28,7 +28,8 @@ oficiales de abajo.
   arts. 17–18 del RENATI no aparecen impresos en el texto integrado: sus fragmentos se construyen a partir de la
   nota "Capítulo eliminado al haberse derogado sus dos únicos artículos".
 - **RCD 0003-2026:** cita los artículos del RNGT que modifica; se indexan como `RNGT art. N (amended by RCD
-  0003-2026 art. 1)`. Los arts. 9 y 11 del RNGT llevan la nota "Amendment took effect within max 60 business days
-  counted from 2026-01-17 (RCD 0003-2026 art. 3), i.e. by approx. mid-April 2026; already in force." La fecha ya
-  viene resuelta en la nota para que el LLM nunca la calcule.
+  0003-2026 art. 1)`. Los arts. 9 y 11 del RNGT llevan la nota "La modificación entró en vigencia a más tardar a los
+  60 días hábiles contados desde el 17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está
+  vigente.", en español porque el usuario la lee en la respuesta. La fecha ya viene resuelta para que el LLM nunca
+  la calcule.
 - **Ley 30220:** incluye los artículos 42-A, 65-A, 96-A, 96-B y 96-C, agregados por leyes posteriores.

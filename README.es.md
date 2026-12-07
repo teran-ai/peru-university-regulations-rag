@@ -37,26 +37,25 @@ pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-5 ◄───
 $ .venv/Scripts/python ask.py "¿En cuánto tiempo debe la universidad pedir a SUNEDU la inscripción de un grado después de expedir el diploma?"
 
 El Secretario General o quien haga sus veces de las universidades, instituciones y escuelas de educación
-superior, debe presentar ante la Dirección de Documentación e Información Universitaria y Registro de Grados y
-Títulos, la solicitud de inscripción del grado o título según corresponda, dentro de los treinta (30) días
-hábiles siguientes a la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por
-RCD 0003-2026).
+superior, debe presentar la solicitud de inscripción del grado o título ante la Dirección de Documentación e
+Información Universitaria y Registro de Grados y Títulos dentro de los treinta (30) días hábiles siguientes a
+la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por RCD 0003-2026).
 
-Nota (RNGT art. 11): Amendment took effect within max 60 business days counted from 2026-01-17 (RCD 0003-2026
-art. 3), i.e. by approx. mid-April 2026; already in force.
+Nota (RNGT art. 11): La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el
+17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.
 
 Información referencial basada en normas públicas; verifica el texto oficial vigente.
 
 Coverage: full
 
 Retrieved sources (rerank score):
-  [A] rcd0003-0010     0.997  in force     cited  (RNGT art. 11, modificado por RCD 0003-2026)
-  [B] rcd0003-0009     0.997  in force     -      (RNGT art. 9, modificado por RCD 0003-2026)
-  [C] rcd0003-0011     0.937  in force     -      (RNGT art. 12, modificado por RCD 0003-2026)
-  [D] renati-0034      0.690  in force     -      (Reglamento RENATI, art. 22 — texto integrado 03/2023)
-  [E] rcd0003-0001     0.676  in force     -      (RCD 0003-2026, considerandos)
+  [A] rcd0003-0011     0.997  in force     cited  (RNGT art. 11, modificado por RCD 0003-2026)
+  [B] rcd0003-0010     0.997  in force     -      (RNGT art. 9, modificado por RCD 0003-2026)
+  [C] rcd0003-0012     0.937  in force     -      (RNGT art. 12, modificado por RCD 0003-2026)
+  [D] renati-0033      0.723  in force     -      (Reglamento RENATI, art. 22 — texto integrado 03/2023)
+  [E] rcd0003-0001     0.682  in force     -      (RCD 0003-2026, considerandos)
 
-Times: search 0.40s · generation 3.34s · total 3.74s · prompt 2544 tokens
+Times: search 0.50s · generation 3.39s · total 3.89s · prompt 2552 tokens
 ```
 
 La salida del programa (etiquetas, cobertura, fuentes, tiempos) está en inglés, como el código; la respuesta,

@@ -144,7 +144,7 @@ def test_rcd_nested_rngt_articles_and_own_articles():
     ]
     rngt9 = units[3]
     assert rngt9.note == RCD_0003_2026.article_notes["RNGT art. 9"]
-    assert "already in force" in rngt9.note
+    assert "ya está vigente" in rngt9.note and "17/01/2026" in rngt9.note
     assert units[2].note == ""
 
 
@@ -203,3 +203,34 @@ def test_split_never_starts_a_part_with_a_note(monkeypatch):
     groups = split_paragraphs(paras, budget=5)
     assert all(not g[0].text.startswith("(*)") for g in groups)
     assert [p.text for p in groups[1]] == ["cinco seis siete ocho", "(*) Numeral modificado por ley"]
+
+
+# --- paragraph starts: quoted terms and numeral references inside a sentence --------------------------
+
+def _texts(*lines):
+    return [p.text for p in paragraphs([Line(1, t) for t in lines])]
+
+
+def test_quoted_term_continues_an_unfinished_sentence():
+    assert _texts("incluyen, de forma preventiva, el rótulo", "“Observado” en el registro del trabajo") == \
+        ["incluyen, de forma preventiva, el rótulo “Observado” en el registro del trabajo"]
+    assert len(_texts("se efectúa de acuerdo con las", "“Directrices para el procesamiento de información en")) == 1
+    assert len(_texts("los campos establecidos en el Anexo N° 04 -", "“Manual de Instrucciones del llenado”,")) == 1
+
+
+def test_quote_still_opens_amended_numerals_and_articles():
+    assert len(_texts("Los requisitos mínimos son los siguientes:", "“45.1 Grado de Bachiller: requiere haber")) == 2
+    assert len(_texts("Artículo 13. Finalidad", "“13.1. La Superintendencia Nacional de")) == 2
+    assert len(_texts("DISPOSICIONES GENERALES", "“Artículo 1. Objeto de la Ley")) == 2
+
+
+def test_numeral_reference_inside_a_sentence_does_not_open_a_paragraph():
+    assert _texts("las disposiciones contenidas en los numerales", "8.1, 8.2 y 8.3 del Artículo 8° se implementarán") == \
+        ["las disposiciones contenidas en los numerales 8.1, 8.2 y 8.3 del Artículo 8° se implementarán"]
+    assert len(_texts("En los casos previstos en los incisos 98.1 y", "98.2 los postulantes se sujetan")) == 1
+    assert len(_texts("deberá aplicarse lo dispuesto en el numeral", "4.5 de los “Criterios técnicos")) == 1
+
+
+def test_numeral_followed_by_a_capital_opens_a_paragraph():
+    assert len(_texts("conducentes a grados y títulos registrados", "20.1 En caso la universidad")) == 2
+    assert len(_texts("Artículo 126. Bienestar universitario", "126.1. Las universidades brindan")) == 2
