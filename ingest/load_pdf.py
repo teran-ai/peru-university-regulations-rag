@@ -32,6 +32,47 @@ def normalize(text: str) -> str:
 MAX_WORD_GAP_AT_CENTRE = 8.0
 
 
+# Footnote numbers are digits much smaller than the rest of their line: superscript calls in the body (8 pt in a
+# 12 pt line, UTP "julio de 2014³") and the number that opens each footnote (6.5 pt in a 10 pt line). Read as
+# plain text they glue to the previous word ("20143"), so they are written as "[nota 3]".
+FOOTNOTE_SIZE_RATIO = 0.75
+
+
+def _line_text(line: dict) -> str:
+    """Text of an extracted line, with footnote numbers written as "[nota N]"."""
+    text, chars = line["text"], line.get("chars") or []
+    sizes = [round(c["size"], 1) for c in chars if c["text"].strip()]
+    if not sizes:
+        return text
+    body = max(set(sizes), key=sizes.count)
+    small = {id(c) for c in chars if c["text"].isdigit() and c["size"] <= FOOTNOTE_SIZE_RATIO * body}
+    if not small:
+        return text
+    # walk the line text and its chars together: the text is the chars plus the spaces pdfplumber inserted
+    out: list[str] = []
+    marker: list[str] = []
+    i = 0
+    for c in chars:
+        t = c["text"]
+        while i < len(text) and text[i:i + len(t)] != t:
+            out.append(text[i])
+            i += 1
+        if i >= len(text):
+            return text                     # could not align chars with text: keep the line as extracted
+        if id(c) in small:
+            marker.append(t)
+        else:
+            if marker:
+                out.append(f" [nota {''.join(marker)}] ")
+                marker = []
+            out.append(t)
+        i += len(t)
+    if marker:
+        out.append(f" [nota {''.join(marker)}]")
+    out.append(text[i:])
+    return "".join(out)
+
+
 def _crosses_centre(line_words: list[dict], mid: float) -> bool:
     words = sorted(line_words, key=lambda w: w["x0"])
     if any(w["x0"] < mid < w["x1"] for w in words):
@@ -87,8 +128,8 @@ def load(spec: DocSpec) -> list[Line]:
             # vertical (rotated) margin text is not part of the body
             page = page.filter(lambda o: o.get("object_type") != "char" or o.get("upright", True))
             for region in _page_regions(page, spec):
-                for raw in region.extract_text_lines(return_chars=False):
-                    text = normalize(raw["text"])
+                for raw in region.extract_text_lines(return_chars=True):
+                    text = normalize(_line_text(raw))
                     if spec.end_marker and spec.end_marker.search(text):
                         return lines
                     if text and not is_dropped(text, spec):

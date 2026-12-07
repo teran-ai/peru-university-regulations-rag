@@ -32,7 +32,8 @@ CHAPTER_REMOVED_RX = re.compile(
     r"Capítulo eliminado al haberse derogado sus dos únicos artículos (\d+)° y (\d+)° por (.+?\d{4})\.", re.DOTALL
 )
 # a paragraph starts at a numeral, a literal, a note or after a sentence end
-BLOCK_START_RX = re.compile(r"^(Nota del capítulo:|\d+\.\d+|[a-zñ]\)|[ivx]+\)|\(\*+\)|•|-\s|“)")
+# "[nota N]" opens a footnote line (see ingest.load_pdf._line_text)
+BLOCK_START_RX = re.compile(r"^(Nota del capítulo:|\[nota \d+\]|\d+\.\d+|[a-zñ]\)|[ivx]+\)|\(\*+\)|•|-\s|“)")
 NOTE_START_RX = re.compile(r"^\(\*+\)")
 
 

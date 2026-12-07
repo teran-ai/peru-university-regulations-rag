@@ -60,3 +60,43 @@ def test_ley_end_marker_stops_before_signatures():
 
 def test_normalize_ligatures_and_spaces():
     assert normalize("modiﬁcado\tpor  la RCD ") == "modificado por la RCD"
+
+
+# --- footnote numbers ------------------------------------------------------------------------------
+
+from ingest.chunker import paragraphs
+from ingest.load_pdf import Line, _line_text
+
+
+def _line(parts):
+    """A pdfplumber-like line from (text, size) runs; spaces between runs are added like the textmap does."""
+    chars, text = [], ""
+    for k, (run, size) in enumerate(parts):
+        if k and run[0].isalpha():
+            text += " "
+        for ch in run:
+            chars.append({"text": ch, "size": size})
+            text += ch
+    return {"text": text, "chars": chars}
+
+
+def test_superscript_call_is_not_glued_to_the_year():
+    line = _line([("antes del 10 de julio de 2014", 12.0), ("3", 8.0), ("acceden al grado", 12.0)])
+    assert normalize(_line_text(line)) == "antes del 10 de julio de 2014 [nota 3] acceden al grado"
+
+
+def test_two_digit_call_and_call_at_line_end():
+    assert normalize(_line_text(_line([("máxima rigurosidad", 12.0), ("10", 8.0)]))) == "máxima rigurosidad [nota 10]"
+
+
+def test_footnote_line_number_and_normal_digits():
+    footnote = _line([("3", 6.5), ("Vigencia de la Ley Universitaria N° 30220.", 10.0)])
+    assert normalize(_line_text(footnote)) == "[nota 3] Vigencia de la Ley Universitaria N° 30220."
+    plain = _line([("un mínimo de 48 créditos y 360 horas", 12.0)])
+    assert _line_text(plain) == plain["text"]
+
+
+def test_footnote_line_opens_its_own_paragraph():
+    ps = paragraphs([Line(6, "5) No tener deudas pendientes con la universidad."),
+                     Line(6, "[nota 1] Ver Cuarta Disposición Transitoria del presente reglamento.")])
+    assert [p.text[:8] for p in ps] == ["5) No te", "[nota 1]"]
