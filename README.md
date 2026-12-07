@@ -1,51 +1,121 @@
 # peru-university-regulations-rag
-Local RAG over Peruvian university regulations (Ley 30220, SUNEDU, university rules) on degrees and diplomas — cites the norm and its version date. 100% local with Ollama.
 
-Status: ingestion, index and CLI answers with citations (phases 0–3). No evaluation set yet.
+[Versión en español](README.es.md)
 
-## Corpus
+Local RAG over Peruvian university regulations on academic degrees and professional titles (Ley 30220, SUNEDU
+regulations, a university's own rules). It answers in Spanish, cites the norm and its version date, flags
+derogated provisions and never presents a single university's rule as a general one. 100% local with Ollama:
+no external APIs.
 
-See [`docs/sources.md`](docs/sources.md) for the documents, their official links and whether each one is in force.
-The PDFs are not versioned: download them into `data/` with the file names listed there.
+**Status:** ingestion, index and CLI answers with citations (phases 0–3). The evaluation set has been started
+(`eval/questions.csv`, in progress); retrieval is not tuned until it is ready.
 
-## How to run
+## How it works
 
-Requirements: Python 3.14, [Ollama](https://ollama.com) ≥ 0.40 with `gemma4:26b` (~18 GB). An NVIDIA GPU is optional.
+```
+PDFs ──► one chunk per article ──► bge-m3 embeddings ──► Chroma
+                                                           │
+question ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-5 ◄──┘
+                                       │
+                                       ▼
+                         gemma4:26b (Ollama, temperature 0)
+                                       │
+                                       ▼
+        code: exact citations + notes of cited chunks + fixed disclaimer
+```
+
+- **Chunks:** one article or disposition per chunk, with metadata for document, article, version date, whether it
+  is in force and a note (for example, which norm derogated it).
+- **Prompt:** the model only sees the 5 retrieved chunks. Each chunk comes with its citation, its scope
+  (law/SUNEDU vs university-only), its validity and its note.
+- **After generation:** code rewrites any citation the model altered into the exact one, appends the notes of
+  the cited chunks and the disclaimer, so these parts never depend on the model.
+
+## Example
+
+```text
+$ .venv/Scripts/python ask.py "¿En cuánto tiempo debe la universidad pedir a SUNEDU la inscripción de un grado después de expedir el diploma?"
+
+El Secretario General o quien haga sus veces de las universidades, instituciones y escuelas de educación
+superior, debe presentar ante la Dirección de Documentación e Información Universitaria y Registro de Grados y
+Títulos, la solicitud de inscripción del grado o título según corresponda, dentro de los treinta (30) días
+hábiles siguientes a la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por
+RCD 0003-2026).
+
+Nota (RNGT art. 11): Amendment took effect within max 60 business days counted from 2026-01-17 (RCD 0003-2026
+art. 3), i.e. by approx. mid-April 2026; already in force.
+
+Información referencial basada en normas públicas; verifica el texto oficial vigente.
+
+Coverage: full
+
+Retrieved sources (rerank score):
+  [A] rcd0003-0010     0.997  in force     cited  (RNGT art. 11, modificado por RCD 0003-2026)
+  [B] rcd0003-0009     0.997  in force     -      (RNGT art. 9, modificado por RCD 0003-2026)
+  [C] rcd0003-0011     0.937  in force     -      (RNGT art. 12, modificado por RCD 0003-2026)
+  [D] renati-0034      0.690  in force     -      (Reglamento RENATI, art. 22 — texto integrado 03/2023)
+  [E] rcd0003-0001     0.676  in force     -      (RCD 0003-2026, considerandos)
+
+Times: search 0.40s · generation 3.34s · total 3.74s · prompt 2544 tokens
+```
+
+## Installation
+
+Requirements: Python 3.14 and [Ollama](https://ollama.com) 0.40 or later. An NVIDIA GPU is optional.
 
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
+ollama pull gemma4:26b          # ~18 GB
 ```
 
 **torch: GPU or CPU.** `requirements.txt` pulls torch from PyPI, which on Windows is the CPU-only build
-(`torch.__version__` ends in `+cpu`). That build works: the pipeline runs on CPU, just slower to embed.
-For an NVIDIA GPU, replace it with the CUDA build from the PyTorch index. Pinning `torch==2.15.0` alone is
-not enough, because pip treats the installed `+cpu` build as satisfying it:
+(`torch.__version__` ends in `+cpu`). That build works: everything runs on CPU, embeddings are just slower.
+For an NVIDIA GPU, replace it with the CUDA build from the PyTorch index. Pinning `torch==2.15.0` alone is not
+enough, because pip treats the installed `+cpu` build as satisfying it:
 
 ```bash
 .venv/Scripts/python -m pip install "torch==2.15.0+cu134" --index-url https://download.pytorch.org/whl/cu134
 .venv/Scripts/python -c "import torch; print(torch.__version__, torch.cuda.is_available())"   # 2.15.0+cu134 True
 ```
 
-`config.embedding_device()` picks `cuda` when `torch.cuda.is_available()` and falls back to `cpu` otherwise;
-no setting to change.
+`config.embedding_device()` picks `cuda` when available and falls back to `cpu`; there is no setting to change.
+On a GPU the embedder and reranker load in fp16 so they fit next to the LLM (in fp32, Windows spilled to shared
+memory and each answer took ~60 s instead of ~3 s).
 
-```bash
-.venv/Scripts/python -m ingest.chunker         # PDFs → data/processed/chunks.jsonl
-.venv/Scripts/python -m ingest.index           # embeddings (BAAI/bge-m3) → Chroma in data/index/
-.venv/Scripts/python -m scripts.report_chunks  # ingestion report
-```
+If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (`ingest.chunker`, `ingest.index` and
+`rag/search.py` already set it by default).
 
-Ask a question (answers in Spanish, with citations, retrieved sources and timings):
+## Usage
 
-```bash
-ollama pull gemma4:26b
-.venv/Scripts/python ask.py "¿Qué requisitos pide la Ley 30220 para obtener el grado de bachiller?"
-.venv/Scripts/python ask.py --no-rerank "..."   # embeddings only, without the reranker
-```
+1. **Corpus.** [`docs/sources.md`](docs/sources.md) lists the documents, their official links and whether each
+   one is in force. The PDFs are not versioned: download them into `data/` with the file names listed there.
+2. **Build the index:**
 
-Answers use only the retrieved chunks, separate Ley/SUNEDU rules from UTP-only rules, flag derogated
-provisions, and end with a fixed disclaimer. On a GPU the embedder and reranker load in fp16 so they fit next
-to the LLM (in fp32 Windows spilled to shared memory and generation took ~60 s instead of ~3 s).
+   ```bash
+   .venv/Scripts/python -m ingest.chunker         # PDFs → data/processed/chunks.jsonl
+   .venv/Scripts/python -m ingest.index           # embeddings (BAAI/bge-m3) → Chroma in data/index/
+   .venv/Scripts/python -m scripts.report_chunks  # ingestion report: counts, samples, anomalies, junk
+   ```
 
-If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (the scripts set it by default).
+3. **Ask:**
+
+   ```bash
+   .venv/Scripts/python ask.py "¿Qué requisitos pide la Ley 30220 para obtener el grado de bachiller?"
+   .venv/Scripts/python ask.py --no-rerank "..."   # embeddings only, without the reranker
+   ```
+
+4. **Tests:** `.venv/Scripts/python -m pytest -q tests` (no Ollama or GPU needed).
+
+## Limits
+
+- **Small corpus:** 4 documents (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD and the UTP Reglamento
+  de Grados y Títulos v13). Other universities' rules are not covered.
+- **Pending:** the UTP v05 regulation (the official link now serves v13) and a complete, verified evaluation set.
+- **Known weak spot:** a general question can retrieve only university-specific chunks (see `docs/log.md`).
+- **Not legal advice:** answers are for reference only; always check the official text in force.
+
+## Notes and log
+
+Study notes and the project log are in Spanish: [`docs/log.md`](docs/log.md) (decisions, problems, numbers)
+and [`docs/notes/playbook.md`](docs/notes/playbook.md) (how this RAG is built, step by step).

@@ -1,40 +1,43 @@
-# Log
+# Bitácora
 
-## 2026-12-07 · Phases 0–2: environment, ingestion + chunking, index
+## 2026-12-07 · Fases 0–2: entorno, ingesta + fragmentación, índice
 
-- **Goal:** clean article-level chunks from the 4 available PDFs and a local vector index. No answer generation.
-- **Environment:** Python 3.14.6 venv, torch 2.15.0+cu134 (PyPI gave `+cpu` again), RTX 5090, pdfplumber (MIT,
-  chosen over PyMuPDF/AGPL for a public repo), bge-m3 + Chroma reused from the playbook; tokens counted with the
-  bge-m3 tokenizer.
-- **Decisions:** two-column pages (Ley, RENATI) read column by column, with centred titles as full-width bands;
-  derogated provisions kept as short `in_force=false` chunks with the derogating norm in `note`; RCD 0003-2026
-  splits into its own articles + the RNGT articles it amends/incorporates.
-- **Problem → fix:** UTP "v05" download is a copy of v13 (identical text) → pending, not ingested.
-  8 Ley articles open with “ → regex accepts it. Chapter-name notes were loose chunks → attached to the chapter's
-  first article. Line-final hyphens: "009- 2015" → kept without space; "autode- terminativa" → rejoined only
-  when the fragment is never a standalone word in the document (keeps "económico-financiera").
-- **Numbers:** 331 chunks (Ley 177, RENATI 53, RCD 20, UTP v13 81) · 11 not in force · coverage 100 %
-  (Ley 138 incl. 5 "-A/-B/-C", RENATI 30, UTP 69, RCD 15) · junk hits 0 · 1 chunk > 600 tok (753, one long paragraph) · 41 tests OK · index 4 s on GPU (CPU fallback in `config.embedding_device()`).
-- **Pending:** real UTP v05; evaluation set (questions + verified quotes) before tuning retrieval.
+- **Objetivo:** fragmentos limpios por artículo de los 4 PDF disponibles y un índice vectorial local, sin generar respuestas.
+- **Entorno:** Python 3.14.6, torch 2.15.0+cu134 (PyPI dio `+cpu`), RTX 5090, pdfplumber (MIT; no PyMuPDF/AGPL por ser repo
+  público), bge-m3 + Chroma del playbook anterior; tokens contados con el tokenizador de bge-m3.
+- **Decisiones:** Ley y RENATI a dos columnas, leídas columna por columna; derogados como fragmentos `in_force=false` con la
+  norma derogatoria en `note`; la RCD 0003-2026 se divide en sus artículos + los del RNGT que modifica o incorpora.
+- **Problema → solución:** la "v05" de la UTP es copia de la v13 → pendiente. Artículos que abren con “ → la regex lo acepta.
+  Notas de capítulo sueltas → al primer artículo. "autode- terminativa" se une solo si el fragmento nunca es palabra suelta.
+- **Cifras:** 331 fragmentos (Ley 177, RENATI 53, RCD 20, UTP 81) · 11 no vigentes · cobertura 100 % · basura 0 · 41 tests.
+- **Pendiente:** v05 real de la UTP; set de evaluación (preguntas + citas verificadas) antes de ajustar la búsqueda.
 
-## 2026-12-07 · Phase 3: answer generation (CLI)
+## 2026-12-07 · Fase 3: generación de respuestas (CLI)
 
-- **Built:** `rag/search.py` (bge-m3 top-50 → bge-reranker-v2-m3 top-5, `--no-rerank`), `rag/answer.py`, `ask.py`;
-  `gemma4:26b`, temperature 0, seed 42, num_ctx 8192, think off. Prompt: playbook v1 + norm rules + narrow premise fix.
-- **Decisions:** citation, scope, validity and note built from metadata; disclaimer appended by code; "not covered"
-  phrase only when nothing is relevant, `Los documentos no cubren: …` for partial. RNGT 9/11 note made factual.
-- **Problem → fix:** generation 50–70 s with embedder + reranker in fp32 on the GPU (5.1 GiB, spilled to shared
-  memory) → fp16 + `empty_cache`: 2.1 GiB, 2.4–4.4 s, same top-5. Grouped "(A; B)" citations → match the core.
-- **Smoke (6 q):** 2.6–4.6 s each; #3 says art. 17 is derogated; #6 "no cubren". Issues: #2 omits the NOTA;
-  #5 retrieves only UTP chunks; the LLM alters citations ("— versión vigente"). 65 tests OK.
+- **Construido:** `rag/search.py` (bge-m3 top-50 → bge-reranker-v2-m3 top-5, `--no-rerank`), `rag/answer.py`, `ask.py`;
+  `gemma4:26b`, temperatura 0, seed 42, num_ctx 8192, sin thinking. Prompt: v1 del playbook anterior + reglas de normas +
+  corrección de premisa acotada.
+- **Decisiones:** cita, ámbito, vigencia y nota armados desde los metadatos; aviso final agregado por código; la frase "no
+  cubren" solo si nada es relevante, `Los documentos no cubren: …` para lo parcial. Nota de RNGT 9/11 hecha factual.
+- **Problema → solución:** generación de 50–70 s con embeddings + reranker en fp32 en la GPU (5,1 GiB, desborde a memoria
+  compartida) → fp16 + `empty_cache`: 2,1 GiB, 2,4–4,4 s, mismo top-5. Citas agrupadas "(A; B)" → se compara el núcleo.
+- **Humo (6 p.):** 2,6–4,6 s cada una; #3 dice que el art. 17 está derogado; #6 "no cubren". Problemas: #2 omite la NOTA;
+  #5 solo recupera fragmentos de la UTP; el LLM altera citas ("— versión vigente"). 65 tests OK.
 
-## 2026-12-07 · Phase 3: notes and exact citations by code
+## 2026-12-07 · Fase 3: notas y citas exactas por código
 
-- **Built:** after generation, code rewrites citations the LLM altered ("— versión vigente", missing version) into
-  the exact CITA, then appends "Nota (RNGT art. 11): …" for each cited chunk with a note, before the disclaimer.
-  Only a suffix may follow the citation core, so "art. 17 y 18" is never cut to "art. 17". 73 tests OK.
-- **Smoke:** #2 now shows the RNGT art. 11 note; no altered citations left. #3 wording changed between runs at
-  temperature 0 (cites art. 17 only once) → Ollama output is not bit-stable; evaluate content, not exact text.
-- **For the eval set:** hard question #5 (plagiarism in a registered thesis): RENATI art. 20 falls #4 → #6 with
-  rerank, UTP wins on the literal word "plagio". Reranker unchanged until measured.
-- **Eval criterion:** every claim carries a citation (in #1 two requirements of Ley art. 45 had none).
+- **Construido:** tras generar, el código reemplaza las citas que el LLM alteró ("— versión vigente", versión faltante) por la
+  CITA exacta y agrega "Nota (RNGT art. 11): …" por cada fragmento citado con nota, antes del aviso final. Tras el núcleo
+  de la cita solo puede venir un sufijo, así "art. 17 y 18" nunca se recorta a "art. 17". 73 tests OK.
+- **Humo:** #2 ya muestra la nota del art. 11 del RNGT; no quedan citas alteradas. La redacción de #3 cambió entre corridas
+  con temperatura 0 → la salida de Ollama no es idéntica bit a bit; evaluar contenido, no texto exacto.
+- **Para el set de evaluación:** pregunta difícil #5 (plagio en tesis registrada): RENATI art. 20 baja de #4 a #6 con
+  rerank; la UTP gana por la palabra literal "plagio". El reranker no se toca hasta medirlo.
+- **Criterio de evaluación:** cada afirmación lleva cita (en #1 dos requisitos del art. 45 de la Ley quedaron sin cita).
+
+## 2026-12-07 · Idioma de la documentación
+
+- **Decisión:** `README.md` en inglés (portada pública) y `README.es.md` en español; bitácora, fuentes y apuntes de estudio
+  (`docs/notes/`) en español; código, tests y commits siguen en inglés. Regla actualizada en `CLAUDE.md`.
+- **Hecho:** se tradujeron `docs/log.md` y `docs/sources.md`; nuevo `docs/notes/playbook.md`, escrito desde cero con lo
+  aprendido en este repo.
