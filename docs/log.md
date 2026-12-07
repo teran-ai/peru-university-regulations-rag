@@ -92,3 +92,17 @@
 3. **Prompt:** el LLM no escribe las notas; las agrega el código (nota repetida en #13 y #16).
 4. **Ingesta:** quitar los marcadores "[nota N]" del texto que llega al LLM (#1).
 5. **Eval:** alternativas " / " en `expected_sources` (#3: art. 43 / art. 45) y `must_say` de #15 ("todas / general").
+
+## 2026-12-07 · Mejora 1: diversidad por documento (`exp-diversity`, con reranker, apagada por defecto)
+
+- **Qué:** `--diversity 4` = máx. 4 fragmentos por documento en el top-5 (`MAX_PER_DOC = None` por defecto). N elegido simulando sobre los 50 candidatos: N=4 recupera 22/25 fuentes (base 21), deja igual el top-5 de #15 y mete RENATI art. 20 en #1; N=3 y N=2 cambian 16–18 filas y N=3 pierde una fuente de #13.
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base rerank, mano | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| base, auto (M say · R recup. · C cita · V cob.) | MRC | | C | | | | | | | | | | | | M | | MV | |
+| exp, auto | RC | | C | | | | | | | | | | | | M | | MV | |
+| cambió (● fragmentos y texto · ○ solo fragmentos) | ● | | ● | | | | ● | | | ● | | | | ● | | | ○ | ○ |
+
+- **Resultado:** #1 ahora responde con RENATI art. 20 (“Observado”, 15 días hábiles) además de la UTP; siguen faltando RENATI 21, 22 y RNGT 17-A (puestos 10, 12 y 37 de 50). #15 igual. Ninguna fila empeora en los controles automáticos. En #11 los 50 candidatos son de RENATI: el tope no cambia nada.
+- **Pendiente:** calificar a mano las 7 filas que cambiaron en `eval/results/2026-12-07_exp-diversity.xlsx` (las 11 idénticas traen el veredicto de la línea base en `suggested`) antes de decidir si se adopta.
