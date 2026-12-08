@@ -10,6 +10,7 @@
   What is not adopted stays as a switched-off option and is logged.
 - Before changing something, inspect and show the data.
 - Log entries in `docs/log.md`: max 10 lines each, in Spanish.
+- Every change to `docs/playbook.md` is mirrored in `docs/playbook.es.md` (Spanish translation), in the same commit.
 
 ## Commands (Git Bash, from the repo root)
 

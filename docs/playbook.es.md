@@ -1,0 +1,377 @@
+# Playbook: un RAG local sobre normas legales
+
+[English version](playbook.md)
+
+Cómo se construyó este repo, fase por fase: las decisiones y por qué, los errores y sus correcciones, y los
+prompts de trabajo que guiaron cada paso, generalizados para poder reutilizarlos en otro RAG. Las cifras vienen
+de `docs/log.md` (en español); los números de pregunta (#N) se refieren a `eval/questions.csv`.
+
+Reglas de trabajo que se mantuvieron en todas las fases:
+
+- Mirar los datos antes de cambiar algo, y mostrarlos.
+- Correr un experimento a la vez, detrás de un flag. El valor por defecto cambia solo con aprobación. Lo que no se
+  adopta queda como opción apagada y se registra en el log.
+- Hacer un commit por cambio. El push lo hace una persona.
+- Todo lo que debe ser exacto (citas, notas, fechas, avisos) lo produce el código, nunca el LLM.
+
+---
+
+## 0. Selección del corpus
+
+### Decisiones
+
+- **Un solo tema:** grados académicos y títulos profesionales. Un corpus acotado permite evaluar a mano.
+- **Una jerarquía legal dentro del corpus:** ley (Ley 30220) > ente regulador (SUNEDU: RENATI, RCD 0003-2026) >
+  universidad (reglamento de la UTP). Así las preguntas pueden probar el ámbito ("¿lo exige la ley o solo la
+  universidad?").
+- **Documentos que ponen a prueba la vigencia:**
+  - una norma modificatoria (RCD 0003-2026), que cambia artículos de otro reglamento con entrada en vigor
+    diferida;
+  - una versión sustituida como **documento trampa** (UTP v05 reemplazada por la v13). El RAG nunca debe citar la
+    trampa como vigente.
+- **Solo fuentes públicas y oficiales.** Cada archivo figura en `docs/sources.md` con su enlace oficial, fecha de
+  versión y vigencia.
+- **Licencias:**
+  - pdfplumber (MIT) en lugar de PyMuPDF (AGPL), porque el repo es público;
+  - los PDF son archivos de terceros, así que quedan fuera de git (`data/*.pdf`), y `docs/sources.md` indica dónde
+    descargarlos.
+- **Sin PDF escaneados en el pipeline base.** El OCR agrega una fuente de error que oculta todas las demás; se deja
+  para un experimento posterior y separado.
+
+### Errores y correcciones
+
+- **La "v05" descargada era la v13.** El enlace oficial ahora sirve la versión nueva, y el nombre del archivo
+  mentía. Se detectó comparando el texto ("Versión: 13", las mismas 22 páginas), no el nombre. El archivo está
+  registrado como `available=False` y no se ingesta hasta que aparezca una copia real.
+
+### Prompts (generalizados)
+
+- *"Build a corpus on one topic with a normative hierarchy (law > regulator > institution), at least one
+  amending act with deferred validity and one superseded document as a trap. Official public sources only. List
+  each with its link, version date and validity before writing code."*
+  - Sirve para: armar un corpus acotado y con trampas de vigencia, inventariado antes de escribir código.
+- *"Verify every downloaded file is the version it claims to be, by its content, not its name."*
+  - Sirve para: detectar archivos cuya versión real no coincide con la que dice el nombre o el enlace.
+
+---
+
+## 1. Ingesta y limpieza
+
+### Decisiones
+
+- **Una especificación por documento** (`ingest/sources.py`) en lugar de reglas globales: cada documento tiene su
+  propia caja de cuerpo, patrones a descartar, rango de páginas y marcador de fin. Cada PDF tiene su propio ruido.
+- **PDF impreso desde el navegador** (RCD 0003-2026): las líneas de fecha, URL y "n/12" de cada página se
+  descartan con patrones propios del documento.
+- **Exposición de motivos excluida:** las páginas 28–48 de RENATI son su *exposición de motivos*, no el
+  reglamento, así que solo se indexan las páginas 1–27.
+- **Las páginas a dos columnas** se leen en franjas horizontales: la columna izquierda y luego la derecha.
+  - Una línea cuenta como de ancho completo (título centrado) cuando el espacio entre palabras en el centro de la
+    página es **< 8 pt**.
+  - El espacio entre columnas mide ≥ 11,3 pt en RENATI y ≥ 16,9 pt en la Ley, así que 8 pt separa los dos casos
+    con margen.
+- **Palabras cortadas con guion:** "autode- terminativa" se une solo si la primera parte nunca aparece como
+  palabra suelta en el documento. Un compuesto real como "económico-financiera" se conserva.
+- **Llamadas a nota al pie:** un dígito cuyo tamaño es ≤ 0,75 del tamaño dominante de su línea se escribe como
+  `[nota N]`, y también el número que abre cada nota al pie. Una línea que empieza con `[nota N]` abre su propio
+  párrafo.
+- **Inicios de párrafo:**
+  - Una línea que empieza con “ continúa la oración cuando la línea anterior está inconclusa (termina en
+    minúscula, coma o guion) y, además, la línea cierra la cita o la línea anterior termina en artículo o
+    preposición.
+  - Un numeral abre párrafo solo cuando le sigue una mayúscula ("8.2 Las…"). En "8.1, 8.2 y 8.3 del…" es una
+    referencia dentro de una oración.
+- **Controles permanentes** en `scripts/report_chunks.py`, que se corren después de cada re-chunk:
+  - conteos por documento;
+  - cobertura de los artículos esperados;
+  - chunks muy cortos y muy largos;
+  - basura sobreviviente;
+  - fugas de maquetación (texto de encabezado dentro del cuerpo de un artículo, texto repetido en la ruta de
+    sección).
+
+  Meta: 100 % de cobertura, 0 basura, 0 fugas.
+
+### Errores y correcciones
+
+| Síntoma | Causa | Corrección |
+|---|---|---|
+| "DIGITAL RENATI (\*)" dentro del art. 20; "EN EL RECOLECTOR" repetido en la ruta | Un título centrado sin ninguna palabra que cruzara el centro se partía entre las dos columnas | Regla de 8 pt de espacio en el centro más un nuevo control de fugas de maquetación |
+| "10 de julio de 2014**3**": un año falso | Llamada a nota en superíndice (8 pt en texto de 12 pt) pegada a la palabra | Regla de proporción de tamaño → "2014 [nota 3]" |
+| Líneas de notas al pie fusionadas con el párrafo anterior | `[nota N]` no coincidía con ninguna regla de inicio de párrafo | Agregada a la regex de inicio de párrafo |
+| "el rótulo ⏎ “Observado”" | Toda línea que empezaba con “ abría un párrafo | Regla de oración inconclusa para las comillas |
+| Una nota (\*\*) partida entre chunks (RENATI art. 8) | "8.1, 8.2 y 8.3 del…" se leía como el inicio del numeral 8.1 | Un numeral debe ir seguido de mayúscula |
+| Caracteres sueltos | Texto vertical en los márgenes | Conservar solo los caracteres derechos |
+| Firmas después del texto del reglamento | Sin marcador de fin | `end_marker` por documento |
+
+Cada corrección reparó también otros casos con la misma causa; por eso se busca el patrón en todo el corpus antes
+de corregir.
+
+**Aún abierto:**
+- una nota al pie en un salto de página cae a mitad de oración ("cinco [nota 6] Ver…");
+- el LLM copia los marcadores `[nota N]` y el texto de las notas al pie en las respuestas (#1).
+
+### Prompts (generalizados)
+
+- *"Fix <symptom> in <document, article>. Search the whole corpus for the same pattern, add a permanent check to
+  the chunk report, regenerate, reindex, run the tests, report the chunks that changed (before/after), and
+  confirm every expected source of the eval set still resolves. Separate commit. Do not touch the eval file."*
+  - Sirve para: corregir un defecto de ingesta en todos sus casos y comprobar que no rompe el set de evaluación.
+- *"Write a log entry (max 4 lines): cause, the rule with its threshold and why that value, the new check,
+  chunks affected."*
+  - Sirve para: dejar en el log cada corrección de ingesta con su umbral justificado.
+- *"Fix the N pending ingestion issues in one commit, regenerate, reindex, test, confirm the eval sources, then
+  present the next plan and wait for my OK."*
+  - Sirve para: cerrar en bloque los problemas de ingesta pendientes y detenerse antes del siguiente paso.
+- *"Treat <data corruption found during review> before the baseline."*
+  - Sirve para: no medir la línea base sobre datos que ya se sabe que están corruptos.
+
+---
+
+## 2. Chunking y metadatos
+
+### Decisiones
+
+- **Un artículo (o disposición) = un chunk.** Es la unidad que se cita. Por encima de 600 tokens un chunk se
+  divide por numerales; los muy cortos se reportan, nunca se fusionan.
+- **Los tokens se cuentan con el tokenizador del modelo de embeddings** (bge-m3): ese es el límite que importa.
+- **Las notas se quedan con su artículo.** "(\*) Modificado por…" nunca abre un chunk.
+- **Las disposiciones derogadas se indexan** como chunks cortos con `in_force=false`, y `note` nombra la norma
+  derogatoria. Borrarlas haría imposible responder "fue derogado por…".
+  - Cuando el texto derogado no está impreso, el chunk se arma a partir de la nota del capítulo (RENATI
+    arts. 17–18).
+- **Normas modificatorias:** los artículos del reglamento modificado que contiene la RCD se indexan como `RNGT
+  art. N (amended by RCD 0003-2026 art. 1)`, aparte de los artículos propios de la RCD.
+- **La vigencia diferida es una nota factual:** "entró en vigencia a más tardar a los 60 días hábiles contados
+  desde el 17/01/2026, aprox. mediados de abril de 2026; ya está vigente".
+  - El LLM nunca calcula una fecha.
+  - La nota está en el idioma de la respuesta porque la lee el usuario.
+- **Metadatos en cada chunk:** archivo, documento, emisor, artículo, ruta de sección, tipo, parte, fecha de
+  versión, `in_force`, página, tokens, nota. Las citas se construyen con ellos.
+
+### Errores y correcciones
+
+- **Nota en inglés dentro de respuestas en español** (RNGT arts. 9 y 11) → reescrita en español. Todo lo que se
+  agrega a las respuestas debe estar en el idioma de la respuesta.
+- **Una nota partida entre dos partes** de un artículo largo → corregido antes, en la detección de párrafos
+  (fase 1), no cambiando el tamaño del chunk.
+
+### Prompts (generalizados)
+
+- *"Show the full chunk and metadata for <reference>, and for every expected source of eval row N."*
+  (`scripts/show_source.py`)
+  - Sirve para: revisar a mano el texto exacto y los metadatos de una fuente o de las fuentes de una fila del set.
+
+---
+
+## 3. Respuesta
+
+### Decisiones
+
+- **Búsqueda en dos etapas:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5. El reranker se puede apagar para
+  comparar.
+- **Cada chunk llega al LLM con** una CITA lista, un ÁMBITO (ley/regulador = todas las universidades, o solo
+  UTP), una VIGENCIA y una NOTA. El LLM copia las citas; nunca las construye.
+- **El código hace después de generar:**
+  1. normaliza las citas que el LLM alteró ("— versión vigente", una versión que falta) a la CITA exacta;
+  2. agrega "Nota (ref): …" por cada chunk citado que tenga nota;
+  3. agrega el aviso fijo.
+- **Regla de normalización:** después del núcleo de la cita solo puede venir un sufijo. "art. 17 y 18" nunca
+  debe recortarse a "art. 17".
+- **La cobertura usa frases fijas**, para que el código clasifique la respuesta sin leer texto libre:
+  - nada relevante → exactamente "Los documentos no cubren esta pregunta." (`none`);
+  - cubierta en parte → la parte cubierta con citas más "Los documentos no cubren: …" (`partial`);
+  - en otro caso, `full`.
+- **Jerarquía en la respuesta:** lo que aplica a todas las universidades se separa de lo que aplica solo a la
+  UTP. Una pregunta general no puede responderse solo con reglas de la UTP.
+- **Generación:** `gemma4:26b`, temperatura 0, seed 42, num_ctx 8192, sin thinking. Si el prompt llega a
+  num_ctx, falla en lugar de truncar en silencio.
+- **GPU:** el modelo de embeddings y el reranker en fp16, y la caché de torch se libera después de cada búsqueda.
+
+### Errores y correcciones
+
+- **50–70 s por respuesta:** el modelo de embeddings y el reranker en fp32 usaban 5,1 GiB junto al LLM, y Windows
+  pasaba a memoria compartida.
+  - Se encontró midiendo el tiempo de cada etapa por separado: el LLM solo tardaba 2–4 s.
+  - fp16 más `empty_cache` → 2,1 GiB y 2,4–4,4 s, con el mismo top-5.
+- **El LLM omitía las notas** aunque se le pidiera → las agrega el código.
+- **El LLM alteraba las citas** → normalización.
+- **Las citas agrupadas "(A; B)" no se detectaban como citadas** → coincidencia por el núcleo de la cita.
+- **La normalización recortaba "art. 17 y 18"** → regla de solo sufijo, con un test.
+
+### Prompts (generalizados)
+
+- *"Run the smoke test (one question per type) and give me only a table: question | ✅/⚠️ | citations detected
+  | notes added | time. If everything is the same or better, done."*
+  - Sirve para: comprobar rápido, con una pregunta por tipo, que un cambio no empeora las respuestas.
+- *"From the smoke results: (1) the code appends the note of each cited chunk, with a test; (2) do not touch the
+  reranker, log the hard case; (3) normalize citations in code, with a test; (4) log the criterion 'every claim
+  carries a citation'. Split into commits."*
+  - Sirve para: convertir los hallazgos del smoke test en correcciones por código, cada una con su test y commit.
+
+---
+
+## 4. Evaluación
+
+### Decisiones
+
+- **El set se organiza por tipo:** ley, regulador, institución, derogada, vigencia, entre documentos, fuera de
+  alcance, parcial. 18 preguntas, cada una con `expected_answer`, `expected_sources`, `must_say`, `must_not_say`
+  y `verified`.
+- **Cada fila se verifica a mano contra el texto de la norma** antes de contar (`show_source --eval N`).
+  - Códigos de respuesta: A = aprobada, B = revisar de nuevo, C = error (se aplica la corrección y luego B o A).
+  - Resultado: 10 filas aprobadas tal como estaban, 8 corregidas antes. Una tenía mal la respuesta esperada: la
+    sustentación en la UTP es "pública **o privada**".
+- **Reglas del comparador** (`eval/compare.py`, documentadas en `eval/README.md`):
+  - sin mayúsculas, sin tildes, espacios colapsados;
+  - un término empieza al inicio de una palabra pero puede terminar dentro de una, así la raíz `cerrad`
+    encuentra "cerrada";
+  - los numerales legales se leen de las dos formas: "dos (2) semestres" coincide con `dos semestres` y con
+    `2 semestres`;
+  - alternativas dentro de un término: `2 años / dos años`;
+  - el aviso fijo se excluye; si no, siempre cumpliría `vigente`;
+  - cada respuesta se revisa dos veces, sobre la **respuesta completa** y sobre el **texto del LLM solo**
+    (`Answer.raw`), para distinguir lo que hizo el modelo de lo que agregó el código;
+  - las fuentes esperadas se resuelven como en `show_source`, lo que da el **recall de recuperación** (¿estaba en
+    el top-k?) y el **recall de cita** (¿se citó?);
+  - una fuente esperada puede listar alternativas (`Ley 30220 art. 43 / Ley 30220 art. 45`): cualquiera de ellas
+    la cumple y cuenta una sola vez.
+- **Ollama no es determinista** ni con temperatura 0 y seed fija: la redacción cambia entre corridas.
+  - Evaluar el contenido, no el texto exacto.
+  - Una pregunta que falla un control se repite en la **misma** configuración para separar la variación del LLM
+    de un fallo estable.
+  - Las diferencias entre configuraciones son la medición, no ruido.
+- **Los controles automáticos miden; una persona califica.**
+  - `eval.run` exporta un xlsx con cada métrica, la respuesta, las citas y los chunks recuperados (id + score),
+    más las columnas vacías `verdict` (✅/⚠️/❌) y `comment`.
+  - Los xlsx se versionan; las corridas JSONL completas, no.
+- **Calificar solo las filas que cambiaron.** Con `--suggest-from`, una fila con los mismos chunks recuperados y
+  la misma respuesta que una corrida ya calificada recibe ese veredicto en `suggested`; quien revisa lo copia y
+  lee solo las filas cambiadas (7 de 18 en `exp-diversity`). Antes del commit, los totales que reporta quien
+  revisa se comparan con los veredictos del archivo.
+- **`--recheck`** vuelve a evaluar una corrida guardada con el comparador y el CSV actuales sin llamar al LLM, así
+  que corregir una regla no cuesta volver a correr.
+- **CSV para usuarios de Excel:** UTF-8 **con BOM** (`utf-8-sig`), separador `;`, editado con el módulo `csv` de
+  Python y nunca guardado desde Excel.
+
+### Dónde no coincidieron los controles automáticos y la calificación manual
+
+| # | Automático | Manual | Lección |
+|---|---|---|---|
+| 3 | falla de cita (citó art. 45, no art. 43) | ✅ | Bastaba una fuente. Corregido: `expected_sources` acepta `art. 43 / art. 45` |
+| 15 | falla de must_say (sin "todas") | ✅ | La respuesta dijo "general" en su lugar. Corregido: el término ahora es `todas / general` |
+| 1 (`exp-diversity`) | falla de recuperación + cita (1 de 4 fuentes) | ⚠️ (línea base ❌) | El recall por fila no puede mostrar una mejora parcial: hay que leer la respuesta |
+| 16 | — | detectado en la verificación | Un solo término (`30 días hábiles`) dejaría pasar una respuesta que da solo uno de los dos plazos. Agregar un término que solo contiene la respuesta completa (`expedición`) |
+| 6 | falla de must_say (`2 años`) | ✅ | El modelo escribió "dos años". Esto llevó a las alternativas con ` / ` |
+
+### Errores y correcciones
+
+- **Filas pegadas con un `;` sin comillas** partían sus campos → se volvieron a unir y se reescribieron con `csv`.
+- **Un xlsx calificado no se había guardado de verdad:** todos los veredictos estaban vacíos y el archivo seguía
+  con su fecha de modificación antigua.
+  - Antes de hacer commit de las calificaciones, revisar la fecha de modificación del archivo y contar los
+    veredictos.
+  - Luego los conteos de veredictos no coincidían con los totales que dio quien revisaba → se preguntó antes del
+    commit.
+- **Contradicciones entre reglas encontradas al escribir el comparador:**
+  - quitar los numerales rompía `48 créditos` → leer los numerales de las dos formas;
+  - la coincidencia por palabra completa rompía las raíces → solo límite izquierdo;
+  - el aviso contiene "vigente" → excluido.
+
+### Prompts (generalizados)
+
+- *"Create `eval/questions.csv` (`;`, BOM) with columns id; question; type; expected_answer; expected_sources;
+  must_say; must_not_say; verified. Fill only the rows I give you."*
+  - Sirve para: crear el archivo del set con el formato correcto, sin inventar filas.
+- *"I will reply 'N A/B/C' after reading `show_source --eval N`. A → approved, B → review, C → error: propose the
+  fix, apply it on my OK, set review."*
+  - Sirve para: verificar las filas una por una con respuestas cortas y correcciones solo con aprobación.
+- *"Plan the baseline: comparator per the README rules, a `raw` field in Answer, a run with and without the
+  reranker. Wait for my OK."*
+  - Sirve para: acordar el plan de la línea base antes de implementar el comparador y las corridas.
+- *"Export an xlsx per run (`<date>_<label>`, sheets results + summary) with all metrics, the full answer,
+  citations, retrieved chunks with scores, and empty verdict/comment columns. Do not compute any verdict."*
+  - Sirve para: tener un archivo por corrida listo para calificar a mano, sin veredictos automáticos.
+- *"If a question fails, repeat it in the same configuration. Differences between configurations are the
+  measurement."*
+  - Sirve para: separar la variación del LLM de un fallo real de la configuración.
+- *"Add alternatives with ' / ' to the comparator, with a test. Re-evaluate the saved runs without calling the
+  LLM and regenerate the xlsx, keeping verdict/comment empty."*
+  - Sirve para: aflojar una regla del comparador y volver a medir sin gastar corridas del LLM.
+
+---
+
+## 5. Registro de resultados
+
+| Corrida | ✅ | ⚠️ | ❌ | Notas |
+|---|---|---|---|---|
+| `baseline-rerank` (por defecto hasta 2026-12-08) | 16 | 0 | 2 | #1 recupera solo chunks de la UTP (sin RENATI/RNGT); #17 lista criterios de denegación en lugar de "no cubren" |
+| `baseline-norerank` | 15 | 1 | 2 | #1 ⚠️ trae solo RENATI art. 20; #15 ❌ no trae la ley; #17 ❌ |
+| `exp-diversity` (rerank + máx. 4 chunks por documento, **por defecto desde 2026-12-08**) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; siguen faltando arts. 21–22 y RNGT 17-A); #17 ❌; las otras 6 filas cambiadas siguen ✅ |
+
+- **Cada configuración de la línea base gana una pregunta:** sin reranker en #1, con reranker en #15.
+- **El tope de diversidad se eligió con datos.** N se simuló sobre los 50 candidatos reordenados:
+  - N=4 recupera 22/25 fuentes esperadas (línea base 21), deja igual el top-5 de #15 y mete RENATI art. 20 en #1;
+  - N=3 y N=2 cambian 16–18 filas, y N=3 pierde una fuente de #13.
+- **Resultado de exp-diversity:**
+  - #1 ahora responde con las reglas de RENATI ("Observado", 15 días hábiles) además de las de la UTP;
+  - siguen faltando RENATI arts. 21–22 y RNGT art. 17-A (puestos 10, 12 y 37);
+  - ninguna fila empeoró en los controles automáticos ni en la calificación manual;
+  - adoptado como valor por defecto (`MAX_PER_DOC = 4`; `eval.run --diversity 0` lo apaga). Sin el reranker el
+    tope también se aplica, sobre 50 candidatos por embeddings.
+- **Mejoras pendientes, en orden:**
+  1. diversidad (arriba) — hecha, adoptada;
+  2. prompt: "no cubren" cuando se pide una lista concreta o nombres y no están (#17);
+  3. prompt: las notas se dejan al código (notas repetidas en #13 y #16);
+  4. ingesta: quitar los marcadores `[nota N]`;
+  5. eval: alternativas en `expected_sources` (fila 3) y en los términos de #15 — hecha.
+
+### Prompts (generalizados)
+
+- *"Commit the graded xlsx files. Log the manual totals per configuration and the next improvements in order.
+  Separate commits, no push."*
+  - Sirve para: guardar las calificaciones y dejar en el log los totales y el orden de las próximas mejoras.
+- *"Run improvement N without waiting for my OK: a flag (default unchanged) with its parameter justified by the
+  data of the cases it targets; tests; run the full set with the baseline's repeats; an xlsx with empty verdicts
+  and a `suggested` column holding my baseline verdict only for identical rows; a per-question table in the log.
+  If something fails or needs an important decision, stop and write it in the log."*
+  - Sirve para: correr una mejora completa de forma autónoma, detrás de un flag y lista para calificar a mano.
+- *"I graded the xlsx: totals X/Y/Z. Check them against the file, make the setting the default in code and README,
+  fix the eval row the metric got wrong without rerunning, log the result and the metric/manual disagreements.
+  Separate commits, show me the diff first, no push."*
+  - Sirve para: adoptar un experimento ya calificado, verificando los totales y revisando el diff antes del commit.
+- *"After the experiment, write the playbook for this repo: per phase, decisions, errors and fixes, generalized
+  prompts, and a checklist."*
+  - Sirve para: documentar lo aprendido en un formato reutilizable para el próximo RAG.
+
+---
+
+## Checklist: próximo RAG
+
+1. **Elegir un solo tema** con jerarquía normativa, una norma modificatoria y un documento trampa sustituido. Usar
+   fuentes públicas y evitar escaneos.
+2. **Inventariar las fuentes** (enlace, fecha de versión, vigencia, licencia). Verificar el contenido de cada
+   archivo contra la versión que dice ser. Dejar los PDF fuera de git.
+3. **Escribir una especificación de ingesta por documento:** caja de cuerpo, patrones a descartar, rango de
+   páginas, marcador de fin, número de columnas.
+4. **Mirar páginas reales** antes de escribir reglas: columnas (medir el espacio entre ellas), encabezados y pies
+   de página, márgenes, superíndices (medir los tamaños de fuente), guiones de corte, comillas y numerales al
+   inicio de línea.
+5. **Hacer chunks por la unidad que se cita.** Mantener las notas dentro de su unidad, indexar el texto derogado
+   con `in_force=false` y una nota, y resolver las fechas en notas factuales en el idioma de la respuesta. Contar
+   los tokens con el tokenizador del modelo de embeddings.
+6. **Escribir un reporte de chunks** con conteos, cobertura, longitudes atípicas, basura y fugas de maquetación.
+   Mantenerlo en 100 % / 0 / 0 y volver a correrlo después de cada cambio.
+7. **Indexar guardando el nombre y la dimensión del modelo.** Reindexar cada vez que cambie el modelo.
+8. **Usar búsqueda en dos etapas** con un interruptor para el reranker. Usar fp16 y liberar la caché de la GPU si
+   el LLM comparte la GPU, y medir el tiempo de cada etapa.
+9. **Escribir un prompt** con ámbito y vigencia por chunk y frases fijas de cobertura. Las citas, las notas y el
+   aviso los construye el código. Guardar el texto crudo del LLM.
+10. **Armar el set de evaluación por tipo** y verificar cada fila a mano contra el texto de la fuente antes de
+    usarla.
+11. **Escribir las reglas del comparador** (normalización, inicio de palabra, numerales de las dos formas,
+    alternativas, aviso excluido, completa vs. solo LLM) y probarlas con las filas reales.
+12. **Correr la línea base** en cada configuración. Repetir los fallos en la misma configuración, exportar un
+    xlsx con veredictos vacíos, calificarlo a mano y luego hacer commit de los archivos calificados.
+13. **Correr una mejora a la vez** detrás de un flag, elegida con datos, contra el mismo set. Prellenar
+    veredictos solo para las filas idénticas, calificar el resto y adoptar solo con aprobación.
+14. **Registrar cada paso en el log:** causa, regla, chunks afectados, cifras.

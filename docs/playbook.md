@@ -1,5 +1,7 @@
 # Playbook: a local RAG over legal regulations
 
+[Versión en español](playbook.es.md)
+
 How this repo was built, phase by phase: the decisions and why, the errors and their fixes, and the working
 prompts that drove each step, generalized so they can be reused on another RAG. Figures come from
 `docs/log.md` (Spanish); question numbers (#N) refer to `eval/questions.csv`.
