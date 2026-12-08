@@ -106,3 +106,12 @@
 
 - **Resultado:** #1 ahora responde con RENATI art. 20 (“Observado”, 15 días hábiles) además de la UTP; siguen faltando RENATI 21, 22 y RNGT 17-A (puestos 10, 12 y 37 de 50). #15 igual. Ninguna fila empeora en los controles automáticos. En #11 los 50 candidatos son de RENATI: el tope no cambia nada.
 - **Pendiente:** calificar a mano las 7 filas que cambiaron en `eval/results/2026-12-07_exp-diversity.xlsx` (las 11 idénticas traen el veredicto de la línea base en `suggested`) antes de decidir si se adopta.
+
+## 2026-12-08 · Mejora 1 calificada y adoptada: `MAX_PER_DOC = 4` por defecto
+
+- **Mano (18):** `exp-diversity` 16 ✅ / 1 ⚠️ / 1 ❌ vs. línea base con reranker 16 / 0 / 2. Las 7 filas cambiadas: #1 ❌ → ⚠️, las otras 6 siguen ✅.
+- **#1 ⚠️:** recupera RENATI art. 20; faltan RENATI 21, 22 y RNGT 17-A (anulación → cancelación del registro). **#17 ❌:** sigue sin decir "no cubren" (mejora 2, prompt).
+- **Decisión:** adoptar `MAX_PER_DOC = 4` (`config.py`; `eval.run --diversity 0` lo apaga). Mejora la única fila con problema de búsqueda, no empeora ninguna y recupera 22/25 fuentes (base 21).
+- **Efecto lateral:** sin reranker (`--no-rerank`) también se piden 50 candidatos y se aplica el tope.
+- **Métrica vs mano:** #1 falla recuperación y cita (faltan 3 de 4 fuentes) pero es ⚠️, no ❌: la métrica no ve la mejora parcial. #3 falla cita (cita art. 45, el set exigía 43) y es ✅. #15 falla `must_say` ("todas") y es ✅.
+- **Set:** #3 acepta `Ley 30220 art. 43 / Ley 30220 art. 45` (alternativas con ` / ` en `expected_sources`, cuentan como una fuente); #15 `must_say` pasa de `todas` a `todas / general`. No se volvió a correr la evaluación.
