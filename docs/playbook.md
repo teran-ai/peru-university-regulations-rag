@@ -281,6 +281,7 @@ before fixing.
 | `baseline-rerank` (default until 2026-12-08) | 16 | 0 | 2 | #1 retrieves only UTP chunks (no RENATI/RNGT); #17 lists denial criteria instead of "not covered" |
 | `baseline-norerank` | 15 | 1 | 2 | #1 ⚠️ gets RENATI art. 20 only; #15 ❌ misses the law; #17 ❌ |
 | `exp-diversity` (rerank + max 4 chunks per document, **default since 2026-12-08**) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; still missing arts. 21–22 and RNGT 17-A); #17 ❌; the other 6 changed rows stay ✅ |
+| `exp-rewrite` (exp-diversity + multi-query: 3 LLM variants, RRF k=60, off by default) | — | — | — | **Rejected**, not graded on purpose. 17 rows changed. Automatic: all checks ok 12/18 (exp-diversity 16), retrieval recall 0.794 (0.956); #11–#14 regress (#11 and #13 confirmed by hand) |
 
 - **Each baseline configuration wins one question:** without the reranker on #1, with the reranker on #15.
 - **The diversity cap was chosen on data.** N was simulated over the 50 reranked candidates:
@@ -293,8 +294,20 @@ before fixing.
   - no row got worse on the automatic checks or in the manual grade;
   - adopted as the default (`MAX_PER_DOC = 4`; `eval.run --diversity 0` turns it off). Without the reranker the
     cap also applies, over 50 embedding candidates.
+- **Query rewriting was tried on one question first.** A script outside the repo measured, for #1 alone, the
+  rank of each missing source under each LLM variant before any code was written. Only one variant of three
+  helped, and RRF was expected to bring in RENATI art. 21 only.
+- **exp-rewrite result (`--rewrite`):**
+  - #1 gains RENATI art. 21 (2 of 4 sources); RENATI art. 22 and RNGT art. 17-A stay out;
+  - #11–#14 regress: questions that name a provision ("artículo 4 del RENATI", "Primera Disposición
+    Complementaria Final") lose that reference in the variants, because the prompt forbids article numbers, and
+    three drifting variants outvote the original question in RRF;
+  - mean time 9.15 s vs 3.97 s (+3.0 s rewriting, +1.9 s for three more searches);
+  - rejected on the automatic metrics, with the regressions confirmed by hand on #11 and #13; the rest was not
+    graded and `--rewrite` stays switched off. Lesson: a rewrite must
+    keep the explicit references of the question, or the original must weigh more in the fusion.
 - **Improvements still to do, in order:**
-  1. diversity (above) — done, adopted;
+  1. diversity (above) — done, adopted; query rewriting (above) — tried, off;
   2. prompt: "not covered" when a concrete list or names are asked and absent (#17);
   3. prompt: notes are left to the code (repeated notes in #13 and #16);
   4. ingestion: remove the `[nota N]` markers;
@@ -311,6 +324,11 @@ before fixing.
 - *"I graded the xlsx: totals X/Y/Z. Check them against the file, make the setting the default in code and README,
   fix the eval row the metric got wrong without rerunning, log the result and the metric/manual disagreements.
   Separate commits, show me the diff first, no push."*
+- *"Design only, do not implement: propose the prompt for <technique>, run it on question N alone with a script
+  outside the repo, give the rank of each missing source per variant, and propose the fusion and its time cost."*
+- *"Implement <technique> as proposed: a flag (off by default), the prompt in its own file, tests for the fusion,
+  its intermediate output saved in the results xlsx, the full set with `--suggest-from` the current default; report
+  changed rows, metrics vs the default and mean time, with attention to <rows>."*
 - *"After the experiment, write the playbook for this repo: per phase, decisions, errors and fixes, generalized
   prompts, and a checklist."*
 

@@ -307,6 +307,7 @@ de corregir.
 | `baseline-rerank` (por defecto hasta 2026-12-08) | 16 | 0 | 2 | #1 recupera solo chunks de la UTP (sin RENATI/RNGT); #17 lista criterios de denegación en lugar de "no cubren" |
 | `baseline-norerank` | 15 | 1 | 2 | #1 ⚠️ trae solo RENATI art. 20; #15 ❌ no trae la ley; #17 ❌ |
 | `exp-diversity` (rerank + máx. 4 chunks por documento, **por defecto desde 2026-12-08**) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; siguen faltando arts. 21–22 y RNGT 17-A); #17 ❌; las otras 6 filas cambiadas siguen ✅ |
+| `exp-rewrite` (exp-diversity + multi-query: 3 variantes del LLM, RRF k=60, apagado por defecto) | — | — | — | **Rechazado**, sin calificar a propósito. 17 filas cambiaron. Automático: todos los controles ok 12/18 (exp-diversity 16), recall de recuperación 0,794 (0,956); #11–#14 empeoran (#11 y #13 confirmadas a mano) |
 
 - **Cada configuración de la línea base gana una pregunta:** sin reranker en #1, con reranker en #15.
 - **El tope de diversidad se eligió con datos.** N se simuló sobre los 50 candidatos reordenados:
@@ -318,8 +319,20 @@ de corregir.
   - ninguna fila empeoró en los controles automáticos ni en la calificación manual;
   - adoptado como valor por defecto (`MAX_PER_DOC = 4`; `eval.run --diversity 0` lo apaga). Sin el reranker el
     tope también se aplica, sobre 50 candidatos por embeddings.
+- **La reescritura de consulta se probó primero con una sola pregunta.** Un script fuera del repo midió, solo para
+  #1, el puesto de cada fuente faltante con cada variante del LLM antes de escribir código. Solo una de las tres
+  variantes ayudaba, y se esperaba que RRF trajera únicamente RENATI art. 21.
+- **Resultado de exp-rewrite (`--rewrite`):**
+  - #1 gana RENATI art. 21 (2 de 4 fuentes); RENATI art. 22 y RNGT art. 17-A siguen fuera;
+  - #11–#14 empeoran: las preguntas que nombran una disposición ("artículo 4 del RENATI", "Primera Disposición
+    Complementaria Final") pierden esa referencia en las variantes, porque el prompt prohíbe números de artículo,
+    y tres variantes desviadas le ganan a la pregunta original en RRF;
+  - tiempo medio 9,15 s vs. 3,97 s (+3,0 s de reescritura, +1,9 s por tres búsquedas más);
+  - rechazado por las métricas automáticas, con las regresiones confirmadas a mano en #11 y #13; el resto no se
+    calificó y `--rewrite` queda apagado. Lección: una reescritura
+    debe conservar las referencias explícitas de la pregunta, o la original debe pesar más en la fusión.
 - **Mejoras pendientes, en orden:**
-  1. diversidad (arriba) — hecha, adoptada;
+  1. diversidad (arriba) — hecha, adoptada; reescritura de consulta (arriba) — probada, apagada;
   2. prompt: "no cubren" cuando se pide una lista concreta o nombres y no están (#17);
   3. prompt: las notas se dejan al código (notas repetidas en #13 y #16);
   4. ingesta: quitar los marcadores `[nota N]`;
@@ -339,6 +352,13 @@ de corregir.
   fix the eval row the metric got wrong without rerunning, log the result and the metric/manual disagreements.
   Separate commits, show me the diff first, no push."*
   - Sirve para: adoptar un experimento ya calificado, verificando los totales y revisando el diff antes del commit.
+- *"Design only, do not implement: propose the prompt for <technique>, run it on question N alone with a script
+  outside the repo, give the rank of each missing source per variant, and propose the fusion and its time cost."*
+  - Sirve para: medir si una técnica tiene sentido con un caso real antes de escribir código en el repo.
+- *"Implement <technique> as proposed: a flag (off by default), the prompt in its own file, tests for the fusion,
+  its intermediate output saved in the results xlsx, the full set with `--suggest-from` the current default; report
+  changed rows, metrics vs the default and mean time, with attention to <rows>."*
+  - Sirve para: implementar un experimento ya diseñado, medirlo en todo el set y dejarlo listo para calificar.
 - *"After the experiment, write the playbook for this repo: per phase, decisions, errors and fixes, generalized
   prompts, and a checklist."*
   - Sirve para: documentar lo aprendido en un formato reutilizable para el próximo RAG.
