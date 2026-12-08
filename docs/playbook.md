@@ -282,6 +282,7 @@ before fixing.
 | `baseline-norerank` | 15 | 1 | 2 | #1 ⚠️ gets RENATI art. 20 only; #15 ❌ misses the law; #17 ❌ |
 | `exp-diversity` (rerank + max 4 chunks per document, **default since 2026-12-08**) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; still missing arts. 21–22 and RNGT 17-A); #17 ❌; the other 6 changed rows stay ✅ |
 | `exp-rewrite` (exp-diversity + multi-query: 3 LLM variants, RRF k=60, off by default) | — | — | — | **Rejected**, not graded on purpose. 17 rows changed. Automatic: all checks ok 12/18 (exp-diversity 16), retrieval recall 0.794 (0.956); #11–#14 regress (#11 and #13 confirmed by hand) |
+| `exp-enrich` (LLM context + 3 questions per chunk in the embedding; retrieval only, outside the repo) | — | — | — | **Rejected**, no answers generated. Sources in top-5: 21/24 with the reranker on the original text (same as exp-diversity), 19/24 with the reranker on the enriched text (#8 and #11 break) |
 
 - **Each baseline configuration wins one question:** without the reranker on #1, with the reranker on #15.
 - **The diversity cap was chosen on data.** N was simulated over the 50 reranked candidates:
@@ -306,8 +307,24 @@ before fixing.
   - rejected on the automatic metrics, with the regressions confirmed by hand on #11 and #13; the rest was not
     graded and `--rewrite` stays switched off. Lesson: a rewrite must
     keep the explicit references of the question, or the original must weigh more in the fusion.
+- **exp-enrich result (chunk enrichment, Contextual Retrieval / Doc2Query style, diagnosis outside the repo):**
+  - the local LLM wrote 1–2 sentences of context and 3 everyday questions per chunk (~16 min for 331 chunks);
+    the prompt used no vocabulary from the eval set, to avoid leakage;
+  - the embeddings improve for #1 (RENATI arts. 21–22 from rank 11–12 to 6–7 before the reranker), but the
+    reranker decides the top-5 and undoes it; RNGT art. 17-A drops out of the top-50;
+  - reranker on the original text: same recall as the default (21/24); reranker on the enriched text: 19/24;
+  - UTP chunks in the top-5 of the 15 non-UTP questions: 9 → 7; extra time per question ~0;
+  - rejected, no code change. The bottleneck of #1 is the reranker and a top-5 for a question that needs 4
+    sources, not vocabulary.
+- **Lessons from exp-enrich:**
+  - Ollama is not deterministic under concurrent requests: after a power cut two enrichment processes ran at
+    once and 17 chunks came out different with temperature 0 and a fixed seed. Run LLM batch jobs in a single
+    process, and make the cache resumable.
+  - The reranker truncates at 512 tokens: a long prefix pushes the "Artículo N" header out of the window and
+    breaks questions that name an article by number. Any prefix added to a chunk must be checked against the
+    reranker's limit, or the reranker must read the original text.
 - **Improvements still to do, in order:**
-  1. diversity (above) — done, adopted; query rewriting (above) — tried, off;
+  1. diversity (above) — done, adopted; query rewriting and chunk enrichment (above) — tried, rejected;
   2. prompt: "not covered" when a concrete list or names are asked and absent (#17);
   3. prompt: notes are left to the code (repeated notes in #13 and #16);
   4. ingestion: remove the `[nota N]` markers;
@@ -329,6 +346,10 @@ before fixing.
 - *"Implement <technique> as proposed: a flag (off by default), the prompt in its own file, tests for the fusion,
   its intermediate output saved in the results xlsx, the full set with `--suggest-from` the current default; report
   changed rows, metrics vs the default and mean time, with attention to <rows>."*
+- *"Diagnosis only, outside the repo: enrich every chunk with the local LLM (context + questions a user would ask),
+  with no eval vocabulary in the prompt; show me the prompt on 3 chunks and wait for my OK; then build a temporary
+  collection and compare retrieval only against the default, with the reranker reading the enriched vs the original
+  text."*
 - *"After the experiment, write the playbook for this repo: per phase, decisions, errors and fixes, generalized
   prompts, and a checklist."*
 
