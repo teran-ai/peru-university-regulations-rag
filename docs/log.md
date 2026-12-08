@@ -124,3 +124,14 @@
 - **Regresiones:** #11 y #12 → "no cubren" (pierden RENATI art. 4 y la Primera Disp. Compl. Final); #13 y #14 pierden RCD 0003-2026 art. 3. Causa: las preguntas que nombran una disposición concreta pierden esa referencia en las variantes (el prompt prohíbe citar artículos) y 3 variantes desviadas le ganan a la original en RRF.
 - **Tiempo medio:** 9,15 s vs 3,97 s (+3,0 s de reescritura con el LLM, +1,9 s por las 3 búsquedas extra).
 - **Decisión:** no se adopta; `--rewrite` queda apagado. Rechazado por métricas automáticas; regresiones confirmadas a mano en #11 y #13; no se calificó el resto (`eval/results/2026-12-08_exp-rewrite.xlsx` queda sin calificar a propósito). Posible variante: conservar las referencias explícitas de la pregunta o dar más peso a la original en RRF.
+
+## 2026-12-08 · Mejora 1c: enriquecimiento de chunks (`exp-enrich`, solo diagnóstico, fuera del repo)
+
+- **Qué:** gemma4:26b (temp 0, seed 42) escribe por chunk 1–2 frases de contexto + 3 preguntas en lenguaje de estudiante (prompt sin vocabulario de `eval/questions.csv`); colección Chroma temporal con embedding de contexto + preguntas + texto original. Solo recuperación, sin generar respuestas.
+- **Costo:** ~16 min de LLM para los 331 chunks (mediana 2,8 s); tiempo extra por pregunta ~0 (0,37 s vs 0,37 s).
+- **Recall top-5 (fuentes):** línea base `exp-diversity` 21/24; reranker leyendo el chunk enriquecido 19/24 (rompe #8 y #11: RENATI art. 8 pasa de 1.º a 9.º, art. 4 de 2.º a 7.º); reranker leyendo el original 21/24, mismas filas que la base.
+- **#1:** los embeddings mejoran (RENATI 21 y 22 del puesto 11–12 al 6–7 antes del reranker), pero el reranker decide el top-5 y lo deshace; RNGT 17-A sale del top-50. Sigue 1/4. **#11–#14** iguales con el reranker sobre el original. **#17** sin cambio útil.
+- **UTP en el top-5 de las 15 preguntas no UTP:** 9 → 7 (#2 y #3).
+- **Calidad:** en 2 chunks al azar, una pregunta pide algo que el chunk no dice ("¿Por qué se seleccionaron estas universidades?").
+- **Lecciones:** (1) Ollama no es determinista con peticiones concurrentes: tras un corte de luz corrieron dos procesos y 17 chunks salieron distintos con temp 0 y seed 42; se regeneraron en un solo proceso. (2) El reranker corta en 512 tokens: un prefijo largo empuja fuera el encabezado "Artículo N" y rompe las preguntas que citan un artículo por número.
+- **Decisión:** no se adopta, sin cambios de código. El cuello de botella de #1 es el reranker + top-5 (necesita 4 fuentes), no el vocabulario: siguiente experimento `top_k = 8`.
