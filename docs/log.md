@@ -115,3 +115,12 @@
 - **Efecto lateral:** sin reranker (`--no-rerank`) también se piden 50 candidatos y se aplica el tope.
 - **Métrica vs mano:** #1 falla recuperación y cita (faltan 3 de 4 fuentes) pero es ⚠️, no ❌: la métrica no ve la mejora parcial. #3 falla cita (cita art. 45, el set exigía 43) y es ✅. #15 falla `must_say` ("todas") y es ✅.
 - **Set:** #3 acepta `Ley 30220 art. 43 / Ley 30220 art. 45` (alternativas con ` / ` en `expected_sources`, cuentan como una fuente); #15 `must_say` pasa de `todas` a `todas / general`. No se volvió a correr la evaluación.
+
+## 2026-12-08 · Mejora 1b: reescritura de consulta (`exp-rewrite`, multi-query, apagada por defecto)
+
+- **Qué:** `--rewrite` = el LLM escribe 3 variantes con vocabulario normativo (`prompts/rewrite_es.txt`, sin números de artículo); original + 3 variantes con reranker y tope 4, fusión RRF k=60, tope 4 sobre la lista fusionada. `QUERY_REWRITE = False` por defecto.
+- **Automático (18, vs `exp-diversity` rechequeado con el CSV actual):** todo ok 12 vs 16; recall de recuperación 0,794 vs 0,956 (18/24 vs 21/24 fuentes); 17 de 18 filas cambiaron (solo #3 idéntica).
+- **#1:** entra RENATI art. 21 (2/4 fuentes, antes 1/4); siguen fuera RENATI 22 y RNGT 17-A. **#15:** pasa, igual que antes. **#17:** sigue sin decir "no cubren"; cita la misma 12.ª Disp. Compl. Final, con otra redacción.
+- **Regresiones:** #11 y #12 → "no cubren" (pierden RENATI art. 4 y la Primera Disp. Compl. Final); #13 y #14 pierden RCD 0003-2026 art. 3. Causa: las preguntas que nombran una disposición concreta pierden esa referencia en las variantes (el prompt prohíbe citar artículos) y 3 variantes desviadas le ganan a la original en RRF.
+- **Tiempo medio:** 9,15 s vs 3,97 s (+3,0 s de reescritura con el LLM, +1,9 s por las 3 búsquedas extra).
+- **Decisión:** no se adopta; `--rewrite` queda apagado. Rechazado por métricas automáticas; regresiones confirmadas a mano en #11 y #13; no se calificó el resto (`eval/results/2026-12-08_exp-rewrite.xlsx` queda sin calificar a propósito). Posible variante: conservar las referencias explícitas de la pregunta o dar más peso a la original en RRF.
