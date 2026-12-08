@@ -310,7 +310,8 @@ de corregir.
 | `exp-diversity` (rerank + máx. 4 chunks por documento, top-5; por defecto el 2026-12-08 hasta top-8) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; siguen faltando arts. 21–22 y RNGT 17-A); #17 ❌; las otras 6 filas cambiadas siguen ✅ |
 | `exp-rewrite` (exp-diversity + multi-query: 3 variantes del LLM, RRF k=60, apagado por defecto) | — | — | — | **Rechazado**, sin calificar a propósito. 17 filas cambiaron. Automático: todos los controles ok 12/18 (exp-diversity 16), recall de recuperación 0,794 (0,956); #11–#14 empeoran (#11 y #13 confirmadas a mano) |
 | `exp-enrich` (contexto + 3 preguntas del LLM por chunk en el embedding; solo recuperación, fuera del repo) | — | — | — | **Rechazado**, sin generar respuestas. Fuentes en el top-5: 21/24 con el reranker sobre el texto original (igual que exp-diversity), 19/24 con el reranker sobre el texto enriquecido (se rompen #8 y #11) |
-| `exp-topk8` (exp-diversity con top-8, **por defecto desde 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gana RENATI art. 21; siguen faltando art. 22 y RNGT 17-A); #3 ✅ → ⚠️ (omite "48 créditos"); #17 ❌ → ✅ ("no cubren", causa sin confirmar) |
+| `exp-topk8` (exp-diversity con top-8, **por defecto desde 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gana RENATI art. 21; siguen faltando art. 22 y RNGT 17-A); #3 ✅ → ⚠️ (omite "48 créditos"); #17 ❌ → ✅ ("no cubren", frágil: ver exp-rules) |
+| `exp-rules` (exp-topk8 + reglas de respuesta 12 y 13; también la regla 13 sola; apagado por defecto) | — | — | — | **Rechazado**, sin calificar a propósito. Reglas 12+13: todos los controles ok 15 (exp-topk8 15), #17 vuelve a romperse, #3 sin cambio. Regla 13 sola: 14, #13 empeora |
 
 - **Cada configuración de la línea base gana una pregunta:** sin reranker en #1, con reranker en #15.
 - **El tope de diversidad se eligió con datos.** N se simuló sobre los 50 candidatos reordenados:
@@ -367,13 +368,31 @@ de corregir.
     diferían en una fila (#6), y quien calificó lo resolvió.
   - Más contexto puede hacer que el modelo resuma más y omita una cifra (#3). Calificar la completitud, no solo
     las fuentes.
+- **Resultado de exp-rules (`--answer-rules`, reglas seleccionables por número):**
+  - regla 12: responder "no cubren" cuando se pide un dato concreto (una lista, nombres, cifras) que no está,
+    aunque haya texto relacionado; regla 13: no omitir cifras, plazos ni requisitos que se piden y están;
+  - con las dos: la recuperación no cambia, se reescriben 13 de 18 respuestas; #17 vuelve a listar criterios; #3
+    queda idéntica palabra por palabra, todavía sin "48 créditos"; #6 agrega un plazo de prescripción que nadie
+    pidió;
+  - aislamiento: la regla 12 sola rompe #17, la fila para la que se escribió; la regla 13 sola mantiene #17, pero
+    #13 deja de responder desde cuándo rige la norma, algo que no pasaba con las dos reglas juntas;
+  - rechazado, flag apagado (`ANSWER_RULES = ()`), resultados sin calificar a propósito.
+- **Lecciones de exp-rules:**
+  - Con un modelo local mediano y 18 preguntas, los cambios de prompt pequeños son ruido: los efectos no se suman y
+    no se puede separar una regla del cambio de redacción que trae. Una regla que arregla una fila nombrando su
+    síntoma puede provocar lo contrario.
+  - El arreglo de #17 en exp-topk8 era frágil: cinco líneas más en el prompt lo deshacen. Top-8 se mantiene por su
+    ganancia de recuperación (22/24 fuentes), no por #17.
+  - Los controles que deben cumplirse (se pide una lista y no se da) van en el código, como ya pasa con las citas y
+    las notas.
 - **Mejoras pendientes, en orden:**
   1. diversidad y top-8 (arriba) — hechas, adoptadas; reescritura de consulta y enriquecimiento de chunks
      (arriba) — probados, rechazados;
-  2. reglas de prompt sobre top-8 (siguiente experimento): "no cubren" cuando se pide una lista concreta o
-     nombres y no están (#17), y completitud: no omitir cifras ni requisitos de las fuentes citadas (#3);
+  2. reglas de prompt sobre top-8 (arriba) — probadas, rechazadas; siguiente: "no cubren" por código para #17
+     (detectar una pregunta "¿qué/cuáles X?" cuya respuesta no nombra ninguna X);
   3. prompt: las notas se dejan al código (notas repetidas en #13 y #16);
-  4. ingesta: quitar los marcadores `[nota N]`;
+  4. ingesta: quitar los marcadores `[nota N]` y revisar el formato del texto de la Ley 30220 art. 45 que llega
+     al LLM (#3 omite "48 créditos" con cualquier prompt);
   5. eval: alternativas en `expected_sources` (fila 3) y en los términos de #15 — hecha.
 
 ### Prompts (generalizados)

@@ -284,7 +284,8 @@ before fixing.
 | `exp-diversity` (rerank + max 4 chunks per document, top-5; default on 2026-12-08 until top-8) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; still missing arts. 21–22 and RNGT 17-A); #17 ❌; the other 6 changed rows stay ✅ |
 | `exp-rewrite` (exp-diversity + multi-query: 3 LLM variants, RRF k=60, off by default) | — | — | — | **Rejected**, not graded on purpose. 17 rows changed. Automatic: all checks ok 12/18 (exp-diversity 16), retrieval recall 0.794 (0.956); #11–#14 regress (#11 and #13 confirmed by hand) |
 | `exp-enrich` (LLM context + 3 questions per chunk in the embedding; retrieval only, outside the repo) | — | — | — | **Rejected**, no answers generated. Sources in top-5: 21/24 with the reranker on the original text (same as exp-diversity), 19/24 with the reranker on the enriched text (#8 and #11 break) |
-| `exp-topk8` (exp-diversity with top-8, **default since 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gains RENATI art. 21; still missing art. 22 and RNGT 17-A); #3 ✅ → ⚠️ (omits "48 créditos"); #17 ❌ → ✅ ("no cubren", cause unconfirmed) |
+| `exp-topk8` (exp-diversity with top-8, **default since 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gains RENATI art. 21; still missing art. 22 and RNGT 17-A); #3 ✅ → ⚠️ (omits "48 créditos"); #17 ❌ → ✅ ("no cubren", fragile: see exp-rules) |
+| `exp-rules` (exp-topk8 + answer rules 12 and 13; also rule 13 alone; off by default) | — | — | — | **Rejected**, not graded on purpose. Rules 12+13: all checks ok 15 (exp-topk8 15), #17 breaks again, #3 unchanged. Rule 13 alone: 14, #13 regresses |
 
 - **Each baseline configuration wins one question:** without the reranker on #1, with the reranker on #15.
 - **The diversity cap was chosen on data.** N was simulated over the 50 reranked candidates:
@@ -340,12 +341,28 @@ before fixing.
     row (#6), and the reviewer settled it.
   - More context can make the model summarize more and drop a figure (#3). Grade completeness, not only
     sources.
+- **exp-rules result (`--answer-rules`, rules selectable by number):**
+  - rule 12: answer "not covered" when a concrete item (a list, names, figures) is asked and absent, even if
+    related text is there; rule 13: do not drop figures, deadlines or requirements that are asked for and present;
+  - with both: retrieval unchanged, 13 of 18 answers reworded; #17 lists criteria again; #3 is word for word the
+    same, still without "48 créditos"; #6 adds a limitation period nobody asked for;
+  - isolation: rule 12 alone breaks #17, the row it was written for; rule 13 alone keeps #17 but #13 no longer
+    says when the amended deadline came into force, which did not happen with both rules;
+  - rejected, flag off (`ANSWER_RULES = ()`), the results left ungraded on purpose.
+- **Lessons from exp-rules:**
+  - With a mid-size local model and 18 questions, small prompt changes are noise: effects do not add up, and one
+    rule cannot be told apart from the change of wording it brings. A rule written against one row's symptom
+    can cause the opposite.
+  - exp-topk8's fix of #17 was fragile: five more lines in the prompt undo it. Keep top-8 for its retrieval gain
+    (22/24 sources), not for #17.
+  - Checks that must hold (a list asked for and not given) belong in code, as citations and notes already do.
 - **Improvements still to do, in order:**
   1. diversity and top-8 (above) — done, adopted; query rewriting and chunk enrichment (above) — tried, rejected;
-  2. prompt rules on top-8 (next experiment): "not covered" when a concrete list or names are asked and absent
-     (#17), and completeness: do not drop figures or requirements of the cited sources (#3);
+  2. prompt rules on top-8 (above) — tried, rejected; next: "not covered" by code for #17 (detect a "¿qué/cuáles
+     X?" question whose answer names no X);
   3. prompt: notes are left to the code (repeated notes in #13 and #16);
-  4. ingestion: remove the `[nota N]` markers;
+  4. ingestion: remove the `[nota N]` markers, and check the format of the text the LLM gets for Ley 30220
+     art. 45 (#3 drops "48 créditos" with every prompt);
   5. eval: alternatives in `expected_sources` (row 3) and in #15's terms — done.
 
 ### Prompts (generalized)
