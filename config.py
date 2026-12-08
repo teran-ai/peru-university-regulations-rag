@@ -24,7 +24,7 @@ def embedding_device() -> str:
 RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"   # Apache-2.0, no trust_remote_code
 RERANKER_MAX_LENGTH = 512
 RERANK_CANDIDATES = 50
-TOP_K = 5
+TOP_K = 8   # 5 until exp-topk8 (docs/log.md, 2026-12-08)
 # At most this many chunks of one document in the top-k, so that a question about the law is not answered only
 # from the UTP rules. None or 0 = off. Adopted after exp-diversity (docs/log.md, 2026-12-08).
 MAX_PER_DOC = 4

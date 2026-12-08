@@ -15,7 +15,7 @@ empezó (`eval/questions.csv`, en construcción); la búsqueda no se ajusta hast
 ```
 PDFs ──► un fragmento por artículo ──► embeddings bge-m3 ──► Chroma
                                                                │
-pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-5 ◄──────┘
+pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-8 ◄──────┘
                                          │
                                          ▼
                           gemma4:26b (Ollama, temperatura 0)
@@ -26,10 +26,10 @@ pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-5 ◄───
 
 - **Fragmentos:** un artículo o disposición por fragmento, con metadatos de documento, artículo, fecha de
   versión, si está vigente y una nota (por ejemplo, qué norma lo derogó).
-- **Búsqueda:** 50 candidatos por embeddings, reordenados por el reranker; el top-5 lleva como máximo 4
+- **Búsqueda:** 50 candidatos por embeddings, reordenados por el reranker; el top-8 lleva como máximo 4
   fragmentos de un mismo documento (`MAX_PER_DOC` en `config.py`), para que una pregunta sobre la ley no se
   responda solo con el reglamento de una universidad.
-- **Prompt:** el modelo solo ve los 5 fragmentos recuperados. Cada uno llega con su cita, su ámbito (ley/SUNEDU
+- **Prompt:** el modelo solo ve los 8 fragmentos recuperados. Cada uno llega con su cita, su ámbito (ley/SUNEDU
   o solo de la universidad), su vigencia y su nota.
 - **Después de generar:** el código reemplaza cualquier cita que el modelo haya alterado por la exacta, agrega
   las notas de los fragmentos citados y el aviso final, así que esas partes nunca dependen del modelo.
