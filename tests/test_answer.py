@@ -178,10 +178,46 @@ def test_disclaimer_is_appended_once():
 
 def test_answer_keeps_the_raw_llm_text_apart_from_what_the_code_adds(monkeypatch):
     raw = "Debe pedirla en 30 días hábiles (RNGT art. 11)."
-    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants: [dict(RNGT11)])
     monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: (raw, 100))
     a = answer_mod.answer("¿Plazo de inscripción?")
     assert a.raw == raw
     assert DISCLAIMER not in a.raw and "Nota (" not in a.raw
     assert a.text.startswith("Debe pedirla en 30 días hábiles (RNGT art. 11, modificado por RCD 0003-2026).")
     assert "Nota (RNGT art. 11):" in a.text and a.text.endswith(DISCLAIMER)
+
+
+# ---------------------------------------------------------------- multi-query: variants from the LLM
+
+def test_parse_variants_strips_numbering_and_bullets_and_keeps_at_most_n():
+    raw = "1. Procedimiento de anulación\n- Efectos en el registro\n\n• Plazos para informar\n2) Una cuarta"
+    assert answer_mod.parse_variants(raw, "¿Qué pasa?", n=3) == \
+        ["Procedimiento de anulación", "Efectos en el registro", "Plazos para informar"]
+
+
+def test_parse_variants_drops_repeats_and_a_copy_of_the_question():
+    raw = "¿Qué pasa si hay plagio?\nNulidad del grado\nnulidad del grado\nCancelación de la inscripción"
+    assert answer_mod.parse_variants(raw, "¿Qué pasa si hay plagio?") == \
+        ["Nulidad del grado", "Cancelación de la inscripción"]
+
+
+def test_answer_with_rewrite_searches_the_question_and_its_variants(monkeypatch):
+    seen = {}
+
+    def fake_search(q, k, rerank, max_per_doc, variants):
+        seen.update(q=q, variants=variants)
+        return [dict(RNGT11)]
+    replies = iter([("Variante uno\nVariante dos\nVariante tres", 50), ("Plazo (RNGT art. 11).", 100)])
+    monkeypatch.setattr(answer_mod.search_mod, "search", fake_search)
+    monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: next(replies))
+    a = answer_mod.answer("¿Plazo?", rewrite_query=True)
+    assert seen == {"q": "¿Plazo?", "variants": ["Variante uno", "Variante dos", "Variante tres"]}
+    assert a.variants == seen["variants"] and a.t_rewrite >= 0
+
+
+def test_answer_without_rewrite_does_not_call_the_llm_for_variants(monkeypatch):
+    calls = []
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: calls.append(prompt) or ("Plazo (RNGT art. 11).", 9))
+    a = answer_mod.answer("¿Plazo?", rewrite_query=False)
+    assert len(calls) == 1 and a.variants == []

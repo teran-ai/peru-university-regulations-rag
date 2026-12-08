@@ -1,4 +1,4 @@
-from rag.search import cap_per_document
+from rag.search import cap_per_document, fuse, rrf
 
 
 def hits(*files):
@@ -39,3 +39,49 @@ def test_too_few_other_candidates_fill_with_the_skipped_ones():
 
 def test_fewer_hits_than_k():
     assert ids(cap_per_document(hits("u", "r"), 5, 1)) == ["u1", "r2"]
+
+
+# ---------------------------------------------------------------- multi-query: RRF fusion
+
+def test_rrf_sums_reciprocal_ranks_over_the_lists():
+    a = hits("u", "r")              # u1, r2
+    b = [{"chunk_id": "r2", "file": "r"}, {"chunk_id": "u1", "file": "u"}]
+    fused = rrf([a, b], k=60)
+    assert {h["chunk_id"]: round(h["score"], 6) for h in fused} == \
+        {"u1": round(1 / 61 + 1 / 62, 6), "r2": round(1 / 62 + 1 / 61, 6)}
+
+
+def test_rrf_rewards_chunks_found_by_several_queries():
+    # x is 1st in one list only; y is 2nd in three lists: consensus wins
+    lists = [[{"chunk_id": "x", "file": "u"}, {"chunk_id": "y", "file": "r"}],
+             [{"chunk_id": "z", "file": "u"}, {"chunk_id": "y", "file": "r"}],
+             [{"chunk_id": "w", "file": "u"}, {"chunk_id": "y", "file": "r"}]]
+    assert ids(rrf(lists))[0] == "y"
+
+
+def test_rrf_keeps_one_hit_per_chunk_with_its_metadata_and_first_seen_order_on_ties():
+    fused = rrf([[{"chunk_id": "a", "file": "u", "text": "A"}], [{"chunk_id": "b", "file": "r", "text": "B"}]])
+    assert ids(fused) == ["a", "b"] and fused[0]["text"] == "A" and fused[0]["file"] == "u"
+
+
+def test_rrf_smaller_k_weights_the_top_ranks_more():
+    # x is 1st in one list; y is 3rd in two lists
+    lists = [[{"chunk_id": "x", "file": "u"}],
+             [{"chunk_id": "z", "file": "u"}, {"chunk_id": "v", "file": "u"}, {"chunk_id": "y", "file": "u"}],
+             [{"chunk_id": "w", "file": "u"}, {"chunk_id": "t", "file": "u"}, {"chunk_id": "y", "file": "u"}]]
+    assert ids(rrf(lists, k=0))[0] == "x"         # 1/1 > 1/3 + 1/3
+    assert ids(rrf(lists, k=60))[0] == "y"        # 1/63 + 1/63 > 1/61
+
+
+def test_fuse_caps_each_list_then_the_fused_list():
+    # case #1: the original query brings five UTP chunks first; a variant brings the RENATI ones up
+    original = hits("u", "u", "u", "u", "u", "r")                    # u1..u5, r6
+    variant = [{"chunk_id": "r6", "file": "r"}, {"chunk_id": "r7", "file": "r"}, {"chunk_id": "u1", "file": "u"}]
+    top = fuse([original, variant], k=5, max_per_doc=4)
+    assert len(top) == 5 and sum(h["file"] == "u" for h in top) <= 4
+    assert {"r6", "r7"} <= set(ids(top))
+
+
+def test_fuse_with_a_single_list_is_the_capped_search():
+    h = hits("u", "u", "u", "u", "u", "r", "r")
+    assert ids(fuse([h], k=5, max_per_doc=4)) == ids(cap_per_document(h, 5, 4))

@@ -1,6 +1,7 @@
 """Retrieval: bge-m3 embeddings → Chroma top RERANK_CANDIDATES → bge-reranker-v2-m3 → top k.
 
-score = reranker score with rerank (higher is better), cosine similarity (1 - distance) without it.
+score = reranker score with rerank (higher is better), cosine similarity (1 - distance) without it, and the RRF
+score when the question is searched together with rewritten variants (see fuse).
 """
 
 from functools import lru_cache
@@ -8,8 +9,8 @@ import os
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
-from config import (EMBEDDING_MODEL, MAX_PER_DOC, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL, TOP_K,
-                    embedding_device)
+from config import (EMBEDDING_MODEL, MAX_PER_DOC, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL, RRF_K,
+                    TOP_K, embedding_device)
 from ingest.index import open_collection
 
 
@@ -69,9 +70,27 @@ def cap_per_document(hits: list[dict], k: int, max_per_doc: int | None) -> list[
     return kept + skipped[: k - len(kept)]
 
 
-def search(question: str, k: int = TOP_K, rerank: bool = True, max_per_doc: int | None = MAX_PER_DOC) -> list[dict]:
-    """Top-k chunks: {chunk_id, text, score, **metadata}, best first. max_per_doc: see cap_per_document."""
-    n = max(k, RERANK_CANDIDATES) if (rerank or max_per_doc) else k
+def rrf(lists: list[list[dict]], k: int = RRF_K) -> list[dict]:
+    """Reciprocal rank fusion: each chunk scores sum(1 / (k + rank)) over the lists it appears in (rank from 1).
+    Returns one hit per chunk, best first, with "score" = its RRF score; ties keep first-seen order."""
+    fused: dict[str, dict] = {}
+    for hits in lists:
+        for rank, h in enumerate(hits, start=1):
+            if h["chunk_id"] not in fused:
+                fused[h["chunk_id"]] = dict(h, score=0.0)
+            fused[h["chunk_id"]]["score"] += 1 / (k + rank)
+    return sorted(fused.values(), key=lambda h: h["score"], reverse=True)
+
+
+def fuse(ranked_lists: list[list[dict]], k: int, max_per_doc: int | None, rrf_k: int = RRF_K) -> list[dict]:
+    """Multi-query: every list (one per query, best first) gets the per-document cap, the lists are fused with RRF,
+    and the cap is applied again to the fused list to take the top k."""
+    capped = [cap_per_document(hits, len(hits), max_per_doc) for hits in ranked_lists]
+    return cap_per_document(rrf(capped, rrf_k), k, max_per_doc)
+
+
+def _ranked(question: str, n: int, rerank: bool) -> list[dict]:
+    """The n nearest chunks, best first (reranked if rerank)."""
     vector = _embedder().encode([question], normalize_embeddings=True).tolist()
     res = _collection().query(query_embeddings=vector, n_results=n)
     hits = [
@@ -84,4 +103,14 @@ def search(question: str, k: int = TOP_K, rerank: bool = True, max_per_doc: int 
             h["score"] = float(s)
         hits.sort(key=lambda h: h["score"], reverse=True)
     _release_gpu_cache()
-    return cap_per_document(hits, k, max_per_doc)
+    return hits
+
+
+def search(question: str, k: int = TOP_K, rerank: bool = True, max_per_doc: int | None = MAX_PER_DOC,
+           variants: list[str] | None = None) -> list[dict]:
+    """Top-k chunks: {chunk_id, text, score, **metadata}, best first. max_per_doc: see cap_per_document.
+    variants: rewritten questions searched as well, fused with the original by RRF (see fuse)."""
+    n = max(k, RERANK_CANDIDATES) if (rerank or max_per_doc or variants) else k
+    if variants:
+        return fuse([_ranked(q, n, rerank) for q in [question, *variants]], k, max_per_doc)
+    return cap_per_document(_ranked(question, n, rerank), k, max_per_doc)

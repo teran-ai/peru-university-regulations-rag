@@ -28,6 +28,12 @@ TOP_K = 5
 # At most this many chunks of one document in the top-k, so that a question about the law is not answered only
 # from the UTP rules. None or 0 = off. Adopted after exp-diversity (docs/log.md, 2026-12-08).
 MAX_PER_DOC = 4
+# Experiment (off by default): the LLM rewrites the question into REWRITE_VARIANTS variants in regulatory
+# vocabulary; each query is searched (rerank + cap), the lists are fused with RRF (k=RRF_K) and the cap is applied
+# again to the fused list. See docs/log.md, exp-rewrite.
+QUERY_REWRITE = False
+REWRITE_VARIANTS = 3
+RRF_K = 60
 
 # Generation: local LLM in Ollama
 OLLAMA_URL = "http://localhost:11434"
@@ -38,6 +44,7 @@ LLM_NUM_CTX = 8192          # fail if the prompt reaches it (prompt_eval_count)
 LLM_THINK = False           # gemma4 supports thinking: off, we want the answer only
 LLM_TIMEOUT_S = 300
 PROMPT_TEMPLATE = ROOT / "prompts" / "answer_es.txt"
+REWRITE_PROMPT = ROOT / "prompts" / "rewrite_es.txt"
 
 # Chroma
 COLLECTION = "pe_regs"

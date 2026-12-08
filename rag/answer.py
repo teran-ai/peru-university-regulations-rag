@@ -6,7 +6,7 @@ that the LLM altered into the exact CITA, appends "Nota (…): …" for every ci
 appends the disclaimer, so these parts never depend on the LLM.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 import re
 import time
@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 
 from config import (LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED, LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL,
-                    PROMPT_TEMPLATE, TOP_K)
+                    PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT, REWRITE_VARIANTS, TOP_K)
 from ingest.sources import ALL_DOCS
 from rag import search as search_mod
 
@@ -214,6 +214,26 @@ def call_llm(prompt: str) -> tuple[str, int]:
     return data["message"]["content"].strip(), tokens
 
 
+# ---------------------------------------------------------------- query rewriting (multi-query)
+
+def parse_variants(raw: str, question: str, n: int = REWRITE_VARIANTS) -> list[str]:
+    """One variant per line; bullets and numbering the LLM may add anyway are stripped; empty lines, repeats and
+    a copy of the question are dropped; at most n."""
+    out = []
+    for line in raw.splitlines():
+        v = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip()
+        if v and v.lower() != question.strip().lower() and v.lower() not in (x.lower() for x in out):
+            out.append(v)
+    return out[:n]
+
+
+def rewrite(question: str) -> list[str]:
+    """Variants of the question in regulatory vocabulary, written by the LLM (prompts/rewrite_es.txt)."""
+    prompt = REWRITE_PROMPT.read_text(encoding="utf-8").replace("{pregunta}", question.strip())
+    raw, _ = call_llm(prompt)
+    return parse_variants(raw, question)
+
+
 def warmup(rerank: bool = True) -> None:
     """Load embedder, reranker, index and the LLM outside any timer."""
     search_mod.warmup(rerank)
@@ -232,11 +252,18 @@ class Answer:
     t_search: float
     t_generate: float
     prompt_tokens: int
+    variants: list[str] = field(default_factory=list)   # rewritten queries (multi-query), empty when off
+    t_rewrite: float = 0.0
 
 
-def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int | None = MAX_PER_DOC) -> Answer:
+def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int | None = MAX_PER_DOC,
+           rewrite_query: bool = QUERY_REWRITE) -> Answer:
     t0 = time.perf_counter()
-    chunks = search_mod.search(question, k=k, rerank=rerank, max_per_doc=max_per_doc)
+    variants = rewrite(question) if rewrite_query else []
+    t_rewrite = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
+    chunks = search_mod.search(question, k=k, rerank=rerank, max_per_doc=max_per_doc, variants=variants)
     t_search = time.perf_counter() - t0
 
     t0 = time.perf_counter()
@@ -247,4 +274,4 @@ def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int 
     cited_ids = {c["chunk_id"] for c in cited}
     for label, c in zip(LABELS, chunks):
         c.update(label=label, citation=citation(c), cited=c["chunk_id"] in cited_ids)
-    return Answer(question, text, raw, coverage(raw), chunks, t_search, t_generate, tokens)
+    return Answer(question, text, raw, coverage(raw), chunks, t_search, t_generate, tokens, variants, t_rewrite)

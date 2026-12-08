@@ -4,6 +4,7 @@
     python -m eval.run --rerank off --label baseline-norerank
     python -m eval.run --recheck eval/runs/<date>_<label>.jsonl   # checks again, without the LLM
     python -m eval.run --rerank on --diversity 0 --label no-diversity   # without the per-document cap (default 4)
+    python -m eval.run --rerank on --rewrite --label exp-rewrite --suggest-from 2026-12-07_exp-diversity
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
@@ -26,7 +27,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from config import LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, RERANK_CANDIDATES, ROOT, TOP_K
+from config import (LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, QUERY_REWRITE, REWRITE_VARIANTS, RERANK_CANDIDATES,
+                    ROOT, RRF_K, TOP_K)
 from eval.compare import check
 from rag import answer as answer_mod
 from rag.answer import DISCLAIMER
@@ -54,8 +56,8 @@ def _checks(c) -> dict:
                         "coverage_ok": c.coverage_ok, "failed": c.failed()}
 
 
-def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None) -> dict:
-    a = answer_mod.answer(row["question"], rerank=rerank, max_per_doc=max_per_doc)
+def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None, rewrite: bool = False) -> dict:
+    a = answer_mod.answer(row["question"], rerank=rerank, max_per_doc=max_per_doc, rewrite_query=rewrite)
     cited = [c for c in a.retrieved if c["cited"]]
     c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
     return {
@@ -64,18 +66,20 @@ def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = N
                        "citation": x["citation"], "cited": x["cited"]} for x in a.retrieved],
         "checks": _checks(c),
         "t_search": round(a.t_search, 2), "t_generate": round(a.t_generate, 2), "prompt_tokens": a.prompt_tokens,
+        **({"variants": a.variants, "t_rewrite": round(a.t_rewrite, 2)} if rewrite else {}),
     }
 
 
-def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None) -> list[dict]:
+def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None,
+        rewrite: bool = False) -> list[dict]:
     chunks = load_chunks()
     answer_mod.warmup(rerank)
     records = []
     for row in rows:
-        first = ask(row, rerank, chunks, max_per_doc)
+        first = ask(row, rerank, chunks, max_per_doc, rewrite)
         reps = []
         if first["checks"]["failed"]:
-            reps = [ask(row, rerank, chunks, max_per_doc) for _ in range(repeats)]
+            reps = [ask(row, rerank, chunks, max_per_doc, rewrite) for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
                                               "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
@@ -85,9 +89,13 @@ def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = 
         rep = "" if not reps else "  repeats: " + " / ".join(
             ("same" if r["text"] == first["text"] else "DIFFERENT") + f" {r['checks']['failed'] or 'ok'}"
             for r in reps)
-        print(f"#{row['id']:>2} {row['type']:<12} {first['t_search'] + first['t_generate']:5.1f}s  "
+        print(f"#{row['id']:>2} {row['type']:<12} {_total_time(first):5.1f}s  "
               f"{'ok' if not f else 'FAILED ' + ', '.join(f)}{rep}", flush=True)
     return records
+
+
+def _total_time(r: dict) -> float:
+    return r.get("t_rewrite", 0) + r["t_search"] + r["t_generate"]
 
 
 def _raw_from_text(text: str) -> str:
@@ -190,6 +198,8 @@ RESULT_COLUMNS = [  # (header, width, value)
     ("repeats (same config)", 30, lambda r: "\n".join(
         f"{'same text' if x['same_text'] else 'DIFFERENT text'}: {', '.join(x['failed']) or 'all checks ok'}"
         for x in r["repeats"])),
+    ("query variants", 50, lambda r: "\n".join(r.get("variants", []))),
+    ("t_rewrite (s)", 8, lambda r: r.get("t_rewrite")),
     ("t_search (s)", 8, lambda r: r["t_search"]),
     ("t_generate (s)", 8, lambda r: r["t_generate"]),
     ("prompt_tokens", 8, lambda r: r["prompt_tokens"]),
@@ -225,14 +235,16 @@ def _summary_rows(records: list[dict]) -> list[list]:
             _pct(_mean([c["retrieval_recall"] for c in ck])), _pct(_mean([c["citation_recall"] for c in ck])),
             sum(c["coverage_ok"] for c in ck), sum(not c["failed"] for c in ck),
             sum(any(not x["same_text"] for x in r["repeats"]) for r in rs),
-            round(_mean([r["t_search"] + r["t_generate"] for r in rs]), 2),
+            round(_mean([_total_time(r) for r in rs]), 2),
         ])
     return rows
 
 
 def write_xlsx(path, records: list[dict], meta: dict) -> None:
-    columns = [c for c in RESULT_COLUMNS  # "vs baseline"/"suggested" only for a run compared with a baseline
-               if c[0] not in ("vs baseline", "suggested") or any("suggested" in r for r in records)]
+    # "vs baseline"/"suggested" only for a run compared with a baseline; the variant columns only for a --rewrite run
+    columns = [c for c in RESULT_COLUMNS
+               if (c[0] not in ("vs baseline", "suggested") or any("suggested" in r for r in records))
+               and (c[0] not in ("query variants", "t_rewrite (s)") or any("variants" in r for r in records))]
     wb = Workbook()
     ws = wb.active
     ws.title = "results"
@@ -288,6 +300,8 @@ def main() -> None:
     p.add_argument("--ids", help="only these row ids, comma separated (for a quick check)")
     p.add_argument("--diversity", type=int, metavar="N", default=MAX_PER_DOC,
                    help=f"at most N chunks per document in top-k (default {MAX_PER_DOC}; 0 = off)")
+    p.add_argument("--rewrite", action="store_true", default=QUERY_REWRITE,
+                   help=f"experiment: the LLM writes {REWRITE_VARIANTS} variants of the question, fused with RRF")
     p.add_argument("--suggest-from", metavar="STEM", help="baseline run (e.g. 2026-12-07_baseline-rerank): copy its "
                    "manual verdict to the column 'suggested' for identical rows")
     args = p.parse_args()
@@ -305,13 +319,15 @@ def main() -> None:
     meta = {"label": args.label, "date": date.today().isoformat(), "commit": git_commit(), "llm": LLM_MODEL,
             "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": TOP_K,
             "rerank_candidates": RERANK_CANDIDATES if (rerank or args.diversity) else "—", "questions": len(rows),
-            "max_per_doc": args.diversity or "—", "repeats on failure": args.repeats}
+            "max_per_doc": args.diversity or "—",
+            "rewrite": f"on ({REWRITE_VARIANTS} variants, RRF k={RRF_K})" if args.rewrite else "off",
+            "repeats on failure": args.repeats}
     if args.suggest_from:
         meta["suggested from"] = args.suggest_from + " (manual verdict copied only for identical rows)"
     print(" · ".join(f"{k} {v}" for k, v in meta.items()), flush=True)
 
     t0 = time.perf_counter()
-    records = run(rows, rerank, args.repeats, args.diversity)
+    records = run(rows, rerank, args.repeats, args.diversity, args.rewrite)
     if args.suggest_from:
         suggest_from(records, args.suggest_from)
     meta["wall time (s)"] = round(time.perf_counter() - t0, 1)
