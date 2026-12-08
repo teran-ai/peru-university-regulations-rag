@@ -213,7 +213,9 @@ before fixing.
   - each answer is checked twice, on the **full answer** and on the **LLM text alone** (`Answer.raw`), to tell
     what the model did from what the code added;
   - expected sources are resolved like `show_source`, giving **retrieval recall** (was it in the top-k?) and
-    **citation recall** (was it cited?).
+    **citation recall** (was it cited?);
+  - an expected source may list alternatives (`Ley 30220 art. 43 / Ley 30220 art. 45`): any of them satisfies it
+    and it counts once.
 - **Ollama is not deterministic** even at temperature 0 with a fixed seed: wording changes between runs.
   - Evaluate content, not exact text.
   - A question that fails a check is repeated in the **same** configuration to separate LLM variation from a
@@ -223,6 +225,10 @@ before fixing.
   - `eval.run` exports an xlsx with every metric, the answer, citations and retrieved chunks (id + score), plus
     empty `verdict` (✅/⚠️/❌) and `comment` columns.
   - The xlsx files are versioned; the full JSONL runs are not.
+- **Grade only the rows that changed.** With `--suggest-from`, a row with the same retrieved chunks and the same
+  answer as a graded run gets that verdict in `suggested`; the reviewer copies it and reads only the changed rows
+  (7 of 18 in `exp-diversity`). Before committing, the totals the reviewer reports are checked against the
+  verdicts in the file.
 - **`--recheck`** re-evaluates a saved run with the current comparator and CSV without calling the LLM, so a rule
   fix does not cost a rerun.
 - **CSV for Excel users:** UTF-8 **with BOM** (`utf-8-sig`), `;` separator, edited with Python's `csv` module and
@@ -232,8 +238,9 @@ before fixing.
 
 | # | Automatic | Manual | Lesson |
 |---|---|---|---|
-| 3 | citation fail (cited art. 45, not art. 43) | ✅ | One source was enough. Expected sources need alternatives (`art. 43 / art. 45`) |
-| 15 | must_say fail (no "todas") | ✅ | The answer said "general" instead. The term needs alternatives (`todas / general`) |
+| 3 | citation fail (cited art. 45, not art. 43) | ✅ | One source was enough. Fixed: `expected_sources` accepts `art. 43 / art. 45` |
+| 15 | must_say fail (no "todas") | ✅ | The answer said "general" instead. Fixed: the term is now `todas / general` |
+| 1 (`exp-diversity`) | retrieval + citation fail (1 of 4 sources) | ⚠️ (baseline ❌) | Recall per row cannot show a partial improvement: read the answer |
 | 16 | — | caught at verification | A single term (`30 días hábiles`) would pass an answer giving only one of the two deadlines. Add a term only the complete answer contains (`expedición`) |
 | 6 | must_say fail (`2 años`) | ✅ | The model wrote "dos años". This led to the ` / ` alternatives |
 
@@ -269,9 +276,9 @@ before fixing.
 
 | Run | ✅ | ⚠️ | ❌ | Notes |
 |---|---|---|---|---|
-| `baseline-rerank` (default) | 16 | 0 | 2 | #1 retrieves only UTP chunks (no RENATI/RNGT); #17 lists denial criteria instead of "not covered" |
+| `baseline-rerank` (default until 2026-12-08) | 16 | 0 | 2 | #1 retrieves only UTP chunks (no RENATI/RNGT); #17 lists denial criteria instead of "not covered" |
 | `baseline-norerank` | 15 | 1 | 2 | #1 ⚠️ gets RENATI art. 20 only; #15 ❌ misses the law; #17 ❌ |
-| `exp-diversity` (rerank + max 4 chunks per document) | pending | | | 7 rows changed and await manual grading; 11 identical rows inherit the baseline verdict as `suggested` |
+| `exp-diversity` (rerank + max 4 chunks per document, **default since 2026-12-08**) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; still missing arts. 21–22 and RNGT 17-A); #17 ❌; the other 6 changed rows stay ✅ |
 
 - **Each baseline configuration wins one question:** without the reranker on #1, with the reranker on #15.
 - **The diversity cap was chosen on data.** N was simulated over the 50 reranked candidates:
@@ -281,14 +288,15 @@ before fixing.
 - **exp-diversity result:**
   - #1 now answers with the RENATI rules ("Observado", 15 business days) as well as the UTP ones;
   - RENATI arts. 21–22 and RNGT art. 17-A are still missing (ranks 10, 12 and 37);
-  - no row got worse on the automatic checks;
-  - the default does not change until the 7 changed rows are graded.
+  - no row got worse on the automatic checks or in the manual grade;
+  - adopted as the default (`MAX_PER_DOC = 4`; `eval.run --diversity 0` turns it off). Without the reranker the
+    cap also applies, over 50 embedding candidates.
 - **Improvements still to do, in order:**
-  1. diversity (above);
+  1. diversity (above) — done, adopted;
   2. prompt: "not covered" when a concrete list or names are asked and absent (#17);
   3. prompt: notes are left to the code (repeated notes in #13 and #16);
   4. ingestion: remove the `[nota N]` markers;
-  5. eval: alternatives in `expected_sources` and in #15's terms.
+  5. eval: alternatives in `expected_sources` (row 3) and in #15's terms — done.
 
 ### Prompts (generalized)
 
@@ -298,6 +306,9 @@ before fixing.
   data of the cases it targets; tests; run the full set with the baseline's repeats; an xlsx with empty verdicts
   and a `suggested` column holding my baseline verdict only for identical rows; a per-question table in the log.
   If something fails or needs an important decision, stop and write it in the log."*
+- *"I graded the xlsx: totals X/Y/Z. Check them against the file, make the setting the default in code and README,
+  fix the eval row the metric got wrong without rerunning, log the result and the metric/manual disagreements.
+  Separate commits, show me the diff first, no push."*
 - *"After the experiment, write the playbook for this repo: per phase, decisions, errors and fixes, generalized
   prompts, and a checklist."*
 
