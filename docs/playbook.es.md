@@ -167,7 +167,7 @@ de corregir.
 
 ### Decisiones
 
-- **Búsqueda en dos etapas:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5. El reranker se puede apagar para
+- **Búsqueda en dos etapas:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5 (top-8 desde exp-topk8, sección 5). El reranker se puede apagar para
   comparar.
 - **Cada chunk llega al LLM con** una CITA lista, un ÁMBITO (ley/regulador = todas las universidades, o solo
   UTP), una VIGENCIA y una NOTA. El LLM copia las citas; nunca las construye.
@@ -262,6 +262,7 @@ de corregir.
 | 1 (`exp-diversity`) | falla de recuperación + cita (1 de 4 fuentes) | ⚠️ (línea base ❌) | El recall por fila no puede mostrar una mejora parcial: hay que leer la respuesta |
 | 16 | — | detectado en la verificación | Un solo término (`30 días hábiles`) dejaría pasar una respuesta que da solo uno de los dos plazos. Agregar un término que solo contiene la respuesta completa (`expedición`) |
 | 6 | falla de must_say (`2 años`) | ✅ | El modelo escribió "dos años". Esto llevó a las alternativas con ` / ` |
+| 6 (`exp-topk8`) | falla de must_say (`2 años / dos años`) | ✅ | La respuesta explica la diferencia y omite el plazo de prescripción, que la pregunta no pide. Un término de `must_say` puede exigir más que la pregunta |
 
 ### Errores y correcciones
 
@@ -306,9 +307,10 @@ de corregir.
 |---|---|---|---|---|
 | `baseline-rerank` (por defecto hasta 2026-12-08) | 16 | 0 | 2 | #1 recupera solo chunks de la UTP (sin RENATI/RNGT); #17 lista criterios de denegación en lugar de "no cubren" |
 | `baseline-norerank` | 15 | 1 | 2 | #1 ⚠️ trae solo RENATI art. 20; #15 ❌ no trae la ley; #17 ❌ |
-| `exp-diversity` (rerank + máx. 4 chunks por documento, **por defecto desde 2026-12-08**) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; siguen faltando arts. 21–22 y RNGT 17-A); #17 ❌; las otras 6 filas cambiadas siguen ✅ |
+| `exp-diversity` (rerank + máx. 4 chunks por documento, top-5; por defecto el 2026-12-08 hasta top-8) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; siguen faltando arts. 21–22 y RNGT 17-A); #17 ❌; las otras 6 filas cambiadas siguen ✅ |
 | `exp-rewrite` (exp-diversity + multi-query: 3 variantes del LLM, RRF k=60, apagado por defecto) | — | — | — | **Rechazado**, sin calificar a propósito. 17 filas cambiaron. Automático: todos los controles ok 12/18 (exp-diversity 16), recall de recuperación 0,794 (0,956); #11–#14 empeoran (#11 y #13 confirmadas a mano) |
 | `exp-enrich` (contexto + 3 preguntas del LLM por chunk en el embedding; solo recuperación, fuera del repo) | — | — | — | **Rechazado**, sin generar respuestas. Fuentes en el top-5: 21/24 con el reranker sobre el texto original (igual que exp-diversity), 19/24 con el reranker sobre el texto enriquecido (se rompen #8 y #11) |
+| `exp-topk8` (exp-diversity con top-8, **por defecto desde 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gana RENATI art. 21; siguen faltando art. 22 y RNGT 17-A); #3 ✅ → ⚠️ (omite "48 créditos"); #17 ❌ → ✅ ("no cubren", causa sin confirmar) |
 
 - **Cada configuración de la línea base gana una pregunta:** sin reranker en #1, con reranker en #15.
 - **El tope de diversidad se eligió con datos.** N se simuló sobre los 50 candidatos reordenados:
@@ -350,10 +352,26 @@ de corregir.
   - El reranker corta en 512 tokens: un prefijo largo empuja el encabezado "Artículo N" fuera de la ventana y rompe
     las preguntas que nombran un artículo por número. Todo prefijo que se agregue a un chunk debe revisarse contra
     el límite del reranker, o el reranker debe leer el texto original.
+- **Resultado de exp-topk8 (`--top-k 8`, se mantiene el tope de 4 por documento):**
+  - automático: todos los controles ok 15/18 (exp-diversity 16), recall de recuperación 0,971 (22/24 fuentes,
+    antes 21/24); prompt_tokens medio 3.604 vs. 2.517 (+43 %); tiempo mediano 4,8 s vs. 3,65 s;
+  - manual: 16 ✅ / 2 ⚠️ / 0 ❌ (exp-diversity 16 / 1 / 1). #1 gana RENATI art. 21; #3 omite "48 créditos"
+    aunque sus fuentes llegan, una regresión de completitud; #17 ahora dice "no cubren";
+  - adoptado como valor por defecto (`TOP_K = 8`; `eval.run --top-k 5` vuelve al anterior). Elimina el único ❌;
+  - el top-8 de #17 sigue encabezado por la misma disposición que su top-5, así que tal vez la causa no sea el
+    contexto extra. Tratar la mejora como frágil hasta que una regla de prompt la confirme.
+- **Lecciones de exp-topk8:**
+  - `--suggest-from` copia un veredicto solo si los chunks recuperados y la respuesta son idénticos. Un cambio de
+    k cambia todas las listas recuperadas, así que no se sugiere nada: hay que planear calificar todas las filas.
+  - Verificar los totales contra el archivo calificado antes de registrarlos: aquí el archivo y el mensaje
+    diferían en una fila (#6), y quien calificó lo resolvió.
+  - Más contexto puede hacer que el modelo resuma más y omita una cifra (#3). Calificar la completitud, no solo
+    las fuentes.
 - **Mejoras pendientes, en orden:**
-  1. diversidad (arriba) — hecha, adoptada; reescritura de consulta y enriquecimiento de chunks (arriba) —
-     probados, rechazados;
-  2. prompt: "no cubren" cuando se pide una lista concreta o nombres y no están (#17);
+  1. diversidad y top-8 (arriba) — hechas, adoptadas; reescritura de consulta y enriquecimiento de chunks
+     (arriba) — probados, rechazados;
+  2. reglas de prompt sobre top-8 (siguiente experimento): "no cubren" cuando se pide una lista concreta o
+     nombres y no están (#17), y completitud: no omitir cifras ni requisitos de las fuentes citadas (#3);
   3. prompt: las notas se dejan al código (notas repetidas en #13 y #16);
   4. ingesta: quitar los marcadores `[nota N]`;
   5. eval: alternativas en `expected_sources` (fila 3) y en los términos de #15 — hecha.

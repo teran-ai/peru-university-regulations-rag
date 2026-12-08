@@ -155,7 +155,7 @@ before fixing.
 
 ### Decisions
 
-- **Two-stage retrieval:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5. The reranker can be switched off to compare.
+- **Two-stage retrieval:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5 (top-8 since exp-topk8, section 5). The reranker can be switched off to compare.
 - **Each chunk reaches the LLM with** a ready-made CITA, a SCOPE (law/regulator = all universities, or UTP
   only), a VALIDITY and a NOTE. The LLM copies citations; it never builds them.
 - **The code does after generation:**
@@ -245,6 +245,7 @@ before fixing.
 | 1 (`exp-diversity`) | retrieval + citation fail (1 of 4 sources) | ⚠️ (baseline ❌) | Recall per row cannot show a partial improvement: read the answer |
 | 16 | — | caught at verification | A single term (`30 días hábiles`) would pass an answer giving only one of the two deadlines. Add a term only the complete answer contains (`expedición`) |
 | 6 | must_say fail (`2 años`) | ✅ | The model wrote "dos años". This led to the ` / ` alternatives |
+| 6 (`exp-topk8`) | must_say fail (`2 años / dos años`) | ✅ | The answer explains the difference and omits the limitation period, which the question does not ask for. A `must_say` term can demand more than the question |
 
 ### Errors and fixes
 
@@ -280,9 +281,10 @@ before fixing.
 |---|---|---|---|---|
 | `baseline-rerank` (default until 2026-12-08) | 16 | 0 | 2 | #1 retrieves only UTP chunks (no RENATI/RNGT); #17 lists denial criteria instead of "not covered" |
 | `baseline-norerank` | 15 | 1 | 2 | #1 ⚠️ gets RENATI art. 20 only; #15 ❌ misses the law; #17 ❌ |
-| `exp-diversity` (rerank + max 4 chunks per document, **default since 2026-12-08**) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; still missing arts. 21–22 and RNGT 17-A); #17 ❌; the other 6 changed rows stay ✅ |
+| `exp-diversity` (rerank + max 4 chunks per document, top-5; default on 2026-12-08 until top-8) | 16 | 1 | 1 | #1 ❌ → ⚠️ (RENATI art. 20; still missing arts. 21–22 and RNGT 17-A); #17 ❌; the other 6 changed rows stay ✅ |
 | `exp-rewrite` (exp-diversity + multi-query: 3 LLM variants, RRF k=60, off by default) | — | — | — | **Rejected**, not graded on purpose. 17 rows changed. Automatic: all checks ok 12/18 (exp-diversity 16), retrieval recall 0.794 (0.956); #11–#14 regress (#11 and #13 confirmed by hand) |
 | `exp-enrich` (LLM context + 3 questions per chunk in the embedding; retrieval only, outside the repo) | — | — | — | **Rejected**, no answers generated. Sources in top-5: 21/24 with the reranker on the original text (same as exp-diversity), 19/24 with the reranker on the enriched text (#8 and #11 break) |
+| `exp-topk8` (exp-diversity with top-8, **default since 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gains RENATI art. 21; still missing art. 22 and RNGT 17-A); #3 ✅ → ⚠️ (omits "48 créditos"); #17 ❌ → ✅ ("no cubren", cause unconfirmed) |
 
 - **Each baseline configuration wins one question:** without the reranker on #1, with the reranker on #15.
 - **The diversity cap was chosen on data.** N was simulated over the 50 reranked candidates:
@@ -323,9 +325,25 @@ before fixing.
   - The reranker truncates at 512 tokens: a long prefix pushes the "Artículo N" header out of the window and
     breaks questions that name an article by number. Any prefix added to a chunk must be checked against the
     reranker's limit, or the reranker must read the original text.
+- **exp-topk8 result (`--top-k 8`, max 4 per document kept):**
+  - automatic: all checks ok 15/18 (exp-diversity 16), retrieval recall 0.971 (22/24 sources, before 21/24);
+    mean prompt_tokens 3,604 vs 2,517 (+43 %); median time 4.8 s vs 3.65 s;
+  - manual: 16 ✅ / 2 ⚠️ / 0 ❌ (exp-diversity 16 / 1 / 1). #1 gains RENATI art. 21; #3 omits "48 créditos"
+    although its sources arrive, a completeness regression; #17 now says "not covered";
+  - adopted as the default (`TOP_K = 8`; `eval.run --top-k 5` goes back). It removes the only ❌;
+  - #17's top-8 still starts with the same provision as its top-5, so more context may not be the cause. Treat
+    the fix as fragile until a prompt rule confirms it.
+- **Lessons from exp-topk8:**
+  - `--suggest-from` copies a verdict only when the retrieved chunks and the answer are identical. A change of k
+    changes every retrieved list, so nothing is suggested: plan to grade every row.
+  - Check the totals against the graded file before logging them: here the file and the message differed on one
+    row (#6), and the reviewer settled it.
+  - More context can make the model summarize more and drop a figure (#3). Grade completeness, not only
+    sources.
 - **Improvements still to do, in order:**
-  1. diversity (above) — done, adopted; query rewriting and chunk enrichment (above) — tried, rejected;
-  2. prompt: "not covered" when a concrete list or names are asked and absent (#17);
+  1. diversity and top-8 (above) — done, adopted; query rewriting and chunk enrichment (above) — tried, rejected;
+  2. prompt rules on top-8 (next experiment): "not covered" when a concrete list or names are asked and absent
+     (#17), and completeness: do not drop figures or requirements of the cited sources (#3);
   3. prompt: notes are left to the code (repeated notes in #13 and #16);
   4. ingestion: remove the `[nota N]` markers;
   5. eval: alternatives in `expected_sources` (row 3) and in #15's terms — done.
