@@ -135,3 +135,13 @@
 - **Calidad:** en 2 chunks al azar, una pregunta pide algo que el chunk no dice ("¿Por qué se seleccionaron estas universidades?").
 - **Lecciones:** (1) Ollama no es determinista con peticiones concurrentes: tras un corte de luz corrieron dos procesos y 17 chunks salieron distintos con temp 0 y seed 42; se regeneraron en un solo proceso. (2) El reranker corta en 512 tokens: un prefijo largo empuja fuera el encabezado "Artículo N" y rompe las preguntas que citan un artículo por número.
 - **Decisión:** no se adopta, sin cambios de código. El cuello de botella de #1 es el reranker + top-5 (necesita 4 fuentes), no el vocabulario: siguiente experimento `top_k = 8`.
+
+## 2026-12-08 · Mejora 1d: `top_k = 8` (`exp-topk8`), calificada y adoptada
+
+- **Qué:** `eval.run --top-k 8` (flag nuevo, default sin cambiar en la corrida); tope de 4 por documento igual. Automático vs `exp-diversity`: todo ok 15 vs 16; recall de recuperación 0,971 (22/24) vs 0,956 (21/24); prompt_tokens medio 3.604 vs 2.517 (+43 %, máx. 4.531 < num_ctx 8192); tiempo mediano 4,8 s vs 3,65 s (medio 5,64 vs 3,97, con dos valores raros: #16 13,8 s y #2 7,0 s).
+- **Mano (18):** 16 ✅ / 2 ⚠️ / 0 ❌ vs `exp-diversity` 16 / 1 / 1. #1 ⚠️ (entra RENATI art. 21; siguen faltando arts. 22 / RNGT 17-A, anulación → cancelación). #3 ✅ → ⚠️ (omite "48 créditos" aunque recupera sus fuentes: regresión de completitud). #17 ❌ → ✅ (dice "no cubren").
+- **Decisión:** adoptar `TOP_K = 8` por defecto (`config.py`; `eval.run --top-k 5` vuelve al anterior). Elimina el único ❌; cuesta ~+1 s de mediana y +43 % de tokens.
+- **Métrica vs mano:** #6 falla `must_say` ("2 años / dos años") pero es ✅: explica bien la diferencia y la prescripción no se pide. No se tocó el set.
+- **Duda sobre #17:** el top-8 sigue encabezado por la misma 12.ª Disp. Compl. Final que el top-5; no está confirmado que el "no cubren" venga de tener más contexto. Puede ser un efecto frágil: se revisa con la regla de prompt.
+- **Calificación:** `--suggest-from` no sugirió ninguna fila (con otro k los chunks recuperados siempre cambian): se calificaron las 18. El xlsx tenía #6 en ⚠️; se corrigió a ✅ tras confirmar los totales.
+- **Pendiente (siguiente experimento, sobre top-8):** reglas de prompt: "no cubren" cuando piden una lista o nombres que no están en los fragmentos (#17), y completitud: no omitir cifras o requisitos de las fuentes citadas (#3).
