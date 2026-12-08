@@ -5,6 +5,7 @@
     python -m eval.run --recheck eval/runs/<date>_<label>.jsonl   # checks again, without the LLM
     python -m eval.run --rerank on --diversity 0 --label no-diversity   # without the per-document cap (default 4)
     python -m eval.run --rerank on --rewrite --label exp-rewrite --suggest-from 2026-12-07_exp-diversity
+    python -m eval.run --rerank on --top-k 8 --label exp-topk8 --suggest-from 2026-12-07_exp-diversity
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
@@ -56,8 +57,9 @@ def _checks(c) -> dict:
                         "coverage_ok": c.coverage_ok, "failed": c.failed()}
 
 
-def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None, rewrite: bool = False) -> dict:
-    a = answer_mod.answer(row["question"], rerank=rerank, max_per_doc=max_per_doc, rewrite_query=rewrite)
+def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None, rewrite: bool = False,
+        k: int = TOP_K) -> dict:
+    a = answer_mod.answer(row["question"], rerank=rerank, k=k, max_per_doc=max_per_doc, rewrite_query=rewrite)
     cited = [c for c in a.retrieved if c["cited"]]
     c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
     return {
@@ -71,15 +73,15 @@ def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = N
 
 
 def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None,
-        rewrite: bool = False) -> list[dict]:
+        rewrite: bool = False, k: int = TOP_K) -> list[dict]:
     chunks = load_chunks()
     answer_mod.warmup(rerank)
     records = []
     for row in rows:
-        first = ask(row, rerank, chunks, max_per_doc, rewrite)
+        first = ask(row, rerank, chunks, max_per_doc, rewrite, k)
         reps = []
         if first["checks"]["failed"]:
-            reps = [ask(row, rerank, chunks, max_per_doc, rewrite) for _ in range(repeats)]
+            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k) for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
                                               "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
@@ -300,6 +302,8 @@ def main() -> None:
     p.add_argument("--ids", help="only these row ids, comma separated (for a quick check)")
     p.add_argument("--diversity", type=int, metavar="N", default=MAX_PER_DOC,
                    help=f"at most N chunks per document in top-k (default {MAX_PER_DOC}; 0 = off)")
+    p.add_argument("--top-k", type=int, metavar="K", default=TOP_K,
+                   help=f"chunks given to the LLM (default {TOP_K})")
     p.add_argument("--rewrite", action="store_true", default=QUERY_REWRITE,
                    help=f"experiment: the LLM writes {REWRITE_VARIANTS} variants of the question, fused with RRF")
     p.add_argument("--suggest-from", metavar="STEM", help="baseline run (e.g. 2026-12-07_baseline-rerank): copy its "
@@ -317,7 +321,7 @@ def main() -> None:
     rerank = args.rerank == "on"
     stem = f"{date.today().isoformat()}_{args.label}"
     meta = {"label": args.label, "date": date.today().isoformat(), "commit": git_commit(), "llm": LLM_MODEL,
-            "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": TOP_K,
+            "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": args.top_k,
             "rerank_candidates": RERANK_CANDIDATES if (rerank or args.diversity) else "—", "questions": len(rows),
             "max_per_doc": args.diversity or "—",
             "rewrite": f"on ({REWRITE_VARIANTS} variants, RRF k={RRF_K})" if args.rewrite else "off",
@@ -327,7 +331,7 @@ def main() -> None:
     print(" · ".join(f"{k} {v}" for k, v in meta.items()), flush=True)
 
     t0 = time.perf_counter()
-    records = run(rows, rerank, args.repeats, args.diversity, args.rewrite)
+    records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k)
     if args.suggest_from:
         suggest_from(records, args.suggest_from)
     meta["wall time (s)"] = round(time.perf_counter() - t0, 1)
