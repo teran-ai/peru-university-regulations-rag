@@ -145,3 +145,14 @@
 - **Duda sobre #17:** el top-8 sigue encabezado por la misma 12.ª Disp. Compl. Final que el top-5; no está confirmado que el "no cubren" venga de tener más contexto. Puede ser un efecto frágil: se revisa con la regla de prompt.
 - **Calificación:** `--suggest-from` no sugirió ninguna fila (con otro k los chunks recuperados siempre cambian): se calificaron las 18. El xlsx tenía #6 en ⚠️; se corrigió a ✅ tras confirmar los totales.
 - **Pendiente (siguiente experimento, sobre top-8):** reglas de prompt: "no cubren" cuando piden una lista o nombres que no están en los fragmentos (#17), y completitud: no omitir cifras o requisitos de las fuentes citadas (#3).
+- **Nota posterior (exp-rules):** el "no cubren" de #17 es frágil: 5 líneas más en el prompt lo vuelven a romper. Top-8 se mantiene por su ganancia de recuperación (22/24 fuentes), no por #17.
+
+## 2026-12-08 · Mejora 2: reglas de prompt 12 y 13 (`exp-rules`, sobre top-8, apagadas por defecto)
+
+- **Qué:** `--answer-rules 12,13 | 12 | 13` agrega reglas de `prompts/answer_rules_es.txt` tras la regla 11 (sin flag, prompt idéntico). 12: "no cubren" si piden un dato concreto (lista, nombres, cifras) que no está, aunque haya texto relacionado. 13: no omitir cifras, plazos ni requisitos pedidos que estén en los fragmentos usados.
+- **12 + 13 (vs `exp-topk8`):** todo ok 15 vs 15; recuperación igual (0,971); +129 tokens; 13 de 18 textos cambian. #17 vuelve a listar criterios (❌); #3 idéntica (sin "48 créditos"); #6 agrega la prescripción, que no se pide.
+- **Solo 13:** todo ok 14; #17 dice "no cubren"; #13 deja de responder desde cuándo rige (no cita RCD 0003-2026 art. 3: regresión real); #14 falla solo por "adecuen" vs "adecuación" (métrica); #3 idéntica.
+- **Solo 12 (#17 con `ask.py`):** lista criterios. Aislamiento: la #17 la rompe la regla 12, la que debía arreglarla; la #13 la rompe la 13 sola, no con las dos juntas.
+- **Conclusión:** con gemma4:26b y 18 preguntas, los cambios de prompt pequeños son ruido: los efectos no se suman ni se separan de la redacción. Ninguna regla logra su objetivo.
+- **Decisión:** no se adoptan; `ANSWER_RULES = ()` (flag apagado). `eval/results/2026-12-08_exp-rules.xlsx` y `..._exp-rules13.xlsx` quedan sin calificar a propósito.
+- **Siguientes:** #17 por código (detectar "¿qué/cuáles X?" sin ninguna X en la respuesta); #3 pasa a la mejora 4 (formato del texto del art. 45 que llega al LLM).
