@@ -71,6 +71,9 @@ separar el efecto del ruido.
   1. **3 corridas completas** con la configuración por defecto: miden la variación entre corridas iguales;
   2. **1 corrida con el prompt perturbado de forma neutra** (por ejemplo, la regla 11 reescrita con otras palabras,
      sin cambiar su sentido): mide cuántas filas cambian solo por la redacción.
+- **Las corridas van siempre en secuencia, nunca en paralelo:** una sola corrida contra Ollama a la vez. Con
+  peticiones concurrentes Ollama pierde el determinismo (exp-enrich: 17 chunks distintos con temperatura 0 y la
+  misma seed), y el piso de ruido mediría eso en vez de la variación real.
 - **Regla de decisión:** un experimento cuenta como mejora si cambia más filas, y en la dirección buena, que el
   piso de ruido, y si la calificación manual lo confirma.
 - **Experimentos normales:** 1 corrida + las 2 repeticiones automáticas en las filas que fallan (como hoy).
@@ -93,8 +96,8 @@ bloque pasa al siguiente; importa más el orden que la hora.
 | **Jue 10/12** | 7:30–10:15 | Claude redacta respuestas, fuentes y términos desde la norma (~30 min); tú verificas las filas 19–32 (A/B/C) | Claude + tú | Lote 1 verificado, commit |
 | | 11:00–14:00 | Verificas las filas 33–45 y corriges las C | Tú + Claude | Lote 2 verificado, commit |
 | | 16:30–17:30 | Chequeo de referencias y de copia de vocabulario; margen para las B pendientes. **Set congelado** | Claude + tú | `eval v2 frozen`, commit |
-| **Vie 11/12** | 7:30–8:00 | Corrida base (~7 min); después, en segundo plano, las 2 corridas iguales y la perturbada (~20 min) | Claude | Piso de ruido listo antes de las 8:00 |
-| | 8:00–10:15 | Calificas la corrida base (~70 min, 45 filas) | Tú | Calificación terminada |
+| **Vie 11/12** | 7:30–7:40 | Corrida base (~7 min), sola | Claude | Corrida base lista para calificar |
+| | 7:40–10:15 | Calificas la corrida base (~70 min, 45 filas). Mientras, las 3 corridas restantes (2 iguales y la perturbada) corren **una tras otra, nunca en paralelo** (~20 min) | Tú calificas; Claude corre | Calificación terminada; piso de ruido listo hacia las 8:00 |
 | | 11:00–13:40 | Revisión de las filas dudosas; Claude compara contra el piso de ruido y prepara la entrada en `docs/log.md` (totales por tipo, piso de ruido, `v1` vs `v2-nuevas`) y los cambios en `eval/README.md` y el playbook. **Calificación cerrada antes de las 13:40** | Tú + Claude | Línea base v2, commits |
 | | 13:40–14:00 y 16:30–17:30 | Tarjetas de Anki e informe semanal de prompts (fuera de este plan) | Tú | — |
 
