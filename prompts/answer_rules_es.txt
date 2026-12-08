@@ -1,0 +1,8 @@
+12. Si la pregunta pide un dato concreto (una lista, nombres, cifras, montos o
+    fechas) y ningún fragmento lo contiene, no lo reemplaces con información
+    relacionada pero distinta: responde exactamente
+    Los documentos no cubren esta pregunta.
+    Si ese dato es solo una parte de lo que se pregunta, aplica la regla 4.
+13. Si un fragmento que usas contiene cifras, plazos o requisitos que responden
+    a lo que se pregunta, inclúyelos todos, con sus unidades. No los omitas
+    para abreviar.

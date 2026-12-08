@@ -221,3 +221,45 @@ def test_answer_without_rewrite_does_not_call_the_llm_for_variants(monkeypatch):
     monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: calls.append(prompt) or ("Plazo (RNGT art. 11).", 9))
     a = answer_mod.answer("¿Plazo?", rewrite_query=False)
     assert len(calls) == 1 and a.variants == []
+
+
+# ---------------------------------------------------------------- extra answer rules (experiment)
+
+def test_without_rules_the_prompt_is_the_base_template():
+    from config import PROMPT_TEMPLATE
+    base = PROMPT_TEMPLATE.read_text(encoding="utf-8").replace("{contexto}", build_context([dict(RNGT11)]))
+    assert answer_mod.build_prompt("¿Plazo?", [dict(RNGT11)], rules=()) == base.replace("{pregunta}", "¿Plazo?")
+
+
+def test_rules_go_after_the_base_rules_and_before_the_context_once():
+    p = answer_mod.build_prompt("¿Plazo?", [dict(RNGT11)], rules=(12, 13))
+    assert p.count("\n12. ") == 1 and p.count("\n13. ") == 1
+    assert p.index("\n11. ") < p.index("\n12. ") < p.index("\n13. ") < p.index("# CONTEXTO")
+    assert "descargos al final.\n12. " in p and "para abreviar.\n\n# CONTEXTO" in p
+
+
+def test_each_rule_can_be_turned_on_alone():
+    only13 = answer_mod.build_prompt("¿Plazo?", [dict(RNGT11)], rules=(13,))
+    only12 = answer_mod.build_prompt("¿Plazo?", [dict(RNGT11)], rules=(12,))
+    assert "\n13. " in only13 and "\n12. " not in only13
+    assert "\n12. " in only12 and "\n13. " not in only12 and "aplica la regla 4." in only12
+
+
+def test_unknown_rule_number_fails():
+    with pytest.raises(ValueError, match="unknown answer rules"):
+        answer_mod.extra_rules((14,))
+
+
+@pytest.mark.parametrize("value, expected", [("12,13", (12, 13)), ("13", (13,)), (" 12 , 13 ", (12, 13)),
+                                             ("", ()), ("0", ())])
+def test_parse_rules(value, expected):
+    assert answer_mod.parse_rules(value) == expected
+
+
+def test_answer_passes_the_rules_to_the_prompt(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: prompts.append(prompt) or ("Plazo (RNGT art. 11).", 9))
+    answer_mod.answer("¿Plazo?", rules=(13,))
+    answer_mod.answer("¿Plazo?")
+    assert "\n13. " in prompts[0] and "\n13. " not in prompts[1]

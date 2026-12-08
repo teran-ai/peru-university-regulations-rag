@@ -3,6 +3,7 @@
     python ask.py "¿Qué requisitos pide la Ley 30220 para obtener el grado de bachiller?"
     python ask.py --no-rerank "..."
     python ask.py --rewrite "..."     # experiment: multi-query (LLM variants of the question, fused with RRF)
+    python ask.py --answer-rules 12,13 "..."   # experiment: extra answer rules (prompts/answer_rules_es.txt)
 """
 
 import argparse
@@ -18,15 +19,17 @@ def main() -> None:
     parser.add_argument("question", nargs="+", help="question in Spanish")
     parser.add_argument("--no-rerank", action="store_true", help="embeddings only, no reranker")
     parser.add_argument("--rewrite", action="store_true", help="experiment: multi-query rewriting, fused with RRF")
+    parser.add_argument("--answer-rules", metavar="N,N", help="experiment: extra answer rules, e.g. 12,13 or 13")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
-    from config import QUERY_REWRITE
-    from rag.answer import answer, warmup
+    from config import ANSWER_RULES, QUERY_REWRITE
+    from rag.answer import answer, parse_rules, warmup
 
     rerank = not args.no_rerank
     warmup(rerank)                       # model loading stays out of the timings
-    result = answer(" ".join(args.question), rerank=rerank, rewrite_query=args.rewrite or QUERY_REWRITE)
+    rules = parse_rules(args.answer_rules) if args.answer_rules else ANSWER_RULES
+    result = answer(" ".join(args.question), rerank=rerank, rewrite_query=args.rewrite or QUERY_REWRITE, rules=rules)
 
     print(result.text)
     if result.variants:

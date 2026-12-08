@@ -45,6 +45,11 @@ LLM_THINK = False           # gemma4 supports thinking: off, we want the answer 
 LLM_TIMEOUT_S = 300
 PROMPT_TEMPLATE = ROOT / "prompts" / "answer_es.txt"
 REWRITE_PROMPT = ROOT / "prompts" / "rewrite_es.txt"
+# Experiment (off by default): extra answer rules, numbered as in ANSWER_RULES_PROMPT, inserted after the base rules
+# (12: "not covered" when a concrete item is asked and absent; 13: keep the figures, deadlines and requirements asked
+# for). E.g. (12, 13) or (13,). See docs/log.md, exp-rules.
+ANSWER_RULES: tuple[int, ...] = ()
+ANSWER_RULES_PROMPT = ROOT / "prompts" / "answer_rules_es.txt"
 
 # Chroma
 COLLECTION = "pe_regs"

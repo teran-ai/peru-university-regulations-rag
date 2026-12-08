@@ -6,6 +6,7 @@
     python -m eval.run --rerank on --diversity 0 --label no-diversity   # without the per-document cap (default 4)
     python -m eval.run --rerank on --rewrite --label exp-rewrite --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --top-k 8 --label exp-topk8 --suggest-from 2026-12-07_exp-diversity
+    python -m eval.run --rerank on --answer-rules 12,13 --label exp-rules --suggest-from 2026-12-08_exp-topk8
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
@@ -28,8 +29,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from config import (LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, QUERY_REWRITE, REWRITE_VARIANTS, RERANK_CANDIDATES,
-                    ROOT, RRF_K, TOP_K)
+from config import (ANSWER_RULES, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, QUERY_REWRITE, REWRITE_VARIANTS,
+                    RERANK_CANDIDATES, ROOT, RRF_K, TOP_K)
 from eval.compare import check
 from rag import answer as answer_mod
 from rag.answer import DISCLAIMER
@@ -58,8 +59,9 @@ def _checks(c) -> dict:
 
 
 def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None, rewrite: bool = False,
-        k: int = TOP_K) -> dict:
-    a = answer_mod.answer(row["question"], rerank=rerank, k=k, max_per_doc=max_per_doc, rewrite_query=rewrite)
+        k: int = TOP_K, rules=ANSWER_RULES) -> dict:
+    a = answer_mod.answer(row["question"], rerank=rerank, k=k, max_per_doc=max_per_doc, rewrite_query=rewrite,
+                          rules=rules)
     cited = [c for c in a.retrieved if c["cited"]]
     c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
     return {
@@ -73,15 +75,15 @@ def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = N
 
 
 def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None,
-        rewrite: bool = False, k: int = TOP_K) -> list[dict]:
+        rewrite: bool = False, k: int = TOP_K, rules=ANSWER_RULES) -> list[dict]:
     chunks = load_chunks()
     answer_mod.warmup(rerank)
     records = []
     for row in rows:
-        first = ask(row, rerank, chunks, max_per_doc, rewrite, k)
+        first = ask(row, rerank, chunks, max_per_doc, rewrite, k, rules)
         reps = []
         if first["checks"]["failed"]:
-            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k) for _ in range(repeats)]
+            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k, rules) for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
                                               "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
@@ -306,6 +308,8 @@ def main() -> None:
                    help=f"chunks given to the LLM (default {TOP_K})")
     p.add_argument("--rewrite", action="store_true", default=QUERY_REWRITE,
                    help=f"experiment: the LLM writes {REWRITE_VARIANTS} variants of the question, fused with RRF")
+    p.add_argument("--answer-rules", metavar="N,N", default=",".join(map(str, ANSWER_RULES)),
+                   help="experiment: extra answer rules from prompts/answer_rules_es.txt, e.g. 12,13 or 13")
     p.add_argument("--suggest-from", metavar="STEM", help="baseline run (e.g. 2026-12-07_baseline-rerank): copy its "
                    "manual verdict to the column 'suggested' for identical rows")
     args = p.parse_args()
@@ -319,19 +323,22 @@ def main() -> None:
         wanted = set(args.ids.split(","))
         rows = [r for r in rows if r["id"] in wanted]
     rerank = args.rerank == "on"
+    rules = answer_mod.parse_rules(args.answer_rules)
+    answer_mod.extra_rules(rules)   # fail now on an unknown rule number
     stem = f"{date.today().isoformat()}_{args.label}"
     meta = {"label": args.label, "date": date.today().isoformat(), "commit": git_commit(), "llm": LLM_MODEL,
             "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": args.top_k,
             "rerank_candidates": RERANK_CANDIDATES if (rerank or args.diversity) else "—", "questions": len(rows),
             "max_per_doc": args.diversity or "—",
             "rewrite": f"on ({REWRITE_VARIANTS} variants, RRF k={RRF_K})" if args.rewrite else "off",
+            "answer_rules": ",".join(map(str, rules)) or "off",
             "repeats on failure": args.repeats}
     if args.suggest_from:
         meta["suggested from"] = args.suggest_from + " (manual verdict copied only for identical rows)"
     print(" · ".join(f"{k} {v}" for k, v in meta.items()), flush=True)
 
     t0 = time.perf_counter()
-    records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k)
+    records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k, rules)
     if args.suggest_from:
         suggest_from(records, args.suggest_from)
     meta["wall time (s)"] = round(time.perf_counter() - t0, 1)

@@ -13,8 +13,9 @@ import time
 import urllib.error
 import urllib.request
 
-from config import (LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED, LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL,
-                    PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT, REWRITE_VARIANTS, TOP_K)
+from config import (ANSWER_RULES, ANSWER_RULES_PROMPT, LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED, LLM_TEMPERATURE,
+                    LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT,
+                    REWRITE_VARIANTS, TOP_K)
 from ingest.sources import ALL_DOCS
 from rag import search as search_mod
 
@@ -164,8 +165,27 @@ def build_context(chunks: list[dict]) -> str:
     return "\n\n".join(blocks)
 
 
-def build_prompt(question: str, chunks: list[dict]) -> str:
+def parse_rules(value: str) -> tuple[int, ...]:
+    """"12,13" → (12, 13); "" or "0" → () (off)."""
+    return tuple(int(x) for x in value.replace(" ", "").split(",") if x and x != "0")
+
+
+def extra_rules(numbers) -> str:
+    """The rules of ANSWER_RULES_PROMPT with these numbers, in file order, each with its own number."""
+    blocks = re.split(r"(?m)^(?=\d+\. )", ANSWER_RULES_PROMPT.read_text(encoding="utf-8"))
+    by_number = {int(b.split(".", 1)[0]): b.rstrip() for b in blocks if b.strip()}
+    unknown = set(numbers) - set(by_number)
+    if unknown:
+        raise ValueError(f"unknown answer rules {sorted(unknown)}; {ANSWER_RULES_PROMPT.name} has {sorted(by_number)}")
+    return "\n".join(b for n, b in by_number.items() if n in set(numbers))
+
+
+def build_prompt(question: str, chunks: list[dict], rules=ANSWER_RULES) -> str:
+    """rules: numbers of extra rules (see extra_rules), inserted after the base rules; empty = the base prompt."""
     template = PROMPT_TEMPLATE.read_text(encoding="utf-8")
+    if rules:
+        head, sep, tail = template.partition("\n\n# CONTEXTO")
+        template = head + "\n" + extra_rules(rules) + sep + tail
     return template.replace("{contexto}", build_context(chunks)).replace("{pregunta}", question.strip())
 
 
@@ -257,7 +277,7 @@ class Answer:
 
 
 def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int | None = MAX_PER_DOC,
-           rewrite_query: bool = QUERY_REWRITE) -> Answer:
+           rewrite_query: bool = QUERY_REWRITE, rules=ANSWER_RULES) -> Answer:
     t0 = time.perf_counter()
     variants = rewrite(question) if rewrite_query else []
     t_rewrite = time.perf_counter() - t0
@@ -267,7 +287,7 @@ def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int 
     t_search = time.perf_counter() - t0
 
     t0 = time.perf_counter()
-    raw, tokens = call_llm(build_prompt(question, chunks))
+    raw, tokens = call_llm(build_prompt(question, chunks, rules))
     t_generate = time.perf_counter() - t0
 
     text, cited = finalize(raw, chunks)
