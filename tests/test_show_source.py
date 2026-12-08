@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.show_source import chunk_key, find, ref_key, split_refs
+from scripts.show_source import alternatives, chunk_key, find, ref_key, split_refs
 
 LEY = "ley-30220_actualizada_2026-07-02.pdf"
 RENATI = "sunedu_renati_texto-integrado_2023.pdf"
@@ -42,3 +42,8 @@ def test_find_returns_every_part_and_no_neighbour_articles():
 def test_split_refs_accepts_eval_cell_format():
     assert split_refs(["RNGT art. 17; RNGT art. 17-A", "RENATI art. 20", ""]) == \
         ["RNGT art. 17", "RNGT art. 17-A", "RENATI art. 20"]
+
+
+def test_alternatives_split_on_slash_with_spaces():
+    assert alternatives("Ley 30220 art. 43 / Ley 30220 art. 45") == ["Ley 30220 art. 43", "Ley 30220 art. 45"]
+    assert alternatives("RNGT art. 17-A") == ["RNGT art. 17-A"]

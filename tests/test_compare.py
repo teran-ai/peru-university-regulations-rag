@@ -89,6 +89,19 @@ def test_sources_retrieved_and_cited_are_resolved_like_show_source():
     assert c.retrieval_recall == pytest.approx(2 / 3) and c.citation_recall == pytest.approx(1 / 3)
 
 
+def test_expected_source_with_alternatives_counts_once_and_any_satisfies_it():
+    r = row(expected_sources="RENATI art. 20 / RENATI art. 21; RNGT art. 11")
+    c = check(r, "x", "x", [CORPUS[1]], [CORPUS[1]], "full", CORPUS)
+    assert c.sources_not_retrieved == ["RNGT art. 11"]
+    assert c.sources_not_cited == ["RNGT art. 11"]
+    assert c.retrieval_recall == pytest.approx(1 / 2) and c.citation_recall == pytest.approx(1 / 2)
+
+
+def test_unknown_alternative_is_an_error():
+    with pytest.raises(ValueError, match="RENATI art. 99"):
+        check(row(expected_sources="RENATI art. 20 / RENATI art. 99"), "x", "x", [], [], "full", CORPUS)
+
+
 def test_unknown_expected_source_is_an_error_not_a_miss():
     with pytest.raises(ValueError, match="RENATI art. 99"):
         check(row(expected_sources="RENATI art. 99"), "x", "x", [], [], "full", CORPUS)

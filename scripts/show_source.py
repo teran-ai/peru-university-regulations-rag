@@ -62,11 +62,16 @@ def split_refs(values: list[str]) -> list[str]:
     return [r.strip() for v in values for r in v.split(";") if r.strip()]
 
 
+def alternatives(ref: str) -> list[str]:
+    """An expected source may accept several references, separated by " / ": "Ley 30220 art. 43 / Ley 30220 art. 45"."""
+    return [a.strip() for a in ref.split(" / ") if a.strip()]
+
+
 def eval_refs(row_id: str) -> tuple[str, list[str]]:
     with open(EVAL_PATH, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f, delimiter=";"):
             if row["id"] == row_id:
-                return row["question"], split_refs([row["expected_sources"]])
+                return row["question"], [a for r in split_refs([row["expected_sources"]]) for a in alternatives(r)]
     sys.exit(f"row id {row_id} not found in {EVAL_PATH}")
 
 

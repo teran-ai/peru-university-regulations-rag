@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 from rag.answer import DISCLAIMER
-from scripts.show_source import find, split_refs
+from scripts.show_source import alternatives, find, split_refs
 
 # expected coverage by row type: the rest must be answered in full
 EXPECTED_COVERAGE = {"out_of_scope": "none", "partial": "partial"}
@@ -110,10 +110,11 @@ def check(row: dict, full_text: str, raw_text: str, retrieved: list[dict], cited
     refs = split_refs([row["expected_sources"]])
     got = {c["chunk_id"] for c in retrieved}
     cit = {c["chunk_id"] for c in cited}
-    ids = {r: {c["chunk_id"] for c in find(r, chunks)} for r in refs}
-    unresolved = [r for r in refs if not ids[r]]
+    unresolved = [a for r in refs for a in alternatives(r) if not find(a, chunks)]
     if unresolved:
         raise ValueError(f"row {row['id']}: expected sources not found in the corpus: {unresolved}")
+    # an expected source with alternatives counts once, and any of them satisfies it
+    ids = {r: {c["chunk_id"] for a in alternatives(r) for c in find(a, chunks)} for r in refs}
     return Checks(
         must_say_missing_full=[t for t in say if not term_found(t, full)],
         must_say_missing_raw=[t for t in say if not term_found(t, raw)],

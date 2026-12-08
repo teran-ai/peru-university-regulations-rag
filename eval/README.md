@@ -19,7 +19,7 @@ Archivo: `questions.csv`.
 | `question` | Pregunta en español |
 | `type` | `ley`, `sunedu`, `utp`, `derogated`, `validity`, `cross_doc`, `out_of_scope` o `partial` |
 | `expected_answer` | Respuesta esperada, en pocas líneas |
-| `expected_sources` | Referencias separadas por `;`, en forma corta: `Ley 30220 art. 45`, `RENATI art. 20`, `RNGT art. 17-A`, `RCD 0003-2026 art. 3`, `UTP v13 art. 26`, `Ley 30220 Primera Disp. Compl. Final`. Vacío en `out_of_scope` |
+| `expected_sources` | Referencias separadas por `;`, en forma corta: `Ley 30220 art. 45`, `RENATI art. 20`, `RNGT art. 17-A`, `RCD 0003-2026 art. 3`, `UTP v13 art. 26`, `Ley 30220 Primera Disp. Compl. Final`. Si basta cualquiera de varias, se separan con ` / ` y cuentan como una sola fuente: `Ley 30220 art. 43 / Ley 30220 art. 45`. Vacío en `out_of_scope` |
 | `must_say` | Términos que la respuesta debe contener, separados por ` \| ` |
 | `must_not_say` | Términos que la respuesta no debe contener, separados por ` \| `; puede ir vacío |
 | `verified` | Estado de la revisión manual (ver abajo) |
@@ -45,7 +45,7 @@ Solo las filas `approved` cuentan para la línea base.
 
 ## Reglas del comparador
 
-El comparador todavía no está implementado. Reglas acordadas para cuando se construya:
+Reglas del comparador (`eval/compare.py`):
 
 - **`must_say`:** cada término separado por ` | ` debe aparecer en la respuesta.
 - **`must_not_say`:** ningún término debe aparecer.
@@ -61,7 +61,8 @@ El comparador todavía no está implementado. Reglas acordadas para cuando se co
 
   La regla vale para todas las filas, para no tener que aflojar los términos fila por fila.
 - **`expected_sources`:** se comparan con las fuentes citadas en la respuesta usando la misma resolución de
-  referencias que `scripts/show_source.py`.
+  referencias que `scripts/show_source.py`. Una fuente con alternativas (` / `) se cumple si se recupera o cita
+  cualquiera de ellas, y cuenta como una sola en `retrieval_recall` y `citation_recall`.
 - **Dos textos por respuesta:** `must_say` y `must_not_say` se revisan dos veces y el reporte muestra una
   columna para cada una:
   1. **respuesta completa**, tal como la ve el usuario (incluye las notas "Nota (…): …" y el aviso final que agrega
