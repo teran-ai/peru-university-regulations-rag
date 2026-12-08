@@ -25,9 +25,9 @@ RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"   # Apache-2.0, no trust_remote_code
 RERANKER_MAX_LENGTH = 512
 RERANK_CANDIDATES = 50
 TOP_K = 5
-# Experiment (off by default): at most this many chunks of one document in the top-k, so that a question
-# about the law is not answered only from the UTP rules. None = off. See docs/log.md, exp-diversity.
-MAX_PER_DOC = None
+# At most this many chunks of one document in the top-k, so that a question about the law is not answered only
+# from the UTP rules. None or 0 = off. Adopted after exp-diversity (docs/log.md, 2026-12-08).
+MAX_PER_DOC = 4
 
 # Generation: local LLM in Ollama
 OLLAMA_URL = "http://localhost:11434"

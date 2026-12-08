@@ -3,7 +3,7 @@
     python -m eval.run --rerank on  --label baseline-rerank
     python -m eval.run --rerank off --label baseline-norerank
     python -m eval.run --recheck eval/runs/<date>_<label>.jsonl   # checks again, without the LLM
-    python -m eval.run --rerank on --diversity 4 --label exp-diversity --suggest-from 2026-12-07_baseline-rerank
+    python -m eval.run --rerank on --diversity 0 --label no-diversity   # without the per-document cap (default 4)
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
@@ -26,7 +26,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from config import LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, RERANK_CANDIDATES, ROOT, TOP_K
+from config import LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, RERANK_CANDIDATES, ROOT, TOP_K
 from eval.compare import check
 from rag import answer as answer_mod
 from rag.answer import DISCLAIMER
@@ -286,7 +286,8 @@ def main() -> None:
     p.add_argument("--recheck", metavar="JSONL", help="check a saved run again, without the LLM")
     p.add_argument("--repeats", type=int, default=2, help="extra runs of a question with a failed check")
     p.add_argument("--ids", help="only these row ids, comma separated (for a quick check)")
-    p.add_argument("--diversity", type=int, metavar="N", help="experiment: at most N chunks per document in top-k")
+    p.add_argument("--diversity", type=int, metavar="N", default=MAX_PER_DOC,
+                   help=f"at most N chunks per document in top-k (default {MAX_PER_DOC}; 0 = off)")
     p.add_argument("--suggest-from", metavar="STEM", help="baseline run (e.g. 2026-12-07_baseline-rerank): copy its "
                    "manual verdict to the column 'suggested' for identical rows")
     args = p.parse_args()
@@ -303,7 +304,7 @@ def main() -> None:
     stem = f"{date.today().isoformat()}_{args.label}"
     meta = {"label": args.label, "date": date.today().isoformat(), "commit": git_commit(), "llm": LLM_MODEL,
             "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": TOP_K,
-            "rerank_candidates": RERANK_CANDIDATES if rerank else "—", "questions": len(rows),
+            "rerank_candidates": RERANK_CANDIDATES if (rerank or args.diversity) else "—", "questions": len(rows),
             "max_per_doc": args.diversity or "—", "repeats on failure": args.repeats}
     if args.suggest_from:
         meta["suggested from"] = args.suggest_from + " (manual verdict copied only for identical rows)"

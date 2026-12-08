@@ -26,6 +26,9 @@ question ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-5 ◄──┘
 
 - **Chunks:** one article or disposition per chunk, with metadata for document, article, version date, whether it
   is in force and a note (for example, which norm derogated it).
+- **Retrieval:** 50 candidates by embeddings, reordered by the reranker; the top 5 hold at most 4 chunks of one
+  document (`MAX_PER_DOC` in `config.py`), so a question about the law is not answered only from one
+  university's rules.
 - **Prompt:** the model only sees the 5 retrieved chunks. Each chunk comes with its citation, its scope
   (law/SUNEDU vs university-only), its validity and its note.
 - **After generation:** code rewrites any citation the model altered into the exact one, appends the notes of
