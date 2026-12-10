@@ -155,13 +155,15 @@ before fixing.
 
 ### Decisions
 
-- **Two-stage retrieval:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5 (top-8 since exp-topk8, section 5). The reranker can be switched off to compare.
+- **Two-stage retrieval:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5 (top-8 since exp-topk8, plus up to 2
+  chunks the document cap left out since exp-extra; section 5). The reranker can be switched off to compare.
 - **Each chunk reaches the LLM with** a ready-made CITA, a SCOPE (law/regulator = all universities, or UTP
   only), a VALIDITY and a NOTE. The LLM copies citations; it never builds them.
 - **The code does after generation:**
   1. normalizes citations the LLM altered ("— versión vigente", a missing version) back to the exact CITA;
   2. appends "Nota (ref): …" for each cited chunk that has a note;
-  3. appends the fixed disclaimer.
+  3. appends the fixed disclaimer;
+  4. answers "not covered" when the question asks for names and the answer gives none (`rag/names_guard.py`).
 - **Normalization rule:** only a suffix may follow the citation core. "art. 17 y 18" must never be cut to
   "art. 17".
 - **Coverage uses fixed phrases**, so code can classify the answer without reading free text:
@@ -202,6 +204,10 @@ before fixing.
 - **The set is organized by type:** law, regulator, institution, repealed, validity, cross-document, out of
   scope, partial. 18 questions, each with `expected_answer`, `expected_sources`, `must_say`, `must_not_say`
   and `verified`.
+- **Set v2 (45 questions, frozen):** rows 1–18 tuned the system; 27 new ones were drawn by seed and written in a
+  student's words before the system saw them. Every report splits the two groups (baseline: 16/2/0 vs 16/7/4).
+- **Measure the noise floor first:** 3 identical runs (0 rows changed) and 1 with the prompt reworded (1 row).
+- **Fix the decision rule before the experiments:** adopt only with a net gain of 3 or more rows, graded by hand.
 - **Every row is verified by hand against the regulation text** before it counts (`show_source --eval N`).
   - Reply codes: A = approved, B = review again, C = error (apply the fix, then B or A).
   - Result: 10 rows approved as written, 8 corrected first. One had a wrong expected answer: the UTP defence is
@@ -287,6 +293,15 @@ before fixing.
 | `exp-topk8` (exp-diversity with top-8, **default since 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gains RENATI art. 21; still missing art. 22 and RNGT 17-A); #3 ✅ → ⚠️ (omits "48 créditos"); #17 ❌ → ✅ ("no cubren", fragile: see exp-rules) |
 | `exp-rules` (exp-topk8 + answer rules 12 and 13; also rule 13 alone; off by default) | — | — | — | **Rejected**, not graded on purpose. Rules 12+13: all checks ok 15 (exp-topk8 15), #17 breaks again, #3 unchanged. Rule 13 alone: 14, #13 regresses |
 
+From here on, the frozen set v2 (45 questions):
+
+| Run | ✅ | ⚠️ | ❌ | Notes |
+|---|---|---|---|---|
+| `base-v2` (exp-topk8 on set v2; default until 2026-12-10) | 32 | 9 | 4 | Rows 1–18: 16/2/0; new rows: 16/7/4. In 10 of the 11 new rows without ✅ a source is missing from the top-8 |
+| `exp-cap` (cap of 6, or no cap; retrieval only, outside the repo) | — | — | — | **Rejected**, no answers generated. 45/59 sources in all cases: #30, #33 and #40 gain one; #1, #19 and #25 lose one |
+| `exp-extra` (top-8 + up to 2 chunks that a cap of 6 lets in) | 34 | 8 | 3 | Net +2: #30, #33, #40 better; #17 worse. Not adopted alone |
+| `exp-extra-guard` (exp-extra + names guard, **default since 2026-12-10**) | 35 | 8 | 2 | Net +3, no losses: the guard restores #17 |
+
 - **Each baseline configuration wins one question:** without the reranker on #1, with the reranker on #15.
 - **The diversity cap was chosen on data.** N was simulated over the 50 reranked candidates:
   - N=4 retrieves 22/25 expected sources (baseline 21), leaves #15's top-5 unchanged and brings RENATI art. 20
@@ -356,10 +371,27 @@ before fixing.
   - exp-topk8's fix of #17 was fragile: five more lines in the prompt undo it. Keep top-8 for its retrieval gain
     (22/24 sources), not for #17.
   - Checks that must hold (a list asked for and not given) belong in code, as citations and notes already do.
+- **exp-cap and exp-extra results:**
+  - the per-document cap pushed out three sources the reranker had ranked 5th and 6th. Raising it only moved the
+    loss to other rows; adding the chunks after an unchanged top-8 gains the three and loses no source (48/59);
+  - the longest prompt is 6,087 tokens of 8,192, measured with a larger num_ctx before the run.
+- **Names guard result (`rag/names_guard.py`):**
+  - a separate frozen file of 16 questions (8 dev, 8 test) tested it, because only #17 triggers it in the 45;
+  - dev 8/8 with no tuning, test 8/8 in a single run, and 569 saved answers replayed with only #17 changing;
+  - it did not act on any test row: the test shows it does no harm, not that it helps.
+- **Lessons from set v2:**
+  - "Not covered" when the corpus has the answer is a failure, however prudent it sounds. Identical answers get
+    the same grade.
+  - Replace or add? Swapping chunks trades losses; appending keeps what already worked.
+  - Mean recall per row can rise with no extra source retrieved: also count sources.
+  - **Both adopted changes came from looking at these 45 rows and the gain is exactly the minimum.** The rule was
+    met, but the result is not confirmed until new questions say so. Whoever tunes a rule should not write its
+    test questions.
 - **Improvements still to do, in order:**
   1. diversity and top-8 (above) — done, adopted; query rewriting and chunk enrichment (above) — tried, rejected;
-  2. prompt rules on top-8 (above) — tried, rejected; next: "not covered" by code for #17 (detect a "¿qué/cuáles
-     X?" question whose answer names no X);
+  2. prompt rules on top-8 (above) — tried, rejected; "not covered" by code for #17 — done, adopted. Pending: 12–15
+     new questions to confirm both 2026-12-10 defaults, with correct answers that describe without naming (the guard
+     would delete them) and the ways of asking for names it misses (#106, #110);
   3. prompt: notes are left to the code (repeated notes in #13 and #16);
   4. ingestion: remove the `[nota N]` markers, and check the format of the text the LLM gets for Ley 30220
      art. 45 (#3 drops "48 créditos" with every prompt);
@@ -415,5 +447,6 @@ before fixing.
 12. **Run the baseline** in each configuration. Repeat the failures in the same configuration, export an xlsx
     with empty verdicts, grade it by hand, then commit the graded files.
 13. **Run one improvement at a time** behind a flag, chosen on data, against the same set. Pre-fill verdicts only
-    for identical rows, grade the rest, and adopt only on approval.
+    for identical rows, grade the rest, and adopt only on approval. Set the minimum gain beforehand, above the
+    noise floor, and confirm on new questions any idea that came from the set itself.
 14. **Log every step:** cause, rule, affected chunks, figures.

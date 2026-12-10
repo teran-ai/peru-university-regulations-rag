@@ -167,14 +167,16 @@ de corregir.
 
 ### Decisiones
 
-- **Búsqueda en dos etapas:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5 (top-8 desde exp-topk8, sección 5). El reranker se puede apagar para
+- **Búsqueda en dos etapas:** bge-m3 top-50 → bge-reranker-v2-m3 → top-5 (top-8 desde exp-topk8, más hasta 2
+  chunks que el tope por documento dejó fuera desde exp-extra; sección 5). El reranker se puede apagar para
   comparar.
 - **Cada chunk llega al LLM con** una CITA lista, un ÁMBITO (ley/regulador = todas las universidades, o solo
   UTP), una VIGENCIA y una NOTA. El LLM copia las citas; nunca las construye.
 - **El código hace después de generar:**
   1. normaliza las citas que el LLM alteró ("— versión vigente", una versión que falta) a la CITA exacta;
   2. agrega "Nota (ref): …" por cada chunk citado que tenga nota;
-  3. agrega el aviso fijo.
+  3. agrega el aviso fijo;
+  4. responde "no cubren" cuando la pregunta pide nombres y la respuesta no da ninguno (`rag/names_guard.py`).
 - **Regla de normalización:** después del núcleo de la cita solo puede venir un sufijo. "art. 17 y 18" nunca
   debe recortarse a "art. 17".
 - **La cobertura usa frases fijas**, para que el código clasifique la respuesta sin leer texto libre:
@@ -217,6 +219,12 @@ de corregir.
 - **El set se organiza por tipo:** ley, regulador, institución, derogada, vigencia, entre documentos, fuera de
   alcance, parcial. 18 preguntas, cada una con `expected_answer`, `expected_sources`, `must_say`, `must_not_say`
   y `verified`.
+- **Set v2 (45 preguntas, congelado):** las filas 1–18 sirvieron para ajustar el sistema; las 27 nuevas se sortearon
+  con semilla y se redactaron con voz de estudiante antes de que el sistema las viera. Cada reporte separa los dos
+  grupos (línea base: 16/2/0 y 16/7/4).
+- **Medir primero el piso de ruido:** 3 corridas idénticas (0 filas cambian) y 1 con el prompt reescrito (1 fila).
+- **Fijar la regla de decisión antes de los experimentos:** adoptar solo con ganancia neta de 3 filas o más,
+  calificada a mano.
 - **Cada fila se verifica a mano contra el texto de la norma** antes de contar (`show_source --eval N`).
   - Códigos de respuesta: A = aprobada, B = revisar de nuevo, C = error (se aplica la corrección y luego B o A).
   - Resultado: 10 filas aprobadas tal como estaban, 8 corregidas antes. Una tenía mal la respuesta esperada: la
@@ -313,6 +321,15 @@ de corregir.
 | `exp-topk8` (exp-diversity con top-8, **por defecto desde 2026-12-08**) | 16 | 2 | 0 | #1 ⚠️ (gana RENATI art. 21; siguen faltando art. 22 y RNGT 17-A); #3 ✅ → ⚠️ (omite "48 créditos"); #17 ❌ → ✅ ("no cubren", frágil: ver exp-rules) |
 | `exp-rules` (exp-topk8 + reglas de respuesta 12 y 13; también la regla 13 sola; apagado por defecto) | — | — | — | **Rechazado**, sin calificar a propósito. Reglas 12+13: todos los controles ok 15 (exp-topk8 15), #17 vuelve a romperse, #3 sin cambio. Regla 13 sola: 14, #13 empeora |
 
+Desde aquí, el set v2 congelado (45 preguntas):
+
+| Corrida | ✅ | ⚠️ | ❌ | Notas |
+|---|---|---|---|---|
+| `base-v2` (exp-topk8 en el set v2; por defecto hasta 2026-12-10) | 32 | 9 | 4 | Filas 1–18: 16/2/0; filas nuevas: 16/7/4. En 10 de las 11 filas nuevas sin ✅ falta una fuente en el top-8 |
+| `exp-cap` (tope de 6, o sin tope; solo recuperación, fuera del repo) | — | — | — | **Rechazado**, sin generar respuestas. 45/59 fuentes en todos los casos: #30, #33 y #40 ganan una; #1, #19 y #25 pierden una |
+| `exp-extra` (top-8 + hasta 2 chunks que deja entrar un tope de 6) | 34 | 8 | 3 | +2 netas: mejoran #30, #33, #40; empeora #17. No se adoptó solo |
+| `exp-extra-guard` (exp-extra + regla de nombres, **por defecto desde 2026-12-10**) | 35 | 8 | 2 | +3 netas, sin pérdidas: la regla recupera la #17 |
+
 - **Cada configuración de la línea base gana una pregunta:** sin reranker en #1, con reranker en #15.
 - **El tope de diversidad se eligió con datos.** N se simuló sobre los 50 candidatos reordenados:
   - N=4 recupera 22/25 fuentes esperadas (línea base 21), deja igual el top-5 de #15 y mete RENATI art. 20 en #1;
@@ -385,11 +402,30 @@ de corregir.
     ganancia de recuperación (22/24 fuentes), no por #17.
   - Los controles que deben cumplirse (se pide una lista y no se da) van en el código, como ya pasa con las citas y
     las notas.
+- **Resultado de exp-cap y exp-extra:**
+  - el tope por documento dejaba fuera tres fuentes que el reranker tenía en los puestos 5 y 6. Subirlo solo
+    trasladaba la pérdida a otras filas; agregar los chunks después de un top-8 intacto gana las tres y no pierde
+    ninguna fuente (48/59);
+  - el prompt más largo mide 6.087 tokens de 8.192, medido con un num_ctx mayor antes de la corrida.
+- **Resultado de la regla de nombres (`rag/names_guard.py`):**
+  - se probó con un archivo congelado aparte de 16 preguntas (8 dev, 8 test), porque en las 45 solo la #17 la activa;
+  - dev 8/8 sin ajustes, test 8/8 en una sola corrida, y 569 respuestas guardadas en las que solo cambia la #17;
+  - no actuó en ninguna fila test: el test muestra que no estorba, no que ayude.
+- **Lecciones del set v2:**
+  - "No cubren" cuando el corpus sí tiene la respuesta es un fallo, por prudente que suene. Respuestas idénticas
+    llevan la misma nota.
+  - ¿Reemplazar o agregar? Cambiar unos chunks por otros traslada las pérdidas; agregar conserva lo que ya funcionaba.
+  - El recall medio por fila puede subir sin recuperar más fuentes: contar también las fuentes.
+  - **Los dos cambios adoptados salieron de mirar estas 45 filas y la ganancia es justo la mínima.** La regla se
+    cumplió, pero el resultado no está confirmado hasta probarlo con preguntas nuevas. Quien ajusta una regla no
+    debería escribir sus preguntas test.
 - **Mejoras pendientes, en orden:**
   1. diversidad y top-8 (arriba) — hechas, adoptadas; reescritura de consulta y enriquecimiento de chunks
      (arriba) — probados, rechazados;
-  2. reglas de prompt sobre top-8 (arriba) — probadas, rechazadas; siguiente: "no cubren" por código para #17
-     (detectar una pregunta "¿qué/cuáles X?" cuya respuesta no nombra ninguna X);
+  2. reglas de prompt sobre top-8 (arriba) — probadas, rechazadas; "no cubren" por código para #17 — hecha,
+     adoptada. Pendiente: 12–15 preguntas nuevas para confirmar los dos valores por defecto del 2026-12-10, con
+     respuestas correctas que describen sin nombrar (la regla las borraría) y las formas de pedir nombres que no
+     detecta (#106, #110);
   3. prompt: las notas se dejan al código (notas repetidas en #13 y #16);
   4. ingesta: quitar los marcadores `[nota N]` y revisar el formato del texto de la Ley 30220 art. 45 que llega
      al LLM (#3 omite "48 créditos" con cualquier prompt);
@@ -455,5 +491,6 @@ de corregir.
 12. **Correr la línea base** en cada configuración. Repetir los fallos en la misma configuración, exportar un
     xlsx con veredictos vacíos, calificarlo a mano y luego hacer commit de los archivos calificados.
 13. **Correr una mejora a la vez** detrás de un flag, elegida con datos, contra el mismo set. Prellenar
-    veredictos solo para las filas idénticas, calificar el resto y adoptar solo con aprobación.
+    veredictos solo para las filas idénticas, calificar el resto y adoptar solo con aprobación. Fijar antes la
+    ganancia mínima, por encima del piso de ruido, y confirmar con preguntas nuevas toda idea que salió del propio set.
 14. **Registrar cada paso en el log:** causa, regla, chunks afectados, cifras.
