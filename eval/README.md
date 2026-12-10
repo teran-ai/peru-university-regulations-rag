@@ -81,3 +81,10 @@ Reglas del comparador (`eval/compare.py`):
 `questions-v2-draft.csv` tiene las 27 filas nuevas sorteadas en `docs/eval-v2-sorteo.md`, en el mismo formato que
 `questions.csv` (BOM, `;`) y con cuatro columnas: `id`, `type`, `drawn_sources` y `question`. En una fuente dividida,
 `(parte 1/2)` indica qué parte salió en el sorteo. En la #45 la fuente es el artículo vecino, no una que responda.
+
+Chequeo de copia de vocabulario (avisa si una pregunta repite 4 o más palabras seguidas de un artículo fuente):
+
+```bash
+.venv/Scripts/python -m eval.check_questions                      # el borrador
+.venv/Scripts/python -m eval.check_questions eval/questions.csv   # otro archivo
+```
