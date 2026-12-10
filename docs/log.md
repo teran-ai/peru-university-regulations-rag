@@ -203,3 +203,12 @@
 - **Ojo con el recall medio:** sube de 0,774 a 0,823 sin recuperar más fuentes, porque las filas que ganan tienen una sola fuente y las que pierden, varias.
 - **Decisión:** no se adopta ni se hace la corrida con LLM; `MAX_PER_DOC = 4` sigue igual.
 - **Corrección al piso de ruido:** la búsqueda varía levemente entre procesos. En 2 de 6 procesos completos, una fila cambió 1 de sus 8 fragmentos (#38 en uno, #22 en otro), sin cambiar fuentes recuperadas. El "0 de 45" vale para esas tres corridas, no siempre. Causa sin investigar.
+
+## 2026-12-10 · `exp-extra`: top-8 actual + hasta 2 fragmentos que aporta el tope 6 (sin calificar)
+
+- **Qué:** `eval.run --extra-cap 6` (apagado por defecto, `EXTRA_CAP = None`). El top-8 no cambia; los extras van al final (26 filas con 2, 6 con 1, 13 sin extras).
+- **Contexto:** prompt más largo 6.087 tokens (#27) de `num_ctx` 8192, medido antes con `num_ctx` 16384: nada se trunca. Media 4.195 vs 3.738; tiempo medio ~4,1 s.
+- **Automático, v1 / v2-nuevas / total (base 15 / 14 / 29):** todo ok 13 / 17 / 30. Fuentes 48/59 (base 45), sin perder ninguna.
+- **Pasan a cumplir:** #30, #33, #40. **Dejan de cumplir:** #17 (lista causales de denegación en vez de decir "no cubren") y #13 (solo el texto del LLM: la nota del código sigue dando la vigencia). Los dos fallos se repiten 2 de 2 veces.
+- **Riesgo de sobreajuste:** la idea salió de mirar estas mismas 45 filas, así que ganar #30, #33 y #40 era lo esperado y no prueba que generalice. Si se adopta, hay que confirmarlo con preguntas nuevas.
+- **Siguiente:** calificar a mano las 22 filas con texto o controles distintos (`eval/results/2026-12-10_exp-extra.xlsx`). Se adopta solo con ganancia neta ≥3 filas.
