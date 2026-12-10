@@ -1,5 +1,4 @@
-import pytest
-
+from rag import search as search_mod
 from rag.search import add_extra, cap_per_document, fuse, rrf, search
 
 
@@ -61,9 +60,11 @@ def test_extra_respects_its_maximum():
     assert len(add_extra(h, 8, 4, 8, max_extra=1)) == 9
 
 
-def test_extra_is_not_combined_with_rewriting():
-    with pytest.raises(ValueError):
-        search("q", variants=["v"], extra_cap=6)
+def test_extra_applies_by_default_and_not_with_rewriting(monkeypatch):
+    h = hits("u", "u", "u", "u", "u", "u", "u", "r", "r", "r", "r")
+    monkeypatch.setattr(search_mod, "_ranked", lambda q, n, rerank: [dict(x) for x in h])
+    assert len(search("q")) == 10
+    assert len(search("q", extra_cap=None)) == len(search("q", variants=["v"])) == 8
 
 
 # ---------------------------------------------------------------- multi-query: RRF fusion

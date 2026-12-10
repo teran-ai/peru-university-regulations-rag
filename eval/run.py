@@ -7,8 +7,8 @@
     python -m eval.run --rerank on --rewrite --label exp-rewrite --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --top-k 8 --label exp-topk8 --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --answer-rules 12,13 --label exp-rules --suggest-from 2026-12-08_exp-topk8
-    python -m eval.run --rerank on --extra-cap 6 --label exp-extra --suggest-from 2026-12-10_base-v2-run1 --only-changed
-    python -m eval.run --rerank on --questions eval/questions-names.csv --split dev --names-guard --label names-dev
+    python -m eval.run --rerank on --extra-cap 0 --no-names-guard --label base-v2   # defaults before 2026-12-10
+    python -m eval.run --rerank on --questions eval/questions-names.csv --split dev --label names-dev
     python -m eval.run --rerank on --prompt neutral --label base-v2-run4-neutral   # noise floor: reworded prompt
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
@@ -370,9 +370,10 @@ def main() -> None:
     p.add_argument("--only-changed", action="store_true", help="with --suggest-from: the sheet 'results' has only the "
                    "rows whose answer or failed checks changed")
     p.add_argument("--extra-cap", type=int, metavar="N", default=EXTRA_CAP,
-                   help=f"experiment: add up to {MAX_EXTRA_CHUNKS} chunks that a cap of N per document would let in")
-    p.add_argument("--names-guard", action="store_true", default=NAMES_GUARD,
-                   help="experiment: 'not covered' by code when names are asked and none is given (rag/names_guard.py)")
+                   help=f"add up to {MAX_EXTRA_CHUNKS} chunks that a cap of N per document would let in "
+                   f"(default {EXTRA_CAP}; 0 = off; not applied with --rewrite)")
+    p.add_argument("--names-guard", action=argparse.BooleanOptionalAction, default=NAMES_GUARD,
+                   help="'not covered' by code when names are asked and none is given (rag/names_guard.py)")
     p.add_argument("--questions", type=pathlib.Path, default=EVAL_PATH, help="questions file")
     p.add_argument("--split", choices=["dev", "test"], help="only these rows, for a file with a split column")
     args = p.parse_args()
@@ -395,7 +396,8 @@ def main() -> None:
             "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": args.top_k,
             "rerank_candidates": RERANK_CANDIDATES if (rerank or args.diversity) else "—", "questions": len(rows),
             "max_per_doc": args.diversity or "—",
-            "extra_cap": f"{args.extra_cap} (up to {MAX_EXTRA_CHUNKS} more chunks)" if args.extra_cap else "off",
+            "extra_cap": f"{args.extra_cap} (up to {MAX_EXTRA_CHUNKS} more chunks)"
+                         if args.extra_cap and not args.rewrite else "off",
             "rewrite": f"on ({REWRITE_VARIANTS} variants, RRF k={RRF_K})" if args.rewrite else "off",
             "answer_rules": ",".join(map(str, rules)) or "off",
             "names_guard": "on" if args.names_guard else "off",

@@ -34,7 +34,7 @@ def main() -> None:
     print(result.text)
     if result.variants:
         print("\nQuery variants:\n" + "\n".join(f"  - {v}" for v in result.variants))
-    print(f"\nCoverage: {result.coverage}")
+    print(f"\nCoverage: {result.coverage}" + (" (names asked, none in the answer)" if result.guarded else ""))
     print(f"\nRetrieved sources ({'rerank' if rerank else 'embeddings'} score):")
     for c in result.retrieved:
         status = "in force" if c["in_force"] else "NOT IN FORCE"

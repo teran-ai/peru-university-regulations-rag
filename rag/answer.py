@@ -14,8 +14,8 @@ import urllib.error
 import urllib.request
 
 from config import (ANSWER_RULES, ANSWER_RULES_PROMPT, EXTRA_CAP, LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED,
-                    LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, NAMES_GUARD, OLLAMA_URL, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT,
-                    REWRITE_VARIANTS, TOP_K)
+                    LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, NAMES_GUARD, OLLAMA_URL, PROMPT_TEMPLATE,
+                    QUERY_REWRITE, REWRITE_PROMPT, REWRITE_VARIANTS, TOP_K)
 from ingest.sources import ALL_DOCS
 from rag import search as search_mod
 from rag.names_guard import missing_names
@@ -23,7 +23,7 @@ from rag.names_guard import missing_names
 NOT_COVERED = "Los documentos no cubren esta pregunta."
 PARTIAL_MARK = "Los documentos no cubren:"
 DISCLAIMER = "Información referencial basada en normas públicas; verifica el texto oficial vigente."
-LABELS = "ABCDEFGHIJ"
+LABELS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"   # one per chunk: top-k + MAX_EXTRA_CHUNKS must fit
 
 _SPECS = {s.file: s for s in ALL_DOCS}
 _SCOPE = {

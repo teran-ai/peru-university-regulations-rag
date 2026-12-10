@@ -7,8 +7,9 @@ regulations, a university's own rules). It answers in Spanish, cites the norm an
 derogated provisions and never presents a single university's rule as a general one. 100% local with Ollama:
 no external APIs.
 
-**Status:** ingestion, index and CLI answers with citations (phases 0–3). The evaluation set has been started
-(`eval/questions.csv`, in progress); retrieval is not tuned until it is ready.
+**Status:** ingestion, index and CLI answers with citations, measured on a frozen set of 45 verified questions
+(`eval/questions.csv`). Current defaults, graded by hand: 35 correct, 8 partial, 2 wrong. Some settings were chosen
+by looking at these same questions, so expect somewhat worse results on new ones.
 
 ## How it works
 
@@ -28,11 +29,12 @@ question ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-8 ◄──┘
   is in force and a note (for example, which norm derogated it).
 - **Retrieval:** 50 candidates by embeddings, reordered by the reranker; the top 8 hold at most 4 chunks of one
   document (`MAX_PER_DOC` in `config.py`), so a question about the law is not answered only from one
-  university's rules.
-- **Prompt:** the model only sees the 8 retrieved chunks. Each chunk comes with its citation, its scope
+  university's rules. Up to 2 more chunks that the cap left out are added at the end (`EXTRA_CAP`).
+- **Prompt:** the model only sees those 8 to 10 chunks. Each chunk comes with its citation, its scope
   (law/SUNEDU vs university-only), its validity and its note.
 - **After generation:** code rewrites any citation the model altered into the exact one, appends the notes of
-  the cited chunks and the disclaimer, so these parts never depend on the model.
+  the cited chunks and the disclaimer, so these parts never depend on the model. If the question asks for names
+  ("which universities…?") and the answer gives none, code answers "not covered" (`NAMES_GUARD`).
 
 ## Example
 
@@ -120,7 +122,8 @@ If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (`ingest.chunker
 
 - **Small corpus:** 4 documents (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD and the UTP Reglamento
   de Grados y Títulos v13). Other universities' rules are not covered.
-- **Pending:** the UTP v05 regulation (the official link now serves v13) and a complete, verified evaluation set.
+- **Pending:** the UTP v05 regulation (the official link now serves v13), and 12–15 new evaluation questions to
+  confirm the latest defaults (see `docs/log.md`).
 - **Known weak spot:** a general question can retrieve only university-specific chunks (see `docs/log.md`).
 - **Not legal advice:** answers are for reference only; always check the official text in force.
 

@@ -9,8 +9,8 @@ import os
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
-from config import (EMBEDDING_MODEL, EXTRA_CAP, MAX_EXTRA_CHUNKS, MAX_PER_DOC, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL,
-                    RRF_K, TOP_K, embedding_device)
+from config import (EMBEDDING_MODEL, EXTRA_CAP, MAX_EXTRA_CHUNKS, MAX_PER_DOC, RERANK_CANDIDATES,
+                    RERANKER_MAX_LENGTH, RERANKER_MODEL, RRF_K, TOP_K, embedding_device)
 from ingest.index import open_collection
 
 
@@ -119,9 +119,7 @@ def search(question: str, k: int = TOP_K, rerank: bool = True, max_per_doc: int 
            variants: list[str] | None = None, extra_cap: int | None = EXTRA_CAP) -> list[dict]:
     """Top-k chunks: {chunk_id, text, score, **metadata}, best first. max_per_doc: see cap_per_document.
     variants: rewritten questions searched as well, fused with the original by RRF (see fuse).
-    extra_cap: a few more chunks after the top-k (see add_extra); not combined with variants."""
-    if variants and extra_cap:
-        raise ValueError("extra_cap and variants are separate experiments: use one at a time")
+    extra_cap: a few more chunks after the top-k (see add_extra); not applied with variants (never measured)."""
     n = max(k, RERANK_CANDIDATES) if (rerank or max_per_doc or variants or extra_cap) else k
     if variants:
         return fuse([_ranked(q, n, rerank) for q in [question, *variants]], k, max_per_doc)

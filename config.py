@@ -28,9 +28,9 @@ TOP_K = 8   # 5 until exp-topk8 (docs/log.md, 2026-12-08)
 # At most this many chunks of one document in the top-k, so that a question about the law is not answered only
 # from the UTP rules. None or 0 = off. Adopted after exp-diversity (docs/log.md, 2026-12-08).
 MAX_PER_DOC = 4
-# Experiment (None = off): after the top-k, add up to MAX_EXTRA_CHUNKS chunks that a looser cap of EXTRA_CAP per
-# document would have let in. The top-k itself does not change. See docs/log.md, exp-extra.
-EXTRA_CAP: int | None = None
+# After the top-k, add up to MAX_EXTRA_CHUNKS chunks that a looser cap of EXTRA_CAP per document would have let in.
+# The top-k itself does not change. None or 0 = off. Adopted with NAMES_GUARD (docs/log.md, 2026-12-10).
+EXTRA_CAP: int | None = 6
 MAX_EXTRA_CHUNKS = 2
 # Experiment (off by default): the LLM rewrites the question into REWRITE_VARIANTS variants in regulatory
 # vocabulary; each query is searched (rerank + cap), the lists are fused with RRF (k=RRF_K) and the cap is applied
@@ -56,9 +56,9 @@ REWRITE_PROMPT = ROOT / "prompts" / "rewrite_es.txt"
 # for). E.g. (12, 13) or (13,). See docs/log.md, exp-rules.
 ANSWER_RULES: tuple[int, ...] = ()
 ANSWER_RULES_PROMPT = ROOT / "prompts" / "answer_rules_es.txt"
-# Experiment (off by default): when the question asks for names ("¿qué universidades…?") and the answer gives none of
-# the context, the code answers "not covered". See rag/names_guard.py and docs/log.md, names-guard.
-NAMES_GUARD = False
+# When the question asks for names ("¿qué universidades…?") and the answer gives none of the context, the code answers
+# "not covered" (rag/names_guard.py). Adopted with EXTRA_CAP (docs/log.md, 2026-12-10).
+NAMES_GUARD = True
 
 # Chroma
 COLLECTION = "pe_regs"

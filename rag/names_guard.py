@@ -1,4 +1,4 @@
-"""Experiment (off by default): "not covered" decided by code when a question asks for names and the answer has none.
+"""NAMES_GUARD in config.py: "not covered" decided by code when a question asks for names and the answer has none.
 
 "¿Qué universidades tienen la licencia denegada?" → the LLM describes when a licence is denied instead of saying that
 no university is named. missing_names() is true only when all of this holds:

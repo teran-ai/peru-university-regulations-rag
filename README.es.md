@@ -7,8 +7,10 @@ reglamentos de SUNEDU, el reglamento propio de una universidad). Responde en esp
 de su versión, avisa cuando una disposición está derogada y nunca presenta una regla de una sola universidad
 como si fuera general. Funciona 100 % en local con Ollama: no usa APIs externas.
 
-**Estado:** ingesta, índice y respuestas con citas por línea de comandos (fases 0–3). El set de evaluación ya
-empezó (`eval/questions.csv`, en construcción); la búsqueda no se ajusta hasta tenerlo listo.
+**Estado:** ingesta, índice y respuestas con citas por línea de comandos, medidas con un set congelado de 45
+preguntas verificadas (`eval/questions.csv`). Configuración actual, calificada a mano: 35 correctas, 8 parciales y
+2 incorrectas. Algunos valores se eligieron mirando estas mismas preguntas, así que con preguntas nuevas cabe
+esperar resultados algo peores.
 
 ## Cómo funciona
 
@@ -28,11 +30,14 @@ pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-8 ◄───
   versión, si está vigente y una nota (por ejemplo, qué norma lo derogó).
 - **Búsqueda:** 50 candidatos por embeddings, reordenados por el reranker; el top-8 lleva como máximo 4
   fragmentos de un mismo documento (`MAX_PER_DOC` en `config.py`), para que una pregunta sobre la ley no se
-  responda solo con el reglamento de una universidad.
-- **Prompt:** el modelo solo ve los 8 fragmentos recuperados. Cada uno llega con su cita, su ámbito (ley/SUNEDU
+  responda solo con el reglamento de una universidad. Al final se agregan hasta 2 fragmentos más que el tope dejó
+  fuera (`EXTRA_CAP`).
+- **Prompt:** el modelo solo ve esos 8 a 10 fragmentos. Cada uno llega con su cita, su ámbito (ley/SUNEDU
   o solo de la universidad), su vigencia y su nota.
 - **Después de generar:** el código reemplaza cualquier cita que el modelo haya alterado por la exacta, agrega
-  las notas de los fragmentos citados y el aviso final, así que esas partes nunca dependen del modelo.
+  las notas de los fragmentos citados y el aviso final, así que esas partes nunca dependen del modelo. Si la
+  pregunta pide nombres ("¿qué universidades…?") y la respuesta no da ninguno, el código responde "no cubren"
+  (`NAMES_GUARD`).
 
 ## Ejemplo
 
@@ -123,8 +128,8 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
 
 - **Corpus pequeño:** 4 documentos (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD y el Reglamento de
   Grados y Títulos v13 de la UTP). No cubre los reglamentos de otras universidades.
-- **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13) y un set de evaluación
-  completo y verificado.
+- **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13) y 12–15 preguntas de
+  evaluación nuevas para confirmar los últimos valores por defecto (ver `docs/log.md`).
 - **Punto débil conocido:** una pregunta general puede recuperar solo fragmentos de la universidad (ver
   `docs/log.md`).
 - **No es asesoría legal:** las respuestas son referenciales; verifica siempre el texto oficial vigente.

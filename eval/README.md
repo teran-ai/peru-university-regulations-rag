@@ -112,4 +112,5 @@ resultados.
 - **#110:** `must_say` reparte los 12 nombres en 3 grupos intercalados y pide uno de cada grupo, porque el formato
   no permite "3 cualesquiera de 12". Pasan 3 nombres seguidos de la lista; 3 del mismo grupo, no.
 - **Criterio de adopción de la regla:** ninguna respuesta correcta borrada, al menos 3 de las 4 negativas `test` en
-  "no cubren", y en las 45 filas del set v2 solo cambia la #17.
+  "no cubren", y en las 45 filas del set v2 solo cambia la #17. Cumplido el 2026-12-10; la regla quedó activa por
+  defecto (`--no-names-guard` la apaga). Las 8 `test` ya se usaron: ampliar la regla exige preguntas `test` nuevas.
