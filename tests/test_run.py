@@ -56,3 +56,7 @@ def test_a_file_with_a_split_column_needs_the_split(tmp_path):
     assert [r["id"] for r in load_rows(path, "dev")] == ["1"]
     with pytest.raises(ValueError):
         load_rows(path)
+
+
+def test_rows_of_another_questions_file_are_not_v2():
+    assert [name for name, _ in segments([record(101), record(116)])] == ["total"]

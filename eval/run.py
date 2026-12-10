@@ -46,6 +46,7 @@ RESULTS_DIR = ROOT / "eval" / "results"
 PROMPTS = {"default": PROMPT_TEMPLATE, "neutral": NEUTRAL_PROMPT_TEMPLATE}
 VERDICTS = "✅,⚠️,❌"
 LAST_V1_ID = 18   # rows 1–18 were used to tune the system; the rest were frozen before it saw them (eval/README.md)
+LAST_V2_ID = 45   # ids above this belong to other files (eval/questions-names.csv): no v1 / v2 segments
 
 
 def load_rows(path=EVAL_PATH, split: str | None = None) -> list[dict]:
@@ -245,7 +246,7 @@ def _mean(xs: list) -> float | None:
 def segments(records: list[dict]) -> list[tuple[str, list[dict]]]:
     """v1 / v2-nuevas / total; a segment without rows (e.g. with --ids) is left out."""
     v1 = [r for r in records if int(r["id"]) <= LAST_V1_ID]
-    v2 = [r for r in records if int(r["id"]) > LAST_V1_ID]
+    v2 = [r for r in records if LAST_V1_ID < int(r["id"]) <= LAST_V2_ID]
     return [(name, rs) for name, rs in (("v1 (1–18)", v1), ("v2-nuevas (19–45)", v2), ("total", records)) if rs]
 
 
@@ -324,12 +325,13 @@ def write_xlsx(path, records: list[dict], meta: dict, only_changed: bool = False
         sm.append(row)
     for cell in sm[first]:
         cell.font, cell.fill = HEAD, HEAD_FILL
-    sm.append([])
-    first = sm.max_row + 1
-    for row in _type_by_segment_rows(records):
-        sm.append(row)
-    for cell in sm[first]:
-        cell.font, cell.fill = HEAD, HEAD_FILL
+    if len(segments(records)) > 1:
+        sm.append([])
+        first = sm.max_row + 1
+        for row in _type_by_segment_rows(records):
+            sm.append(row)
+        for cell in sm[first]:
+            cell.font, cell.fill = HEAD, HEAD_FILL
     sm.append([])
     sm.append(["manual verdict (from sheet results)", "count"])
     for cell in sm[sm.max_row]:
