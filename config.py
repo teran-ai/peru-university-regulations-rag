@@ -44,6 +44,8 @@ LLM_NUM_CTX = 8192          # fail if the prompt reaches it (prompt_eval_count)
 LLM_THINK = False           # gemma4 supports thinking: off, we want the answer only
 LLM_TIMEOUT_S = 300
 PROMPT_TEMPLATE = ROOT / "prompts" / "answer_es.txt"
+# Noise floor only (eval.run --prompt neutral): the same 11 rules, with 1, 5, 9 and 11 in other words
+NEUTRAL_PROMPT_TEMPLATE = ROOT / "prompts" / "answer_es_neutral.txt"
 REWRITE_PROMPT = ROOT / "prompts" / "rewrite_es.txt"
 # Experiment (off by default): extra answer rules, numbered as in ANSWER_RULES_PROMPT, inserted after the base rules
 # (12: "not covered" when a concrete item is asked and absent; 13: keep the figures, deadlines and requirements asked

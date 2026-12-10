@@ -7,6 +7,7 @@
     python -m eval.run --rerank on --rewrite --label exp-rewrite --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --top-k 8 --label exp-topk8 --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --answer-rules 12,13 --label exp-rules --suggest-from 2026-12-08_exp-topk8
+    python -m eval.run --rerank on --prompt neutral --label base-v2-run4-neutral   # noise floor: reworded prompt
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). The summary is split into v1 (rows 1–18, the ones the system was tuned on),
@@ -30,8 +31,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from config import (ANSWER_RULES, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, QUERY_REWRITE, REWRITE_VARIANTS,
-                    RERANK_CANDIDATES, ROOT, RRF_K, TOP_K)
+from config import (ANSWER_RULES, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, NEUTRAL_PROMPT_TEMPLATE,
+                    PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_VARIANTS, RERANK_CANDIDATES, ROOT, RRF_K, TOP_K)
 from eval.compare import check
 from rag import answer as answer_mod
 from rag.answer import DISCLAIMER
@@ -39,6 +40,7 @@ from scripts.show_source import EVAL_PATH, load_chunks
 
 RUNS_DIR = ROOT / "eval" / "runs"
 RESULTS_DIR = ROOT / "eval" / "results"
+PROMPTS = {"default": PROMPT_TEMPLATE, "neutral": NEUTRAL_PROMPT_TEMPLATE}
 VERDICTS = "✅,⚠️,❌"
 LAST_V1_ID = 18   # rows 1–18 were used to tune the system; the rest were frozen before it saw them (eval/README.md)
 
@@ -61,9 +63,9 @@ def _checks(c) -> dict:
 
 
 def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None, rewrite: bool = False,
-        k: int = TOP_K, rules=ANSWER_RULES) -> dict:
+        k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE) -> dict:
     a = answer_mod.answer(row["question"], rerank=rerank, k=k, max_per_doc=max_per_doc, rewrite_query=rewrite,
-                          rules=rules)
+                          rules=rules, template_path=template_path)
     cited = [c for c in a.retrieved if c["cited"]]
     c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
     return {
@@ -77,15 +79,15 @@ def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = N
 
 
 def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None,
-        rewrite: bool = False, k: int = TOP_K, rules=ANSWER_RULES) -> list[dict]:
+        rewrite: bool = False, k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE) -> list[dict]:
     chunks = load_chunks()
     answer_mod.warmup(rerank)
     records = []
     for row in rows:
-        first = ask(row, rerank, chunks, max_per_doc, rewrite, k, rules)
+        first = ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path)
         reps = []
         if first["checks"]["failed"]:
-            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k, rules) for _ in range(repeats)]
+            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path) for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
                                               "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
@@ -319,6 +321,8 @@ def main() -> None:
                    help=f"experiment: the LLM writes {REWRITE_VARIANTS} variants of the question, fused with RRF")
     p.add_argument("--answer-rules", metavar="N,N", default=",".join(map(str, ANSWER_RULES)),
                    help="experiment: extra answer rules from prompts/answer_rules_es.txt, e.g. 12,13 or 13")
+    p.add_argument("--prompt", choices=list(PROMPTS), default="default",
+                   help="noise floor: 'neutral' = the base rules reworded, same meaning (prompts/answer_es_neutral.txt)")
     p.add_argument("--suggest-from", metavar="STEM", help="baseline run (e.g. 2026-12-07_baseline-rerank): copy its "
                    "manual verdict to the column 'suggested' for identical rows")
     args = p.parse_args()
@@ -341,13 +345,14 @@ def main() -> None:
             "max_per_doc": args.diversity or "—",
             "rewrite": f"on ({REWRITE_VARIANTS} variants, RRF k={RRF_K})" if args.rewrite else "off",
             "answer_rules": ",".join(map(str, rules)) or "off",
-            "repeats on failure": args.repeats}
+            "prompt": PROMPTS[args.prompt].name, "repeats on failure": args.repeats}
     if args.suggest_from:
         meta["suggested from"] = args.suggest_from + " (manual verdict copied only for identical rows)"
     print(" · ".join(f"{k} {v}" for k, v in meta.items()), flush=True)
 
     t0 = time.perf_counter()
-    records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k, rules)
+    records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k, rules,
+                  PROMPTS[args.prompt])
     if args.suggest_from:
         suggest_from(records, args.suggest_from)
     meta["wall time (s)"] = round(time.perf_counter() - t0, 1)

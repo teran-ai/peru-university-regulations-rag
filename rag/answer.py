@@ -180,9 +180,9 @@ def extra_rules(numbers) -> str:
     return "\n".join(b for n, b in by_number.items() if n in set(numbers))
 
 
-def build_prompt(question: str, chunks: list[dict], rules=ANSWER_RULES) -> str:
+def build_prompt(question: str, chunks: list[dict], rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE) -> str:
     """rules: numbers of extra rules (see extra_rules), inserted after the base rules; empty = the base prompt."""
-    template = PROMPT_TEMPLATE.read_text(encoding="utf-8")
+    template = template_path.read_text(encoding="utf-8")
     if rules:
         head, sep, tail = template.partition("\n\n# CONTEXTO")
         template = head + "\n" + extra_rules(rules) + sep + tail
@@ -277,7 +277,7 @@ class Answer:
 
 
 def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int | None = MAX_PER_DOC,
-           rewrite_query: bool = QUERY_REWRITE, rules=ANSWER_RULES) -> Answer:
+           rewrite_query: bool = QUERY_REWRITE, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE) -> Answer:
     t0 = time.perf_counter()
     variants = rewrite(question) if rewrite_query else []
     t_rewrite = time.perf_counter() - t0
@@ -287,7 +287,7 @@ def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int 
     t_search = time.perf_counter() - t0
 
     t0 = time.perf_counter()
-    raw, tokens = call_llm(build_prompt(question, chunks, rules))
+    raw, tokens = call_llm(build_prompt(question, chunks, rules, template_path))
     t_generate = time.perf_counter() - t0
 
     text, cited = finalize(raw, chunks)

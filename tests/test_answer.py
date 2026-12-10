@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from rag import answer as answer_mod
@@ -263,3 +265,23 @@ def test_answer_passes_the_rules_to_the_prompt(monkeypatch):
     answer_mod.answer("¿Plazo?", rules=(13,))
     answer_mod.answer("¿Plazo?")
     assert "\n13. " in prompts[0] and "\n13. " not in prompts[1]
+
+
+# ---------------------------------------------------------------- neutral prompt (noise floor)
+
+def test_neutral_prompt_rewords_only_rules_1_5_9_and_11():
+    from config import NEUTRAL_PROMPT_TEMPLATE, PROMPT_TEMPLATE
+
+    def blocks(path):
+        return re.split(r"(?m)^(?=\d+\. |# )", path.read_text(encoding="utf-8"))
+    base, neutral = blocks(PROMPT_TEMPLATE), blocks(NEUTRAL_PROMPT_TEMPLATE)
+    assert len(base) == len(neutral)
+    assert [b.split(".")[0] for b, n in zip(base, neutral) if b != n] == ["1", "5", "9", "11"]
+
+
+def test_the_neutral_prompt_is_used_only_when_asked():
+    from config import NEUTRAL_PROMPT_TEMPLATE
+    chunks = [dict(RNGT11)]
+    neutral = answer_mod.build_prompt("¿Plazo?", chunks, template_path=NEUTRAL_PROMPT_TEMPLATE)
+    assert "Toda afirmación debe apoyarse" in neutral
+    assert "Toda afirmación debe apoyarse" not in answer_mod.build_prompt("¿Plazo?", chunks)
