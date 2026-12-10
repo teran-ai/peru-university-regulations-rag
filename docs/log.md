@@ -156,3 +156,9 @@
 - **Conclusión:** con gemma4:26b y 18 preguntas, los cambios de prompt pequeños son ruido: los efectos no se suman ni se separan de la redacción. Ninguna regla logra su objetivo.
 - **Decisión:** no se adoptan; `ANSWER_RULES = ()` (flag apagado). `eval/results/2026-12-08_exp-rules.xlsx` y `..._exp-rules13.xlsx` quedan sin calificar a propósito.
 - **Siguientes:** #17 por código (detectar "¿qué/cuáles X?" sin ninguna X en la respuesta); #3 pasa a la mejora 4 (formato del texto del art. 45 que llega al LLM).
+
+## 2026-12-10 · Set de evaluación v2: preguntas redactadas (sin correr el RAG)
+
+- **Qué:** 27 preguntas (19–45) en `eval/questions-v2-draft.csv`, redactadas por un LLM desde las normas y revisadas a mano; chequeo de copia (`eval.check_questions`) en 0 avisos.
+- **Cambios en la revisión:** la 36 se reescribió sobre la licencia permanente (Ley art. 13.4, elegida); la 29 pasa a `validity` y la 35 a `sunedu`. Detalle en `docs/eval-v2-sorteo.md`.
+- **Pendiente opcional:** comparar los arts. 5 y 8 del RNGT con el texto original de 2015 (RCD 009-2015-SUNEDU/CD), para confirmar que la 29 prueba vigencia y la 35 no. gob.pe bloquea la lectura automática: hay que bajarlo a mano.

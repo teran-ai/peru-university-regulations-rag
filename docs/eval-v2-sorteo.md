@@ -91,14 +91,14 @@ revisaron; las decisiones están en la sección de ajustes.
 | 26 | `ley` | Ley 30220, art. 69 | Requisitos para ser Decano: ciudadanía, docente principal con 3 años en la categoría, grado de maestro o doctor presencial, sin condenas ni sanciones. |
 | 27 | `ley` | Ley 30220, 9.ª Disp. Compl. Transitoria | El financiamiento de la implementación de la SUNEDU en 2014, con recursos transferidos de la Asamblea Nacional de Rectores. |
 | 28 | `ley` | Ley 30220, art. 98 | Proceso de admisión: concurso público, examen de conocimientos, vacantes por orden de mérito y excepciones (titulados o graduados, quienes tienen 72 créditos aprobados, primeros puestos de secundaria, deportistas destacados, reserva del 5 % para personas con discapacidad). |
-| 29 | `sunedu` | RNGT art. 8 (modificado por la RCD 0003-2026) | Procedimiento para registrar datos de autoridades universitarias: calificación en 10 días hábiles, 10 días para subsanar y, si no se subsana, se tiene por no presentada. |
+| 29 | `validity` · RNGT modificado (antes `sunedu`) | RNGT art. 8 (modificado por la RCD 0003-2026) | Procedimiento para registrar datos de autoridades universitarias: calificación en 10 días hábiles, 10 días para subsanar y, si no se subsana, se tiene por no presentada. |
 | 30 | `utp` | UTP v13, art. 59 | La calificación del jurado en la sustentación no es impugnable ni revisable y se registra en un acta firmada en el acto. |
 | 31 | `utp` | UTP v13, art. 38 | El título de la tesis se puede cambiar una sola vez antes de la sustentación, con autorización escrita del asesor; el título del trabajo de suficiencia profesional no se puede cambiar. |
 | 32 | `utp` | UTP v13, art. 34 | Plazo de 12 meses para desarrollar la tesis desde la aprobación del plan, prorrogable una vez hasta 6 meses con aprobación del asesor y del coordinador académico. |
 | 33 | `derogated` | RENATI, 10.ª Disp. Compl. Final | Disposición derogada por el art. 6 de la RCD 174-2019-SUNEDU/CD; el chunk no conserva su texto original. |
 | 34 | `derogated` | RENATI, art. 18 | Artículo derogado por el art. 6 de la RCD 174-2019-SUNEDU/CD; se eliminó todo su capítulo (arts. 17 y 18). |
-| 35 | `validity` · RNGT modificado | RNGT art. 5 (modificado por la RCD 0003-2026) | Registro de Datos de Autoridades: base informativa que administra la Unidad de Registro; se presume exacta según lo declarado y no otorga validez. |
-| 36 | `validity` · Ley modificada | Ley 30220, art. 15 | Funciones de la SUNEDU; el numeral 15.1 (aprobar o denegar el licenciamiento de universidades y filiales) fue modificado por la Ley 31520 (2022). |
+| 35 | `sunedu` (antes `validity`) | RNGT art. 5 (modificado por la RCD 0003-2026) | Registro de Datos de Autoridades: base informativa que administra la Unidad de Registro; se presume exacta según lo declarado y no otorga validez. |
+| 36 | `validity` · Ley modificada | Ley 30220, art. 13 (antes art. 15, sorteado) | Finalidad de la SUNEDU; el numeral 13.4, modificado por la Ley 32105 (2024), hace permanente la licencia mientras la universidad cumpla las condiciones básicas de calidad. **Elegida, no sorteada** (ver notas de la revisión). |
 | 37 | `validity` · cambio de nombre | RNGT, 4.ª Disp. Compl. Final (incorporada por la RCD 0003-2026) | Toda referencia a la Digrat se entiende hecha a la Dirgratu. **Elegida, no sorteada** (ver ajustes). |
 | 38 | `partial` | Ley 30220, art. 54 | Centros de producción de bienes y servicios de las universidades: sus ingresos son recursos propios y la utilidad se destina primero a la investigación. |
 | 39 | `partial` | UTP v13, art. 45 | El asesor o el asesorado pueden pedir el cambio de asesor por escrito; si se aprueba, se designa al nuevo y se informa en 5 días hábiles. |
@@ -130,7 +130,7 @@ En `partial`, la parte que falta se define al escribir la pregunta y se confirma
     afecta a los arts. 9 y 11 del RNGT, y los dos ya se usan (#13, #14, #16);
   - la fila 37 se eligió en lugar de sortearse: es la única disposición que cambia el nombre de un órgano
     (Digrat → Dirgratu), un caso de vigencia que el set no cubre;
-  - las filas 35 y 36 sí se sortearon, entre los artículos del RNGT modificados por la RCD y los artículos de la
+  - las filas 35 y 36 sí se sortearon (la 36 se cambió después, ver notas de la revisión), entre los artículos del RNGT modificados por la RCD y los artículos de la
     Ley 30220 modificados por una ley posterior.
 - **`derogated`:** los dos chunks sorteados solo dicen que la disposición fue derogada; el texto original no
   está en el corpus. La pregunta tendrá que basarse en lo que sí dicen: qué norma la derogó y cuándo.
@@ -144,8 +144,14 @@ En `partial`, la parte que falta se define al escribir la pregunta y se confirma
   derogada y por qué norma; no puede medir si explica lo que decía.
 - **Fila 34, fuente alternativa:** se acepta también la Única Disp. Compl. Transitoria del RENATI, vigente, que regula
   el mismo caso (la universidad sin repositorio debe solicitar el alojamiento en el Recolector Digital RENATI).
-- **Fila 36, fuentes alternativas:** se aceptan también los arts. 13 y 22 de la Ley 30220, que dan el licenciamiento a
-  la SUNEDU.
+- **Fila 36, reescrita:** el art. 15 sorteado no probaba vigencia: la SUNEDU ya licenciaba filiales antes de la Ley
+  31520, así que la versión antigua daba la misma respuesta. La fuente única pasa a ser el art. 13 de la Ley 30220,
+  **elegido, no sorteado**: el 13.4 dice que la autorización "es de carácter permanente, siempre y cuando las
+  universidades demuestren el cumplimiento continuo de las condiciones básicas de calidad". La versión anterior la
+  hacía temporal y renovable, con un mínimo de seis años (según resoluciones de la SUNEDU, no el texto original).
+- **Filas 29 y 35, tipos intercambiados (los totales no cambian):** la 29 pasa a `validity` porque los considerandos de
+  la RCD 0003-2026 dicen que el cambio incorpora plazos al registro de datos de autoridades; la 35 pasa a `sunedu`
+  porque no se confirmó que el art. 5 anterior dijera otra cosa. No se pudo leer el RNGT de 2015.
 - **Fila 24, para la respuesta esperada:** debe mencionar el choque entre el art. 31 de la UTP (exige el recibo de pago
   de "Asesorías y Sustentación") y el art. 100 de la Ley 30220 (100.13: asesoramiento, elaboración y sustentación de
   la tesis gratuitos para el bachiller, por una sola vez).

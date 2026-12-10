@@ -81,7 +81,8 @@ Reglas del comparador (`eval/compare.py`):
 `questions-v2-draft.csv` tiene las 27 filas nuevas sorteadas en `docs/eval-v2-sorteo.md`, en el mismo formato que
 `questions.csv` (BOM, `;`) y con cuatro columnas: `id`, `type`, `drawn_sources` y `question`. En una fuente dividida,
 `(parte 1/2)` indica qué parte salió en el sorteo. En la #45 la fuente es el artículo vecino, no una que responda.
-En la #34 y la #36, las alternativas tras ` / ` no salieron en el sorteo: se agregaron al revisar las preguntas.
+En la #34, la alternativa tras ` / ` no salió en el sorteo: se agregó al revisar las preguntas. Las fuentes de la #36 y la
+#37 se eligieron, no se sortearon.
 
 **Autoría:** las preguntas v2 (19–45) las redactó un LLM (Claude) a partir del texto de las fuentes sorteadas, sin
 correr el RAG ni mirar qué recupera, y pasan por revisión humana. Es un cambio respecto de `docs/plan-eval-v2.md`,
