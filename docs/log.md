@@ -240,3 +240,12 @@
 - **Formas que no detecta:** #106 ("¿cuáles de sus escuelas…?") y #110 ("la lista de esas universidades"). Ampliar el patrón exige preguntas `test` nuevas.
 - **Pendiente:** el caso "respuesta correcta descriptiva, sin nombres" ("¿qué universidades revalidan?" → "las licenciadas que ofrezcan el servicio"): la regla la borraría y ninguna pregunta lo prueba.
 - **Siguiente:** corrida completa de las 45 con `--extra-cap 6 --names-guard`.
+
+## 2026-12-10 · `exp-extra` + `--names-guard` en las 45 (sin calificar)
+
+- **Qué:** `--extra-cap 6 --names-guard`, commit `2e3796a`. Los dos flags siguen apagados por defecto.
+- **Frente a `exp-extra`:** solo cambia la #17, la única fila donde actuó la regla; vuelve a "no cubren", con el mismo texto que en la base. Las otras 44 respuestas son idénticas.
+- **Frente a `base-v2-run1`:** cambian 22 filas, en texto o controles. Pasan a cumplir #30, #33 y #40. #13 y #17 fallan solo en el texto del LLM (en #13 también la cita); la respuesta completa cumple `must_say`.
+- **Notas sugeridas:** las 22 filas ya tienen nota para ese mismo texto (21 de `exp-extra`, #17 de la base), en la columna `suggested`. Si se confirman: 35/8/2, **ganancia neta +3** (#30, #33, #40) y ninguna pérdida.
+- **Cautela:** +3 es justo el mínimo de la regla, y las dos ideas salieron de mirar estas mismas filas.
+- **Siguiente:** confirmar las notas en `eval/results/2026-12-10_exp-extra-guard.xlsx` y decidir.
