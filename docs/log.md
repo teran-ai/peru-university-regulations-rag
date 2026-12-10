@@ -164,3 +164,14 @@
 - **Pendiente opcional:** comparar los arts. 5 y 8 del RNGT con el texto original de 2015 (RCD 009-2015-SUNEDU/CD), para confirmar que la 29 prueba vigencia y la 35 no. gob.pe bloquea la lectura automática: hay que bajarlo a mano.
 - **Set congelado:** 45 filas en `eval/questions.csv`, todas `approved` (18 de `v1` + 27 nuevas), antes de correr el sistema sobre las nuevas. El borrador se borró (queda en git). Desde aquí solo se corrigen errores de verificación.
 - **Siguiente:** corrida base y piso de ruido, en secuencia (`docs/plan-eval-v2.md`, sección 4).
+
+## 2026-12-10 · Línea base v2 y piso de ruido (45 preguntas, sin calificar a mano)
+
+- **Qué:** 3 corridas idénticas (`base-v2-run1..3`, commit `7122054`: reranker, tope 4, top-8, temp 0, seed 42) y 1 con el prompt neutro (`--prompt neutral`: reglas 1, 5, 9 y 11 con otras palabras; commit `8ccd62b`), en secuencia, ~5 min cada una.
+- **Automático, 1 = 2 = 3 (v1 / v2-nuevas / total):** todo ok 15/18, 14/27, 29/45; fuentes recuperadas 22/24, 23/35, 45/59; recall medio 0,971 / 0,621 / 0,774; cobertura ok 18, 19, 37. Los 18 textos de v1 son idénticos a `exp-topk8`.
+- **Ruido entre corridas idénticas:** 0 de 45 filas cambian (texto, fragmentos, citas y controles).
+- **Límite de ese 0:** las tres repiten la misma secuencia de llamadas. Al repetir una pregunta dentro de la corrida (solo las que fallan), el texto cambia en 6 de 16 (#1, #19, #23, #28, #40, #42), sin cambiar controles. En la corrida 4, la #6 falla y pasa en sus 2 repeticiones. Causa no confirmada (posible caché de prompt de Ollama).
+- **Sensibilidad al prompt (corrida 4 vs 1–3):** cambia el texto en 25 de 45 (v1 10, v2 15), las citas en 7 (#1, #15, #19, #21, #23, #29, #42) y los controles en 1 (#21, ok → falla); todo ok 28/45. La búsqueda no cambia.
+- **#21 es un falso fallo de la métrica:** dice "autorice" y `must_say` pide `autoriza`. El set está congelado: no se toca, se califica a mano.
+- **Dónde falla v2-nuevas (13 filas):** en 10 falta alguna fuente en el top-8 (#19, #22, #23, #24, #27, #29, #30, #33, #38, #40); en 3 no es la búsqueda (#28 y #42 cobertura, #34 no dice que está derogado).
+- **Siguiente:** calificar a mano `eval/results/2026-12-10_base-v2-run1.xlsx`.
