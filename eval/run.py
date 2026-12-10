@@ -255,6 +255,23 @@ def _summary_rows(records: list[dict]) -> list[list]:
     return rows
 
 
+def _type_by_segment_rows(records: list[dict]) -> list[list]:
+    """Each type in v1 next to the same type in v2-nuevas: a drop within a type points to overfitting, a low value
+    in both to a hard type."""
+    halves = [(name, [r for r in records if (int(r["id"]) <= LAST_V1_ID) == is_v1])
+              for name, is_v1 in (("v1", True), ("v2-nuevas", False))]
+    rows = [["type"] + [f"{name} {h}" for name, _ in halves
+                        for h in ("n", "all checks ok", "must_say ok", "coverage ok", "retrieval_recall")]]
+    for t in dict.fromkeys(r["type"] for r in records):
+        line = [t]
+        for _, half in halves:
+            ck = [r["checks"] for r in half if r["type"] == t]
+            line += [len(ck), sum(not c["failed"] for c in ck), sum(not c["must_say_missing_full"] for c in ck),
+                     sum(c["coverage_ok"] for c in ck), _pct(_mean([c["retrieval_recall"] for c in ck]))]
+        rows.append(line)
+    return rows
+
+
 def write_xlsx(path, records: list[dict], meta: dict) -> None:
     # "vs baseline"/"suggested" only for a run compared with a baseline; the variant columns only for a --rewrite run
     columns = [c for c in RESULT_COLUMNS
@@ -287,6 +304,12 @@ def write_xlsx(path, records: list[dict], meta: dict) -> None:
     sm.append([])
     first = sm.max_row + 1
     for row in _summary_rows(records):
+        sm.append(row)
+    for cell in sm[first]:
+        cell.font, cell.fill = HEAD, HEAD_FILL
+    sm.append([])
+    first = sm.max_row + 1
+    for row in _type_by_segment_rows(records):
         sm.append(row)
     for cell in sm[first]:
         cell.font, cell.fill = HEAD, HEAD_FILL

@@ -1,7 +1,7 @@
 from openpyxl import load_workbook
 
 from eval.compare import Checks
-from eval.run import _checks, _summary_rows, segments, write_xlsx
+from eval.run import _checks, _summary_rows, _type_by_segment_rows, segments, write_xlsx
 
 
 def record(row_id, row_type="ley", failed=False):
@@ -33,3 +33,9 @@ def test_xlsx_summary_sheet_has_the_segments(tmp_path):
     write_xlsx(path, [record(1), record(19)], {"label": "x"})
     first_column = [row[0] for row in load_workbook(path)["summary"].iter_rows(values_only=True)]
     assert first_column[2:6] == ["group", "v1 (1–18)", "v2-nuevas (19–45)", "total"]
+
+
+def test_type_table_puts_v1_next_to_v2():
+    head, *rows = _type_by_segment_rows([record(1), record(2, failed=True), record(19), record(20, "utp")])
+    v1_ok, v2_ok = head.index("v1 all checks ok"), head.index("v2-nuevas all checks ok")
+    assert [(r[0], r[1], r[v1_ok], r[6], r[v2_ok]) for r in rows] == [("ley", 2, 1, 1, 1), ("utp", 0, 0, 1, 1)]
