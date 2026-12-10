@@ -122,12 +122,14 @@ If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (`ingest.chunker
 
 - **Small corpus:** 4 documents (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD and the UTP Reglamento
   de Grados y Títulos v13). Other universities' rules are not covered.
-- **Pending:** the UTP v05 regulation (the official link now serves v13), and 12–15 new evaluation questions to
-  confirm the latest defaults (see `docs/log.md`).
+- **Pending:** the UTP v05 regulation (the official link now serves v13), and the single run of the
+  frozen blind set (15 questions, `eval/questions-blind.csv`) that must confirm the latest defaults (see
+  `docs/log.md`).
 - **Known weak spot:** a general question can retrieve only university-specific chunks (see `docs/log.md`).
 - **Not legal advice:** answers are for reference only; always check the official text in force.
 
 ## Notes and log
 
-Study notes and the project log are in Spanish: [`docs/log.md`](docs/log.md) (decisions, problems, numbers)
-and [`docs/notes/playbook.md`](docs/notes/playbook.md) (how this RAG is built, step by step).
+Study notes and the project log are in Spanish: [`docs/log.md`](docs/log.md) (decisions, problems, numbers),
+[`docs/bitacora.md`](docs/bitacora.md) (day-by-day summary) and
+[`docs/notes/playbook.md`](docs/notes/playbook.md) (how this RAG is built, step by step).

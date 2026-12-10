@@ -128,8 +128,9 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
 
 - **Corpus pequeño:** 4 documentos (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD y el Reglamento de
   Grados y Títulos v13 de la UTP). No cubre los reglamentos de otras universidades.
-- **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13) y 12–15 preguntas de
-  evaluación nuevas para confirmar los últimos valores por defecto (ver `docs/log.md`).
+- **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13) y la corrida única del
+  set ciego congelado (15 preguntas, `eval/questions-blind.csv`) que debe confirmar los últimos valores por defecto
+  (ver `docs/log.md`).
 - **Punto débil conocido:** una pregunta general puede recuperar solo fragmentos de la universidad (ver
   `docs/log.md`).
 - **No es asesoría legal:** las respuestas son referenciales; verifica siempre el texto oficial vigente.
@@ -137,4 +138,5 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
 ## Apuntes y bitácora
 
 Los apuntes de estudio y la bitácora están en español: [`docs/log.md`](docs/log.md) (decisiones, problemas,
-cifras) y [`docs/notes/playbook.md`](docs/notes/playbook.md) (cómo se construye este RAG, paso a paso).
+cifras), [`docs/bitacora.md`](docs/bitacora.md) (resumen por día) y
+[`docs/notes/playbook.md`](docs/notes/playbook.md) (cómo se construye este RAG, paso a paso).
