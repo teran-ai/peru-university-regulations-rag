@@ -4,7 +4,8 @@
 
 How this repo was built, phase by phase: the decisions and why, the errors and their fixes, and the working
 prompts that drove each step, generalized so they can be reused on another RAG. Figures come from
-`docs/log.md` (Spanish); question numbers (#N) refer to `eval/questions.csv`.
+`docs/log.md` (Spanish); question numbers (#N) refer to `eval/questions.csv`. Section 6 is the exception: it has the
+full prompts of set v2, not generalized.
 
 Working rules that held across every phase:
 
@@ -389,9 +390,10 @@ From here on, the frozen set v2 (45 questions):
     test questions.
 - **Improvements still to do, in order:**
   1. diversity and top-8 (above) — done, adopted; query rewriting and chunk enrichment (above) — tried, rejected;
-  2. prompt rules on top-8 (above) — tried, rejected; "not covered" by code for #17 — done, adopted. Pending: 12–15
-     new questions to confirm both 2026-12-10 defaults, with correct answers that describe without naming (the guard
-     would delete them) and the ways of asking for names it misses (#106, #110);
+  2. prompt rules on top-8 (above) — tried, rejected; "not covered" by code for #17 — done, adopted. Pending:
+     the single run of the frozen blind set (15 questions, `eval/questions-blind.csv`) to confirm both 2026-12-10
+     defaults; it includes correct answers that describe without naming, which the guard would delete (section 6). The
+     ways of asking for names seen in #106 and #110 are still not detected;
   3. prompt: notes are left to the code (repeated notes in #13 and #16);
   4. ingestion: remove the `[nota N]` markers, and check the format of the text the LLM gets for Ley 30220
      art. 45 (#3 drops "48 créditos" with every prompt);
@@ -419,6 +421,464 @@ From here on, the frozen set v2 (45 questions):
   text."*
 - *"After the experiment, write the playbook for this repo: per phase, decisions, errors and fixes, generalized
   prompts, and a checklist."*
+
+---
+
+## 6. Work journal: set v2, day by day
+
+Two days of work with their full prompts, not generalized. They were written in Spanish; this page has their
+translation, in the order they were sent, and the [Spanish version](playbook.es.md) has the original text. Commands
+and one-line replies ("yes", a single grade) are not listed. The details of each experiment are in section 5 and in
+`docs/log.md`.
+
+### Wednesday 2026-12-09 (as planned): writing set v2
+
+**Actual dates:** the plan (`docs/plan-eval-v2.md`) put this part on Wednesday. The draw of the articles was moved up
+to Tuesday 2026-12-08; according to git, the template, the questions and their adjustments were done on Thursday
+2026-12-10, from 07:42 to 07:57. There are no commits from 2026-12-09.
+
+#### Prompts, in order
+
+1. Template and anti-copy check:
+
+```text
+Create eval/questions-v2-draft.csv with the 27 new rows of docs/eval-v2-sorteo.md:
+id, type, drawn source(s), question (empty). Do not write questions or answers.
+Also add the check from the plan: warn if any question copies 4 or more consecutive
+words of the source article. Commit in English, no push.
+```
+
+2. Writing the 27 questions:
+
+```text
+Write the 27 questions of eval/questions-v2-draft.csv (rows 19–45) from
+docs/eval-v2-sorteo.md and the text of each source. Do NOT run the RAG or look at what it retrieves.
+
+Rules:
+1. Voice of a Peruvian student or graduate with a real problem, in everyday language
+   ("my thesis", "they charge me", "my diploma"). No "according to art. X" and no technical terms
+   of the regulation that a student would not use (e.g. "refrendar", "revalidación", "Dirgratu").
+2. Avoid the article's vocabulary on purpose: use synonyms or describe the situation.
+3. cross_doc (19–27): each part of the question must need a different source of the row;
+   if one source is removed, the answer is incomplete.
+4. derogated: ask about what the provision said as if it were still in force.
+5. validity: do not mention dates or the amendment.
+6. out_of_scope (41–44): believable questions on the topic whose fact is NOT in the corpus; respect
+   the subtype (a)–(e) of the draw. Row 45: the neighbouring article must seem to answer, without doing so.
+7. partial: the regulation covers only one part of what is asked.
+8. Run eval.check_questions and rewrite any question with a copy warning.
+
+Show them to me in a table: row | type | question | which source answers each part.
+Do not write expected answers. Commit in English, no push, only after my OK.
+Note in eval/README.md that the v2 questions were written by an LLM with human review.
+```
+
+3. First review:
+
+```text
+OK with changes:
+- 34: add the Única DCT of RENATI as an alternative source (with /).
+- 36: accept Ley arts. 13 and 22 as alternatives.
+- 33: it stays; note the limitation in eval-v2-sorteo.md (the corpus does not keep the text).
+- 24: leave a note for the expected answer: it must mention the clash UTP art. 31 vs Ley art. 100.
+- 35, 36 and 37 (validity): before the commit, tell me in one line per row which amendment or
+  validity it tests and what a system using the old version would answer wrong.
+  If any of them does not test validity, propose how to rewrite it.
+Then commit in English, no push.
+```
+
+4. Second review (first half of the message; the other half opens Thursday):
+
+```text
+Approved: rewrite 36 (single source Ley art. 13, chosen and not drawn; note it in
+eval-v2-sorteo.md), swap the types of 29 and 35, and verify that art. 13.4
+in the corpus says that the license does not expire. Leave as an optional pending item in the log comparing
+arts. 5 and 8 with the 2015 RNGT. Commit in English, no push.
+```
+
+#### Decisions
+
+- **A template with empty questions** (`eval/questions-v2-draft.csv`: id, type, drawn sources, question). It fixes which
+  articles are asked about before writing, so nobody picks the ones the system finds easy.
+- **Anti-copy check** (`eval/check_questions.py`): it warns when a question repeats 4 or more consecutive words of its
+  source. It only warns; it fails only if the source is not in the corpus.
+- **An LLM wrote the questions, with human review.** The plan asked the project's author to write them. It changed
+  because the author does not master the regulations.
+  - Cost: the LLM saw the articles while writing, so some vocabulary bias may remain that the check does not detect. It
+    is noted in `eval/README.md`.
+  - Counterweight: a student's voice, avoiding the regulation's vocabulary on purpose, and not looking at what the RAG
+    retrieves.
+- **#34 accepts an alternative source:** RENATI's Única Disposición Complementaria Transitoria, in force, covers the same
+  case as the repealed chapter.
+- **#33 stays, with its limit noted:** the corpus does not keep the text of the repealed provision. The row measures
+  whether the system says it is repealed, not whether it explains what it said.
+
+#### Errors and how they were solved
+
+- **#36 did not test validity.** With the drawn art. 15, the old version of the law gave the same answer. Arts. 13 and 22
+  were first approved as alternatives; asking what a system with the old version would get wrong showed that this was
+  not enough.
+  - It was rewritten on the permanent license, with a single source: art. 13 of Ley 30220 (item 13.4, amended by Ley
+    32105). It is noted as chosen, not drawn.
+- **#29 and #35 had each other's type.** The recitals of RCD 0003-2026 say the amendment adds deadlines (#29), and it was
+  not confirmed that the earlier art. 5 said anything different (#35). #29 became `validity` and #35 `sunedu`; the
+  totals per type do not change.
+- **The 2015 regulation could not be read** to confirm it, because gob.pe blocks automated reading. It is an optional
+  pending item in the log.
+
+#### Reusable lessons
+
+- Draw the sources before writing the questions.
+- For each validity question, say what the old version would get wrong; if nothing, the question is useless.
+- If the writer does not master the topic, let an LLM draft from the source and a person review, and write that down.
+- A copy check detects repeated phrases, not vocabulary bias.
+- Note which rows were chosen by hand and which came from the draw.
+
+### Thursday 2026-12-10: verification, baseline and experiments
+
+#### Prompts, in order
+
+1. Expected answers, batch 1 (second half of the previous message):
+
+```text
+Then, batch 1 (rows 19–31): write the expected answer of each row with the same method
+as the 18. Only from the text of the regulations, without running the RAG:
+- short expected_answer, expected_sources (alternatives with /) and must_say.
+- In 24, mention the clash between UTP art. 31 and Ley art. 100.
+- If a question cannot be answered well with its sources, flag it; do not force it.
+Show them to me row by row so I can review them with show_source --eval N. No commit until my OK.
+```
+
+2. Verdicts of batch 1:
+
+```text
+19 B: change the question to "I got my bachelor's degree at UTP in 2010..." (art. 13 is about the
+bachelor's degree); the rest stays.
+20 B: change the last part of the question to "and who has to sign the diploma?" and
+remove "it applies to all universities" from the answer (in the Ley, the government of
+art. 62 is that of public ones; UTP is private). Sources: Ley 30220 art. 62 / UTP v13 art. 69.
+26: verify that the answer does not claim that art. 69 applies to private universities.
+21 A / 22 A / 23 A / 24 A / 25 A / 26 A / 27 A / 28 A / 29 A / 30 A / 31 A
+Run check_questions again for the changed questions. Commit in English, no push.
+Then go on with batch 2 (rows 32–45), same format.
+```
+
+3. Verdicts of batch 2 and freeze:
+
+```text
+19: yes, change "mi título" to "mi grado"; 19 and 20 become approved.
+32 A / 33 B: must_say only "derogad" (the RCD number is not required) / 34 A /
+35 A / 36 A / 37 A / 38 A / 39 A (art. 47 stays required) / 40 A / 41 A / 42 A /
+43 A / 44 A / 45 A
+Commit batch 2 in English.
+
+Then freeze the set: merge the 45 rows into eval/questions.csv, delete or archive the draft,
+run check_questions and the tests, and make the commit "freeze eval set v2 (45 questions)"
+BEFORE running the system on the new questions. No push; I do it.
+```
+
+4. Report by segment and noise floor:
+
+```text
+Yes:
+1. Add to eval.run the split v1 (1–18) / v2-nuevas (19–45) / total. Only the report;
+   tests and commit in English.
+2. Baseline run = run 1 of the noise floor. Then runs 2 and 3, identical
+   (same config as exp-diversity + top-8, temp 0, seed 42). All in sequence.
+3. Before run 4, show me the prompt reworded neutrally (same meaning,
+   other words, no new rules) and wait for my OK.
+4. Automatic metrics only, no manual grading (that is tomorrow). Report per run
+   and per segment (v1 / v2 / total), and list the rows whose result changes
+   between identical runs: that is the noise.
+Commit the ungraded results, in English, no push.
+```
+
+5. Run with the neutral prompt:
+
+```text
+The neutral prompt is approved as is. It goes in a separate file, with the option off by default.
+Launch it as run 4 as soon as 1, 2 and 3 finish, in sequence. Commit in English, no push.
+At the end: metrics per run and per segment, rows that change between 1-2-3 (noise)
+and rows that change in 4 with respect to the three (sensitivity to the prompt).
+```
+
+6. Diagnosis by type and by missing source:
+
+```text
+Good. Two things, without running anything new:
+1. Add to the report of run 1 the table by type (ley, sunedu, utp, cross_doc,
+   derogated, validity, out_of_scope, partial), v1 vs v2-nuevas, to tell overfitting
+   from difficulty.
+2. For the 10 rows that fail because of the search: in which position does the missing source appear
+   if you fetch the top-20? (is it close, or does it not even appear?). Diagnosis only, outside the repo.
+Note in docs/log.md: the decision rule (≥3 rows), and #21 as a known false negative
+of must_say. Commit in English, no push.
+```
+
+7. Grading the baseline. First, an image with the corrected grades and this text: "please fix this in my excel." After
+   the doubts were reviewed:
+
+```text
+Yes: 1 and 3 to ⚠️ (consistency with exp-topk8). Commit the graded Excel and an entry in
+docs/log.md with the v2 baseline: v1 16/2/0, v2-nuevas 16/7/4, total 32/9/4. Note the
+grading lesson: "not covered" when the fact is there = failure (false negative), and
+identical answers = same grade. Commit in English, no push.
+```
+
+8. exp-cap:
+
+```text
+Experiment exp-cap: cap per document. Step 1, retrieval only (no LLM), outside the repo:
+- Compare cap 4 (current), 6 and no cap, all with top-8 and reranker.
+- For the 45 rows: source recall per row, which rows gain sources and which lose them.
+- Watch #1 and #15 (the cap was adopted because of them) and #30, #33, #40.
+Step 2, with my OK: full run of the best variant only if its net gain of
+sources is positive. Then I grade by hand only the rows that change.
+Rule: it is adopted only with a net gain of ≥3 rows confirmed by hand.
+```
+
+9. Closing exp-cap, and exp-extra:
+
+```text
+Yes: close exp-cap as not adopted in docs/log.md, with the correction of the noise floor
+(the search varies slightly between processes: #22 and #38). Commit in English.
+
+Then exp-extra: current top-8 + up to 2 extra chunks that cap 6 brings in (max. 10),
+behind a flag that is off by default.
+- Before running, check Ollama's num_ctx and that the longest prompt of the 45 fits
+  whole, without truncation. Report the maximum number of tokens.
+- Full run of the 45. List the rows whose text or checks change vs base-v2-run1
+  and build the xlsx with only those rows for me to grade.
+- Note the overfitting risk in the log (the idea came from looking at these 45 rows).
+Commit in English, no push.
+```
+
+10. Closing exp-extra, and the proposal of the names guard:
+
+```text
+I corrected the grading for consistency with the baseline: #1, #3, #19, #29 and #34 stay at ⚠️
+(same defect as in base-v2). [I graded #25 and #26.]
+Compute the net gain. If it is +2: close exp-extra as "not adopted, promising": its only
+loss is #17, which depends on improvement 2 (detecting "not covered" by code).
+Log and commit in English, no push.
+
+Then, a proposal of improvement 2 without implementing it: detect by code when the question asks
+"what/which X?" and the answer mentions no specific X from the context.
+How would you test it without overfitting to #17 (which other rows of the set would trigger it?).
+```
+
+11. Questions for the names guard:
+
+```text
+Yes, write the 16 as a draft, with the same rules as set v2:
+- Student's voice, anti-copy check, without running the RAG or looking at what it retrieves.
+- 8 negative: verify by searching the corpus that the fact is NOT there.
+- 8 positive: the name is in the corpus; give the source and the expected names.
+- Only one-part questions (as we agreed to start with).
+- Separate file: eval/questions-names.csv (it does not touch the frozen set v2).
+- dev/test split with a fixed seed: 4+4 and 4+4, balanced. Note it in the file.
+Show them to me in a table for review. No commit until my OK.
+Adoption criterion of the rule: yours (no correct answer deleted, ≥3 of 4 negative test rows
+say "not covered", and in the 45 only #17 changes).
+```
+
+12. Review of those questions, and implementation:
+
+```text
+101 A / 102 B: verify that no private university named in the corpus (e.g. 5th DCF)
+appears as associative or non-profit; if one does, rewrite 102 or replace it
+with another negative of the same split / 103 A / 104 A / 105 A / 106 A / 107 A / 108 A /
+109 A / 110 A with must_say of any 3 names of the 12 (not the 12) / 111 A /
+112 A / 113 A / 114 A / 115 A / 116 A.
+Approved adjustment: do not count names that are already in the question.
+Commit the frozen file. Then implement the rule behind a flag (off),
+with tests, and tune it ONLY with the 8 dev rows. Do not run the test rows. Report the dev results and the
+regression check on the 45 (only #17 should change). Commits in English, no push.
+```
+
+13. Single run of the `test` rows, and full run:
+
+```text
+Yes: run the 8 test rows once with --names-guard. After that the rule is not touched.
+Report against the criterion: no correct answer deleted and ≥3 of 4 negatives say "not covered".
+Note in the log: the test result, that the test was not blind for whoever wrote the questions,
+and as pending the case "correct descriptive answer without names" (limit 1).
+
+If it passes: full run of the 45 with exp-extra + --names-guard. List the rows that
+change vs base-v2-run1 and build the xlsx with only those rows for grading.
+If it does not pass: do not adopt; any widening of the pattern will need new test questions.
+Commits in English, no push.
+```
+
+14. Adoption:
+
+```text
+I confirm the 22 suggested grades; copy them to verdict and close the grading.
+Decision: exp-extra and --names-guard are adopted as the new defaults, because
+they meet the decision rule fixed beforehand (net +3, 0 losses).
+In docs/log.md: the result 35/8/2, the overfitting warning (both ideas came from
+these 45 rows; gain exactly at the minimum) and the pending confirmation: 12–15 new
+questions, including the case "correct descriptive answer without names" and the ways of
+asking for names that it misses (#106, #110).
+Update the playbook (en/es). Run the full suite. Commits in English, no push.
+```
+
+15. Blind set, first request. The session that had tuned the rule did not carry it out, because it already knew the
+    rule's weak spots, and proposed an isolated folder:
+
+```text
+Isolated task. Read ONLY data/ (the corpus of chunks) and show_source. Do NOT read eval/, docs/,
+prompts/, the code of answer/ or the git history: you must not know how the
+system works or how it is evaluated.
+
+Write 15 questions that a Peruvian student or graduate would ask about degrees, titles,
+theses and universities, in everyday language, without copying phrases from the regulations:
+- 5 that are answered with a single article.
+- 3 that need to combine 2 different documents.
+- 4 whose fact is NOT in the corpus (verify it by searching), of which 2 ask for names
+  ("what/which universities…", "list of…") and 2 ask for something else.
+- 3 where the correct answer is a description, even though the question asks "which
+  universities…?" (e.g. a kind of university, not specific names).
+Use varied ways of asking. Deliver a table: question | type | source(s) or "not there".
+Save it in a new file eval/blind-draft.md. Do not commit.
+```
+
+16. Blind set, isolated folder. The assignment the other session read (`TAREA.md`) adapts the previous prompt:
+
+```text
+Yes, create D:\tmp\preguntas-ciegas\ with chunks.jsonl and TAREA.md. Note the limit in the log
+(the assignment steers towards the "descriptive answer" case).
+When you bring the draft: anti-copy, sources and verification of the "not there" ones; point out
+errors without rewriting.
+```
+
+17. Review of the draft:
+
+```text
+It finished. Bring D:\tmp\preguntas-ciegas\blind-draft.md to eval/blind-draft.md and do your
+review (anti-copy, sources, "not there" verified, descriptive ones without specific names).
+Point out errors without rewriting. Mark overlaps with set v2 (e.g. duplicate of the diploma = #43).
+Note in the log the clues the writer reported: the folder name, the fields of
+chunks.jsonl and the eval-driven-rag skill in its environment (it did not open it).
+```
+
+18. Replacements. After "I approve all three. Give me the exact message for the isolated session.", this was the
+    message for that session (written by the assistant):
+
+```text
+I need to replace two questions of your table: the fourth (the surname misspelled at Sunedu) and the ninth (the
+universities left without a license).
+
+Write a new question for each, of the same type as the original:
+- Replacement of the fourth: it is answered with a single article.
+- Replacement of the ninth: it asks for names and the fact is not in chunks.jsonl (verify it by searching).
+
+Each one must deal with a topic different from those of your 15 questions. The rules of TAREA.md still apply: everyday
+language, no phrases copied from the regulations, and reading only chunks.jsonl.
+
+Do not change blind-draft.md. Save the two rows in a new file, blind-draft-2.md, with the same table:
+question | type | source(s) or "not there".
+```
+
+19. Building the blind set:
+
+```text
+It finished. Bring blind-draft-2.md: the 2 replace #4 and #9. Do your review
+(anti-copy, source, "not there" verified). If they pass: build the blind set of 15
+(eval/questions-blind.csv), write the expected answers only from the regulations (#14 with
+both answers accepted) and show them to me for A/B/C. Mark the overlaps with set v2.
+No commit until my OK. Do not run the system.
+```
+
+20. Verdicts, criterion and freeze:
+
+```text
+201 B: keep "the Estatuto may provide for it from the third time" only if it is literally in
+art. 102; if not, remove it. / 202 A / 203 A / 204 A / 205 A / 206 A / 207 A / 208 A /
+209 A / 210 A / 211 A / 212 A / 213 A / 214 A / 215 A
+Criterion approved, written in the file and in the log BEFORE running: it is for confirmation
+(not getting worse), not for adoption.
+Freeze the set with a commit in English. Do not run it today: the single run is tomorrow.
+```
+
+#### Decisions
+
+- **Expected answers only from the regulations**, without running the RAG, verified with A/B/C in two batches (19–31 and
+  32–45).
+- **Set v2 frozen before the system saw the new rows** (`582c0da`). From then on only errors against the regulation are
+  fixed; a row is never rewritten because the system fails.
+- **Separate report: `v1` (1–18), `v2-nuevas` (19–45, the new rows) and total.** The system was tuned looking at `v1`.
+  Automatic checks of the baseline: 15/18, 14/27 and 29/45.
+- **Noise floor before the experiments.**
+  - Three identical runs: 0 of 45 rows change. With the neutral prompt the text changes in 25 of 45, but only one row
+    changes its result.
+  - It means that a difference of 1 row may be wording alone. That is why the rule asks for a net gain of 3 rows or more,
+    confirmed by hand.
+- **Diagnose before proposing.** 12 sources were missing in 10 rows:
+  - cap: 3 were left out by the limit per document;
+  - near: 4 were ranked between 9 and 20;
+  - far: 1 was ranked 27 and 4 were outside the 50 candidates.
+  - The mix of types does not explain the drop: with `v1`'s rates per type about 22 of 27 were expected, and 14 came out.
+- **Baseline graded by hand: 32/9/4** (✅/⚠️/❌). It is the reference for the experiments.
+- **exp-cap, rejected:** 45 of 59 sources with cap 4, with cap 6 and with no cap. It was rejected without spending an LLM
+  run.
+- **exp-extra, not adopted but promising:** 34/8/3, net +2. It adds chunks without removing any; its only loss is #17.
+- **Names guard, with its own set:** 16 questions, 8 `dev` for tuning and 8 `test` for a single run, because only #17
+  triggers it in the 45. Dev 8/8 and test 8/8.
+- **Joint adoption: 35/8/2**, net +3 and 0 losses. It meets the rule fixed beforehand.
+  - Warning: both ideas came from looking at these 45 rows and the gain is exactly the minimum. It still has to be
+    confirmed.
+- **Blind set of 15 questions** (`eval/questions-blind.csv`), written in an isolated session that only had the corpus.
+  - The criterion was fixed before running and is for confirmation (not getting worse), not for adoption: the names guard
+    is turned off if it deletes one correct answer; the extra chunks stay if they do not lose more rows than they gain.
+  - At the end of the day it is frozen and has not been run.
+
+#### Errors and how they were solved
+
+- **Rows corrected in the verification:**
+  - #19: it said "I got my title", but its article is about the bachelor's degree; the question was changed;
+  - #20: the last part now asks who signs the diploma, and the claim that the article applies to all universities was
+    removed from the answer;
+  - #33: `must_say` required the number of the resolution, which is not mandatory; only `derogad` remains.
+- **False negatives graded ✅.** "The documents do not cover it" sounds prudent, but it is a failure if the fact is in the
+  corpus. It was corrected in a second pass against the expected answer: ❌ if it denies everything, ⚠️ if it denies one
+  part.
+- **Different grades for identical answers.** #1 and #3 went back to ⚠️, as in the previous run.
+- **The exp-extra corrections were not in the saved Excel.** The grades stated in the message were applied, and the two
+  empty rows (#25 and #26) were asked about before the commit.
+- **The noise floor is not always 0.** exp-cap showed that the search varies slightly between processes (#22 and #38
+  changed 1 of 8 chunks). It was corrected in the log; the cause was not investigated.
+- **Two blind questions almost repeated rows of set v2** (#4 with #5, #9 with #17). The isolated session wrote the
+  replacements (204 and 209) without being told why.
+- **#14 of the blind draft had two defensible answers.** Both are accepted (row 214), without rewriting it.
+
+#### Limits still open
+
+- The names guard did not act on any `test` row: the test showed that it does no harm, not that it helps. Whoever tuned
+  it also wrote those questions.
+- The blind set is not fully blind: the assignment steers towards descriptive answers, the expected answers were written
+  by the session that tuned the system, and 6 rows resemble others already used (results will be reported with and
+  without them).
+
+#### Reusable lessons
+
+- Freeze the set with a commit before the first run.
+- Always separate the questions used to tune the system from those it never saw.
+- Measure the noise and fix the minimum gain before the first experiment.
+- Locate where each source is lost (cap, near, far) before choosing the improvement.
+- Test retrieval alone first: it is cheap and can reject the idea without using the LLM.
+- Count sources as well as mean recall, which can rise without retrieving a single extra one.
+- Adding context at the end is safer than replacing the context that already works.
+- Check that the longest prompt fits in the window before adding context.
+- Grade against the expected answer, not by how reasonable it sounds.
+- Give identical answers the same grade, across runs too.
+- Open the graded file and count the grades before the commit.
+- If only one row triggers a rule, create a dedicated set with `dev` and `test`.
+- A test in which the rule does not act only proves that it does no harm.
+- An improvement that came from looking at the set is confirmed with new questions.
+- Whoever tunes a rule does not write the questions that test it.
+- Isolate the writer in a separate folder: a new session in the same repo still sees clues.
+- Write the decision criterion before seeing the results, and say whether it is for adopting or for confirming.
 
 ---
 

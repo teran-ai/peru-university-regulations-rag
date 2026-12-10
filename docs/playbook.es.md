@@ -4,7 +4,8 @@
 
 Cómo se construyó este repo, fase por fase: las decisiones y por qué, los errores y sus correcciones, y los
 prompts de trabajo que guiaron cada paso, generalizados para poder reutilizarlos en otro RAG. Las cifras vienen
-de `docs/log.md` (en español); los números de pregunta (#N) se refieren a `eval/questions.csv`.
+de `docs/log.md` (en español); los números de pregunta (#N) se refieren a `eval/questions.csv`. La sección 6 es la
+excepción: trae los prompts completos del set v2, sin generalizar.
 
 Reglas de trabajo que se mantuvieron en todas las fases:
 
@@ -423,9 +424,10 @@ Desde aquí, el set v2 congelado (45 preguntas):
   1. diversidad y top-8 (arriba) — hechas, adoptadas; reescritura de consulta y enriquecimiento de chunks
      (arriba) — probados, rechazados;
   2. reglas de prompt sobre top-8 (arriba) — probadas, rechazadas; "no cubren" por código para #17 — hecha,
-     adoptada. Pendiente: 12–15 preguntas nuevas para confirmar los dos valores por defecto del 2026-12-10, con
-     respuestas correctas que describen sin nombrar (la regla las borraría) y las formas de pedir nombres que no
-     detecta (#106, #110);
+     adoptada. Pendiente: correr una sola vez el set ciego congelado (15 preguntas, `eval/questions-blind.csv`)
+     para confirmar los dos valores por defecto del 2026-12-10; incluye respuestas correctas que describen sin
+     nombrar, que la regla borraría (sección 6). Las formas de pedir nombres
+     de #106 y #110 siguen sin detectarse;
   3. prompt: las notas se dejan al código (notas repetidas en #13 y #16);
   4. ingesta: quitar los marcadores `[nota N]` y revisar el formato del texto de la Ley 30220 art. 45 que llega
      al LLM (#3 omite "48 créditos" con cualquier prompt);
@@ -460,6 +462,458 @@ Desde aquí, el set v2 congelado (45 preguntas):
 - *"After the experiment, write the playbook for this repo: per phase, decisions, errors and fixes, generalized
   prompts, and a checklist."*
   - Sirve para: documentar lo aprendido en un formato reutilizable para el próximo RAG.
+
+---
+
+## 6. Diario de trabajo: el set v2, día por día
+
+Dos días de trabajo con sus prompts completos, no generalizados: aquí están los textos originales, en el orden en
+que se enviaron, y la versión en inglés trae su traducción. No se listan los comandos ni las respuestas de una línea
+("sí", una nota suelta). El detalle de cada experimento está en la sección 5 y en `docs/log.md`.
+
+### Miércoles 9/12 (según el plan): escritura del set v2
+
+**Fechas reales:** el plan (`docs/plan-eval-v2.md`) ponía esta parte el miércoles. El sorteo de los artículos se
+adelantó al martes 8/12; según git, la plantilla, las preguntas y sus ajustes se hicieron el jueves 10/12, de 07:42 a
+07:57. No hay commits del 9/12.
+
+#### Prompts, en orden
+
+1. Plantilla y chequeo anti-copia:
+
+```text
+Crea eval/questions-v2-draft.csv con las 27 filas nuevas de docs/eval-v2-sorteo.md:
+id, tipo, fuente(s) sorteada(s), pregunta (vacía). No escribas preguntas ni respuestas.
+Agrega también el chequeo del plan: avisar si alguna pregunta copia 4 o más palabras
+seguidas del artículo fuente. Commit en inglés, sin push.
+```
+
+2. Redacción de las 27 preguntas:
+
+```text
+Redacta las 27 preguntas de eval/questions-v2-draft.csv (filas 19–45) a partir de
+docs/eval-v2-sorteo.md y del texto de cada fuente. NO corras el RAG ni mires qué recupera.
+
+Reglas:
+1. Voz de estudiante o egresado peruano con un problema real, en lenguaje cotidiano
+   ("mi tesis", "me cobran", "mi diploma"). Nada de "según el art. X" ni de términos técnicos
+   de la norma si un estudiante no los usaría (ej.: "refrendar", "revalidación", "Dirgratu").
+2. Evita a propósito el vocabulario del artículo: usa sinónimos o describe la situación.
+3. cross_doc (19–27): cada parte de la pregunta debe necesitar una fuente distinta de la fila;
+   si se quita una fuente, la respuesta queda incompleta.
+4. derogated: pregunta por lo que decía la disposición como si siguiera vigente.
+5. validity: no menciones fechas ni la modificación.
+6. out_of_scope (41–44): preguntas creíbles del tema cuyo dato NO está en el corpus; respeta
+   el subtipo (a)–(e) del sorteo. Fila 45: el artículo vecino debe parecer responder, sin hacerlo.
+7. partial: la norma cubre solo una parte de lo que se pregunta.
+8. Corre eval.check_questions y reescribe cualquier pregunta con aviso de copia.
+
+Muéstramelas en una tabla: fila | tipo | pregunta | qué fuente responde cada parte.
+No escribas respuestas esperadas. Commit en inglés, sin push, solo después de mi OK.
+Anota en eval/README.md que las preguntas v2 las redactó un LLM con revisión humana.
+```
+
+3. Primera revisión:
+
+```text
+OK con cambios:
+- 34: agrega la Única DCT del RENATI como fuente alternativa (con /).
+- 36: acepta Ley arts. 13 y 22 como alternativas.
+- 33: se queda; anota en eval-v2-sorteo.md la limitación (el corpus no conserva el texto).
+- 24: deja una nota para la respuesta esperada: debe mencionar el choque UTP art. 31 vs Ley art. 100.
+- 35, 36 y 37 (validity): antes del commit, dime en una línea por fila qué modificación o
+  vigencia pone a prueba y qué respondería mal un sistema que use la versión antigua.
+  Si alguna no prueba vigencia, propón cómo reescribirla.
+Luego commit en inglés, sin push.
+```
+
+4. Segunda revisión (primera mitad del mensaje; la otra mitad abre el jueves):
+
+```text
+Aprobado: reescribe la 36 (fuente única Ley art. 13, elegida y no sorteada; anótalo en
+eval-v2-sorteo.md), intercambia los tipos de la 29 y la 35, y verifica que el art. 13.4
+del corpus diga que la licencia no caduca. Deja como pendiente opcional en el log comparar
+los arts. 5 y 8 con el RNGT de 2015. Commit en inglés, sin push.
+```
+
+#### Decisiones
+
+- **Plantilla con preguntas vacías** (`eval/questions-v2-draft.csv`: id, tipo, fuentes sorteadas, pregunta). Fija qué
+  artículos se preguntan antes de escribir; así nadie elige los que el sistema encuentra fácil.
+- **Chequeo anti-copia** (`eval/check_questions.py`): avisa si una pregunta repite 4 o más palabras seguidas de su
+  fuente. Solo avisa; falla únicamente si la fuente no existe en el corpus.
+- **Las preguntas las redactó un LLM, con revisión humana.** El plan pedía que las escribiera el autor del proyecto. Se
+  cambió porque el autor no domina las normas.
+  - Costo: el LLM vio los artículos al redactar y puede quedar un sesgo de vocabulario que el chequeo no detecta. Está
+    anotado en `eval/README.md`.
+  - Contrapeso: voz de estudiante, evitar a propósito el vocabulario de la norma y no mirar qué recupera el RAG.
+- **#34 acepta una fuente alternativa:** la Única Disposición Complementaria Transitoria del RENATI, vigente, regula el
+  mismo caso que el capítulo derogado.
+- **#33 se queda, con su límite anotado:** el corpus no conserva el texto de la disposición derogada. La fila mide si el
+  sistema dice que está derogada, no si explica lo que decía.
+
+#### Errores y cómo se resolvieron
+
+- **La #36 no probaba vigencia.** Con el art. 15 sorteado, la versión antigua de la ley daba la misma respuesta. Primero
+  se aprobaron los arts. 13 y 22 como alternativas; al preguntar qué respondería mal un sistema con la versión antigua,
+  se vio que no bastaba.
+  - Se reescribió sobre la licencia permanente, con una sola fuente: art. 13 de la Ley 30220 (numeral 13.4, modificado
+    por la Ley 32105). Quedó anotada como elegida, no sorteada.
+- **La #29 y la #35 tenían el tipo cambiado.** Los considerandos de la RCD 0003-2026 dicen que el cambio incorpora plazos
+  (#29), y no se confirmó que el art. 5 anterior dijera otra cosa (#35). La #29 pasó a `validity` y la #35 a `sunedu`;
+  los totales por tipo no cambian.
+- **No se pudo leer el reglamento de 2015** para confirmarlo, porque gob.pe bloquea la lectura automática. Quedó como
+  pendiente opcional en el log.
+
+#### Lecciones reutilizables
+
+- Sortear las fuentes antes de escribir las preguntas.
+- Para cada pregunta de vigencia, decir qué respondería mal la versión antigua; si nada, la pregunta no sirve.
+- Si quien escribe no domina el tema, que redacte un LLM desde la fuente y revise una persona, y dejarlo escrito.
+- Un chequeo de copia detecta frases repetidas, no el sesgo de vocabulario.
+- Anotar qué filas se eligieron a mano y cuáles salieron del sorteo.
+
+### Jueves 10/12: verificación, línea base y experimentos
+
+#### Prompts, en orden
+
+1. Respuestas esperadas, lote 1 (segunda mitad del mensaje anterior):
+
+```text
+Luego, lote 1 (filas 19–31): redacta la respuesta esperada de cada fila con el mismo método
+de las 18. Solo desde el texto de las normas, sin correr el RAG:
+- expected_answer breve, expected_sources (alternativas con /) y must_say.
+- En la 24, menciona el choque entre UTP art. 31 y Ley art. 100.
+- Si una pregunta no se puede responder bien con sus fuentes, márcala; no la fuerces.
+Muéstramelas fila por fila para revisarlas con show_source --eval N. Sin commit hasta mi OK.
+```
+
+2. Veredictos del lote 1:
+
+```text
+19 B: cambia la pregunta a "Saqué mi bachiller en la UTP en 2010..." (el art. 13 es del
+bachiller); el resto igual.
+20 B: cambia la última parte de la pregunta a "¿y quién tiene que firmar el diploma?" y
+quita "rige para todas las universidades" de la respuesta (en la Ley el gobierno del
+art. 62 es de las públicas; la UTP es privada). Fuentes: Ley 30220 art. 62 / UTP v13 art. 69.
+26: verifica que la respuesta no afirme que el art. 69 aplica a universidades privadas.
+21 A / 22 A / 23 A / 24 A / 25 A / 26 A / 27 A / 28 A / 29 A / 30 A / 31 A
+Corre de nuevo check_questions por las preguntas cambiadas. Commit en inglés, sin push.
+Luego sigue con el lote 2 (filas 32–45), mismo formato.
+```
+
+3. Veredictos del lote 2 y congelación:
+
+```text
+19: sí, cambia "mi título" por "mi grado"; 19 y 20 pasan a approved.
+32 A / 33 B: must_say solo "derogad" (el número de la RCD no es obligatorio) / 34 A /
+35 A / 36 A / 37 A / 38 A / 39 A (art. 47 queda obligatorio) / 40 A / 41 A / 42 A /
+43 A / 44 A / 45 A
+Commit del lote 2 en inglés.
+
+Luego congela el set: une las 45 filas en eval/questions.csv, borra o archiva el draft,
+corre check_questions y los tests, y haz el commit "freeze eval set v2 (45 questions)"
+ANTES de correr el sistema sobre las preguntas nuevas. Sin push; lo hago yo.
+```
+
+4. Reporte por segmento y piso de ruido:
+
+```text
+Sí:
+1. Agrega a eval.run la separación v1 (1–18) / v2-nuevas (19–45) / total. Solo el reporte;
+   tests y commit en inglés.
+2. Corrida base = corrida 1 del piso de ruido. Luego las corridas 2 y 3, idénticas
+   (misma config de exp-diversity + top-8, temp 0, seed 42). Todo en secuencia.
+3. Antes de la corrida 4, muéstrame el prompt reescrito de forma neutra (mismo significado,
+   otras palabras, sin reglas nuevas) y espera mi OK.
+4. Solo métricas automáticas, sin calificar a mano (eso es mañana). Reporta por corrida
+   y por segmento (v1 / v2 / total), y lista las filas que cambian de resultado
+   entre corridas idénticas: eso es el ruido.
+Commit de los resultados sin calificar, en inglés, sin push.
+```
+
+5. Corrida con el prompt neutro:
+
+```text
+Aprobado el prompt neutro tal cual. Va en archivo aparte con la opción apagada por defecto.
+Lánzala como corrida 4 apenas terminen la 1, 2 y 3, en secuencia. Commit en inglés, sin push.
+Al final: métricas por corrida y por segmento, filas que cambian entre 1-2-3 (ruido)
+y filas que cambian en la 4 respecto de las tres (sensibilidad al prompt).
+```
+
+6. Diagnóstico por tipo y por fuente faltante:
+
+```text
+Bien. Dos cosas, sin correr nada nuevo:
+1. Agrega al reporte de la corrida 1 la tabla por tipo (ley, sunedu, utp, cross_doc,
+   derogated, validity, out_of_scope, partial), v1 vs v2-nuevas, para separar sobreajuste
+   de dificultad.
+2. Para las 10 filas que fallan por búsqueda: ¿en qué posición aparece la fuente que falta
+   si traes top-20? (¿está cerca o ni siquiera aparece?). Solo diagnóstico, fuera del repo.
+Anota en docs/log.md: regla de decisión (≥3 filas), y la #21 como falso negativo conocido
+de must_say. Commit en inglés, sin push.
+```
+
+7. Calificación de la base. Primero, una imagen con las notas corregidas y este texto: "corrige en mi excel esto
+   porfdavor." Después de revisar las dudas:
+
+```text
+Sí: 1 y 3 a ⚠️ (consistencia con exp-topk8). Commit del Excel calificado y entrada en
+docs/log.md con la línea base v2: v1 16/2/0, v2-nuevas 16/7/4, total 32/9/4. Anota la
+lección de calificación: "no cubren" cuando el dato sí está = fallo (negativa falsa), y
+respuestas idénticas = misma nota. Commit en inglés, sin push.
+```
+
+8. exp-cap:
+
+```text
+Experimento exp-cap: tope por documento. Paso 1, solo recuperación (sin LLM), fuera del repo:
+- Compara tope 4 (actual), 6 y sin tope, todos con top-8 y reranker.
+- Para las 45 filas: recall de fuentes por fila, qué filas ganan y cuáles pierden fuentes.
+- Atención a #1 y #15 (por ellas se adoptó el tope) y a #30, #33, #40.
+Paso 2, con mi OK: corrida completa de la mejor variante solo si su ganancia neta de
+fuentes es positiva. Luego califico a mano solo las filas que cambien.
+Regla: se adopta solo con ganancia neta ≥3 filas confirmada a mano.
+```
+
+9. Cierre de exp-cap y exp-extra:
+
+```text
+Sí: cierra exp-cap como no adoptado en docs/log.md, con la corrección del piso de ruido
+(la búsqueda varía levemente entre procesos: #22 y #38). Commit en inglés.
+
+Luego exp-extra: top-8 actual + hasta 2 fragmentos extra que aporta el tope 6 (máx. 10),
+detrás de un flag apagado por defecto.
+- Antes de correr, verifica num_ctx de Ollama y que el prompt más largo de las 45 entre
+  completo, sin truncar. Reporta el máximo de tokens.
+- Corrida completa de las 45. Lista las filas cuyo texto o controles cambian vs base-v2-run1
+  y arma el xlsx con solo esas filas para que las califique.
+- Anota en el log el riesgo de sobreajuste (la idea salió de mirar estas 45 filas).
+Commit en inglés, sin push.
+```
+
+10. Cierre de exp-extra y propuesta de la regla de nombres:
+
+```text
+Corregí la calificación por consistencia con la base: #1, #3, #19, #29 y #34 quedan en ⚠️
+(mismo defecto que en base-v2). [Califiqué #25 y #26.]
+Calcula la ganancia neta. Si es +2: cierra exp-extra como "no adoptado, prometedor": su única
+pérdida es #17, que depende de la mejora 2 (detección por código del "no cubren").
+Log y commit en inglés, sin push.
+
+Luego, propuesta sin implementar de la mejora 2: detectar por código cuando la pregunta pide
+"¿qué/cuáles X?" y la respuesta no menciona ninguna X concreta del contexto.
+Cómo la probarías sin sobreajustar a la #17 (¿qué otras filas del set la activarían?).
+```
+
+11. Preguntas para la regla de nombres:
+
+```text
+Sí, redacta las 16 como borrador, con las mismas reglas del set v2:
+- Voz de estudiante, chequeo anti-copia, sin correr el RAG ni mirar qué recupera.
+- 8 negativas: verifica con búsqueda en el corpus que el dato NO está.
+- 8 positivas: el nombre está en el corpus; indica fuente y los nombres esperados.
+- Solo preguntas de una parte (como acordamos para empezar).
+- Archivo aparte: eval/questions-names.csv (no toca el set v2 congelado).
+- División dev/test con semilla fija: 4+4 y 4+4, balanceada. Anótala en el archivo.
+Muéstramelas en tabla para revisarlas. Sin commit hasta mi OK.
+Criterio de adopción de la regla: el tuyo (ninguna correcta borrada, ≥3 de 4 negativas test
+en "no cubren", y en las 45 solo cambia #17).
+```
+
+12. Revisión de esas preguntas e implementación:
+
+```text
+101 A / 102 B: verifica que ninguna universidad privada nombrada en el corpus (ej. 5.ª DCF)
+figure como asociativa o sin fines de lucro; si alguna lo es, reescribe la 102 o reemplázala
+por otra negativa del mismo split / 103 A / 104 A / 105 A / 106 A / 107 A / 108 A /
+109 A / 110 A con must_say de 3 nombres cualesquiera de los 12 (no los 12) / 111 A /
+112 A / 113 A / 114 A / 115 A / 116 A.
+Ajuste aprobado: no contar nombres que ya vienen en la pregunta.
+Commit del archivo congelado. Luego implementa la regla detrás de un flag (apagado),
+con tests, y ajústala SOLO con las 8 dev. No corras las test. Reporta resultados dev y el
+control de regresión en las 45 (solo debe cambiar #17). Commits en inglés, sin push.
+```
+
+13. Corrida única de las `test` y corrida completa:
+
+```text
+Sí: corre una sola vez las 8 test con --names-guard. Después no se toca la regla.
+Reporta contra el criterio: ninguna correcta borrada y ≥3 de 4 negativas en "no cubren".
+Anota en el log: resultado test, que el test no era ciego para quien escribió las preguntas,
+y como pendiente el caso "respuesta correcta descriptiva sin nombres" (límite 1).
+
+Si cumple: corrida completa de las 45 con exp-extra + --names-guard. Lista las filas que
+cambian vs base-v2-run1 y arma el xlsx solo con esas filas para calificar.
+Si no cumple: no adoptes; cualquier ampliación del patrón necesitará preguntas test nuevas.
+Commits en inglés, sin push.
+```
+
+14. Adopción:
+
+```text
+Confirmo las 22 notas sugeridas; pásalas a verdict y cierra la calificación.
+Decisión: se adoptan exp-extra y --names-guard como nuevos valores por defecto, porque
+cumplen la regla de decisión fijada de antemano (+3 netas, 0 pérdidas).
+En docs/log.md: resultado 35/8/2, la advertencia de sobreajuste (ambas ideas salieron de
+estas 45 filas; ganancia justo en el mínimo) y la confirmación pendiente: 12–15 preguntas
+nuevas, incluido el caso "respuesta correcta descriptiva sin nombres" y las formas de
+pedir nombres que no detecta (#106, #110).
+Actualiza el playbook (en/es). Corre la suite completa. Commits en inglés, sin push.
+```
+
+15. Set ciego, primer pedido. La sesión que había ajustado la regla no lo ejecutó, porque ya conocía sus puntos débiles,
+    y propuso hacerlo en una carpeta aislada:
+
+```text
+Tarea aislada. Lee SOLO data/ (el corpus de chunks) y show_source. NO leas eval/, docs/,
+prompts/, el código de answer/ ni el historial de git: no debes saber cómo funciona el
+sistema ni cómo se evalúa.
+
+Redacta 15 preguntas que haría un estudiante o egresado peruano sobre grados, títulos,
+tesis y universidades, en lenguaje cotidiano, sin copiar frases de las normas:
+- 5 que se responden con un solo artículo.
+- 3 que necesitan juntar 2 documentos distintos.
+- 4 cuyo dato NO está en el corpus (verifícalo buscando), de las cuales 2 piden nombres
+  ("¿qué/cuáles universidades…", "lista de…") y 2 piden otra cosa.
+- 3 donde la respuesta correcta es una descripción, aunque la pregunta pida "¿qué
+  universidades…?" (ej. un tipo de universidad, no nombres concretos).
+Usa formas variadas de preguntar. Entrega una tabla: pregunta | tipo | fuente(s) o "no está".
+Guárdala en un archivo nuevo eval/blind-draft.md. No hagas commit.
+```
+
+16. Set ciego, carpeta aislada. El encargo que leyó la otra sesión (`TAREA.md`) adapta el prompt anterior:
+
+```text
+Sí, crea D:\tmp\preguntas-ciegas\ con chunks.jsonl y TAREA.md. Anota en el log el límite
+(el encargo orienta hacia el caso "respuesta descriptiva").
+Cuando traigas el borrador: anti-copia, fuentes y verificación de los "no está"; señala
+errores sin reescribir.
+```
+
+17. Revisión del borrador:
+
+```text
+Terminó. Trae D:\tmp\preguntas-ciegas\blind-draft.md a eval/blind-draft.md y haz tu
+revisión (anti-copia, fuentes, "no está" verificados, descriptivas sin nombres concretos).
+Señala errores sin reescribir. Marca solapes con el set v2 (ej. duplicado del diploma = #43).
+Anota en el log los indicios que reportó el redactor: nombre de la carpeta, campos de
+chunks.jsonl y la skill eval-driven-rag en su entorno (no la abrió).
+```
+
+18. Reemplazos. Después de "Apruebo las tres. Pásame el mensaje exacto para la sesión aislada.", este fue el mensaje
+    para esa sesión (lo redactó el asistente):
+
+```text
+Necesito reemplazar dos preguntas de tu tabla: la cuarta (la del apellido mal escrito en Sunedu) y la novena (la de
+las universidades que se quedaron sin licencia).
+
+Redacta una pregunta nueva para cada una, del mismo tipo que la original:
+- Reemplazo de la cuarta: se responde con un solo artículo.
+- Reemplazo de la novena: pide nombres y el dato no está en chunks.jsonl (verifícalo buscando).
+
+Cada una debe tratar un tema distinto del de tus 15 preguntas. Valen las mismas reglas de TAREA.md: lenguaje
+cotidiano, sin copiar frases de las normas y leyendo solo chunks.jsonl.
+
+No cambies blind-draft.md. Guarda las dos filas en un archivo nuevo, blind-draft-2.md, con la misma tabla:
+pregunta | tipo | fuente(s) o "no está".
+```
+
+19. Armado del set ciego:
+
+```text
+Terminó. Trae blind-draft-2.md: las 2 reemplazan a la #4 y la #9. Haz tu revisión
+(anti-copia, fuente, "no está" verificado). Si pasan: arma el set ciego de 15
+(eval/questions-blind.csv), redacta las respuestas esperadas solo desde las normas (#14 con
+las dos respuestas aceptadas) y muéstramelas para A/B/C. Marca los solapes con el set v2.
+Sin commit hasta mi OK. No corras el sistema.
+```
+
+20. Veredictos, criterio y congelación:
+
+```text
+201 B: deja "el Estatuto puede preverlo desde la tercera" solo si está literalmente en el
+art. 102; si no, quítalo. / 202 A / 203 A / 204 A / 205 A / 206 A / 207 A / 208 A /
+209 A / 210 A / 211 A / 212 A / 213 A / 214 A / 215 A
+Criterio aprobado, escrito en el archivo y en el log ANTES de correr: es de confirmación
+(no empeorar), no de adopción.
+Congela el set con commit en inglés. No lo corras hoy: la corrida única es mañana.
+```
+
+#### Decisiones
+
+- **Respuestas esperadas solo desde las normas**, sin correr el RAG, verificadas con A/B/C en dos lotes (19–31 y 32–45).
+- **Set v2 congelado antes de que el sistema viera las filas nuevas** (`582c0da`). Desde ahí solo se corrigen errores
+  contra la norma; nunca se reescribe una fila porque el sistema falla.
+- **Reporte separado: `v1` (1–18), `v2-nuevas` (19–45) y total.** El sistema se ajustó mirando `v1`. Controles
+  automáticos de la base: 15/18, 14/27 y 29/45.
+- **Piso de ruido antes de los experimentos.**
+  - Tres corridas idénticas: 0 de 45 filas cambian. Con el prompt neutro cambia el texto en 25 de 45, pero solo una fila
+    cambia de resultado.
+  - Significa que una diferencia de 1 fila puede ser solo redacción. Por eso la regla pide una ganancia neta de 3 filas o
+    más, confirmada a mano.
+- **Diagnosticar antes de proponer.** Faltaban 12 fuentes en 10 filas:
+  - tope: 3 las dejaba fuera el límite por documento;
+  - cerca: 4 estaban entre los puestos 9 y 20;
+  - lejos: 1 en el puesto 27 y 4 fuera de los 50 candidatos.
+  - La mezcla de tipos no explica la caída: con las tasas de `v1` por tipo se esperaban unas 22 de 27, y salieron 14.
+- **Base calificada a mano: 32/9/4** (✅/⚠️/❌). Es la referencia de los experimentos.
+- **exp-cap, descartado:** 45 de 59 fuentes con tope 4, con tope 6 y sin tope. Se descartó sin gastar una corrida con LLM.
+- **exp-extra, no adoptado pero prometedor:** 34/8/3, +2 netas. Agrega fragmentos sin quitar ninguno; su única pérdida es
+  la #17.
+- **Regla de nombres, con set propio:** 16 preguntas, 8 `dev` para ajustar y 8 `test` para una sola corrida, porque en
+  las 45 solo la #17 la activa. Dev 8/8 y test 8/8.
+- **Adopción conjunta: 35/8/2**, +3 netas y 0 pérdidas. Cumple la regla fijada de antemano.
+  - Advertencia: las dos ideas salieron de mirar estas 45 filas y la ganancia es justo la mínima. Falta confirmarla.
+- **Set ciego de 15 preguntas** (`eval/questions-blind.csv`), redactadas en una sesión aislada que solo tenía el corpus.
+  - El criterio se fijó antes de correr y es de confirmación (no empeorar), no de adopción: la regla de nombres se apaga
+    si borra una respuesta correcta; los fragmentos extra se quedan si no pierden más filas de las que ganan.
+  - Al cierre del día está congelado y sin correr.
+
+#### Errores y cómo se resolvieron
+
+- **Filas corregidas en la verificación:**
+  - #19: decía "me titulé", pero su artículo trata del bachiller; se cambió la pregunta;
+  - #20: la última parte pasó a preguntar quién firma el diploma, y se quitó de la respuesta que el artículo rige para
+    todas las universidades;
+  - #33: `must_say` exigía el número de la resolución, que no es obligatorio; quedó solo `derogad`.
+- **Negativas falsas calificadas como ✅.** "Los documentos no cubren" suena prudente, pero es un fallo si el dato está en
+  el corpus. Se corrigió en una segunda pasada contra la respuesta esperada: ❌ si niega todo, ⚠️ si niega una parte.
+- **Notas distintas para respuestas idénticas.** La #1 y la #3 volvieron a ⚠️, como en la corrida anterior.
+- **Las correcciones de exp-extra no estaban en el Excel guardado.** Se aplicaron las notas dichas en el mensaje y se
+  preguntó por las dos filas vacías (#25 y #26) antes del commit.
+- **El piso de ruido no siempre es 0.** exp-cap mostró que la búsqueda varía un poco entre procesos (#22 y #38 cambiaron 1
+  de 8 fragmentos). Se corrigió en el log; la causa no se investigó.
+- **Dos preguntas ciegas repetían casi por completo filas del set v2** (#4 con #5, #9 con #17). La sesión aislada escribió
+  los reemplazos (204 y 209) sin recibir el motivo.
+- **La #14 del borrador ciego tenía dos respuestas defendibles.** Se aceptan las dos (fila 214), sin reescribirla.
+
+#### Límites que quedan abiertos
+
+- La regla de nombres no actuó en ninguna fila `test`: se probó que no estorba, no que ayude. Quien la ajustó también
+  escribió esas preguntas.
+- El set ciego no lo es del todo: el encargo orienta hacia respuestas descriptivas, las respuestas esperadas las escribió
+  la sesión que ajustó el sistema y 6 filas se parecen a otras ya usadas (se reportará con y sin ellas).
+
+#### Lecciones reutilizables
+
+- Congelar el set con un commit antes de la primera corrida.
+- Separar siempre las preguntas con las que se ajustó el sistema de las que nunca vio.
+- Medir el ruido y fijar la ganancia mínima antes del primer experimento.
+- Ubicar dónde se pierde cada fuente (tope, cerca, lejos) antes de elegir la mejora.
+- Probar primero solo la búsqueda: es barato y puede descartar la idea sin usar el LLM.
+- Contar fuentes además del recall medio, que puede subir sin recuperar ninguna más.
+- Agregar contexto al final es más seguro que reemplazar el que ya funciona.
+- Comprobar que el prompt más largo cabe en la ventana antes de agregar contexto.
+- Calificar contra la respuesta esperada, no por lo razonable que suena.
+- Dar la misma nota a respuestas idénticas, también entre corridas.
+- Abrir el archivo calificado y contar las notas antes del commit.
+- Si una sola fila activa una regla, crear un set propio con `dev` y `test`.
+- Un test en el que la regla no actúa solo prueba que no estorba.
+- Una mejora que sale de mirar el set se confirma con preguntas nuevas.
+- Quien ajusta una regla no escribe las preguntas que la prueban.
+- Aislar a quien redacta con una carpeta aparte: una sesión nueva en el mismo repo todavía ve pistas.
+- Escribir el criterio de decisión antes de ver los resultados, y decir si es para adoptar o para confirmar.
 
 ---
 
