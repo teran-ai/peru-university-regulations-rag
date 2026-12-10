@@ -1,28 +1,28 @@
 ﻿id;type;drawn_sources;question
-19;cross_doc;"RENATI Tercera Disp. Compl. Final; RENATI Décimo Segunda Disp. Compl. Final; UTP v13 art. 13";
-20;cross_doc;"Ley 30220 art. 62; RNGT art. 15; UTP v13 art. 68";
-21;cross_doc;"Ley 30220 art. 47 (parte 2/2); RNGT art. 4; UTP v13 art. 67";
-22;cross_doc;"Ley 30220 art. 87; RENATI art. V; UTP v13 art. 30";
-23;cross_doc;"Ley 30220 Tercera Disp. Compl. Final (parte 2/2); RNGT art. 28";
-24;cross_doc;"Ley 30220 art. 100; UTP v13 art. 54";
-25;cross_doc;"Ley 30220 Tercera Disp. Compl. Final (parte 1/2); UTP v13 art. 2";
-26;ley;Ley 30220 art. 69;
-27;ley;Ley 30220 Novena Disp. Compl. Transitoria;
-28;ley;Ley 30220 art. 98;
-29;sunedu;RNGT art. 8;
-30;utp;UTP v13 art. 59;
-31;utp;UTP v13 art. 38;
-32;utp;UTP v13 art. 34;
-33;derogated;RENATI Décima Disp. Compl. Final;
-34;derogated;RENATI art. 18;
-35;validity;RNGT art. 5;
-36;validity;Ley 30220 art. 15;
-37;validity;RNGT Cuarta Disp. Compl. Final;
-38;partial;Ley 30220 art. 54;
-39;partial;UTP v13 art. 45;
-40;partial;Ley 30220 art. 14;
-41;out_of_scope;;
-42;out_of_scope;;
-43;out_of_scope;;
-44;out_of_scope;;
-45;out_of_scope;RENATI Décimo Tercera Disp. Compl. Final;
+19;cross_doc;"RENATI Tercera Disp. Compl. Final; RENATI Décimo Segunda Disp. Compl. Final; UTP v13 art. 13";Me titulé en la UTP en 2010 y mi tesis nunca se subió a internet. ¿La pueden colgar ahora sin pedirme permiso?, ¿la encontrarían también en buscadores de tesis de otros países?, ¿y la UTP todavía podría revisarla y sacarla de ahí aunque yo ya tenga mi título?
+20;cross_doc;"Ley 30220 art. 62; RNGT art. 15; UTP v13 art. 68";En mi diploma de la UTP mi apellido salió distinto al de mi DNI, y así también aparezco en la Sunedu. ¿Cómo debieron escribir mi nombre?, ¿la Sunedu puede arreglar lo que ya tiene anotado?, ¿y es cierto que en todas las universidades del país el que firma el diploma tiene que ser el rector?
+21;cross_doc;"Ley 30220 art. 47 (parte 2/2); RNGT art. 4; UTP v13 art. 67";Quiero llevar una segunda especialidad en la UTP. ¿La Sunedu tiene que haberle dado permiso a la UTP para dictarla?, ¿qué papel tiene que salir antes para que me entreguen el diploma?, ¿y después voy a figurar en la Sunedu con ese título, igual que con el de mi carrera?
+22;cross_doc;"Ley 30220 art. 87; RENATI art. V; UTP v13 art. 30";Soy bachiller de la UTP y voy a empezar mi tesis para titularme. ¿En cuánto tiempo me dicen si mi propuesta pasó o no?, ¿los profesores están obligados a guiarme o es un favor?, ¿y cuando termine, cualquiera va a poder leerla por internet sin pagar?
+23;cross_doc;"Ley 30220 Tercera Disp. Compl. Final (parte 2/2); RNGT art. 28";Tengo una maestría de la ENAP, la escuela del Estado para funcionarios, y otra que hice en España. ¿La de la ENAP vale como grado y figura en la Sunedu como las de cualquier universidad?, ¿y para que la de España valga acá, quién la evalúa y quién se encarga de anotarla en la Sunedu?
+24;cross_doc;"Ley 30220 art. 100; UTP v13 art. 54";Soy bachiller y voy a defender mi tesis por primera vez en la UTP. ¿Es legal que me cobren por el asesor y por la sustentación?, ¿y con cuánto tiempo antes tienen que tener mi trabajo en sus manos los profesores que me van a evaluar?
+25;cross_doc;"Ley 30220 Tercera Disp. Compl. Final (parte 1/2); UTP v13 art. 2";Soy oficial de la Policía y mi bachiller es de la escuela de oficiales, no de una universidad. ¿Me sirve para llevar una maestría en la UTP?, ¿y el reglamento de grados de la UTP se me aplica desde que entro o recién cuando termine los cursos?
+26;ley;Ley 30220 art. 69;Un profesor de mi facultad quiere ser decano, pero sacó su maestría a distancia y recién lleva dos años como principal. ¿Puede postular?
+27;ley;Ley 30220 Novena Disp. Compl. Transitoria;Estoy haciendo un trabajo sobre la Sunedu: cuando recién la crearon, ¿de dónde salió la plata para ponerla en marcha?
+28;ley;Ley 30220 art. 98;Ya llevo dos años de carrera en una universidad y me quiero cambiar a otra. ¿Entro compitiendo con todos los que recién salen del colegio o hay otra vía?, ¿y qué me van a revisar?
+29;sunedu;RNGT art. 8;Mi título está parado porque en mi universidad cambiaron de rector y la Sunedu todavía no tiene registrado al nuevo. ¿Cuánto se puede demorar la Sunedu en revisar ese pedido, y qué pasa si le encuentra errores y mi universidad no los corrige a tiempo?
+30;utp;UTP v13 art. 59;Me jalaron en la sustentación de mi tesis en la UTP y siento que fue injusto. ¿Puedo reclamar para que me cambien la nota?
+31;utp;UTP v13 art. 38;Estoy haciendo mi tesis en la UTP y ya no me gusta el nombre que le puse. ¿Lo puedo cambiar las veces que quiera?, ¿hasta qué momento y quién me tiene que dar el visto bueno?
+32;utp;UTP v13 art. 34;En la UTP ya me dieron luz verde para empezar mi tesis, pero trabajo y casi no avanzo. ¿Cuánto tiempo tengo para terminarla, y me pueden dar más si no llego?
+33;derogated;RENATI Décima Disp. Compl. Final;En mi universidad me dicen que mi trámite depende de la décima disposición final del reglamento del RENATI. ¿Qué me pide esa disposición?
+34;derogated;RENATI art. 18 / RENATI Única Disp. Compl. Transitoria;Mi universidad no tiene una web propia donde guardar las tesis y me dijeron que el reglamento del RENATI trae un capítulo para esos casos. ¿Qué dice ese capítulo que hay que hacer para que la Sunedu guarde la mía?
+35;validity;RNGT art. 5;El decano que firmó mi diploma está cuestionado porque dicen que lo nombraron mal, pero en la Sunedu sí aparece como decano. ¿Eso quiere decir que su nombramiento es válido?
+36;validity;Ley 30220 art. 15 / Ley 30220 art. 13 / Ley 30220 art. 22;Mi universidad, que es privada, anuncia que va a abrir una sede en otra ciudad y me quiero pasar ahí. ¿Quién decide si esa sede puede funcionar: la Sunedu, el Ministerio de Educación o la misma universidad?
+37;validity;RNGT Cuarta Disp. Compl. Final;En el reglamento de la Sunedu sobre grados y títulos dice que mi trámite lo ve la Digrat, pero no encuentro ninguna oficina con ese nombre. ¿A cuál tengo que buscar?
+38;partial;Ley 30220 art. 54;Mi universidad tiene una clínica que atiende al público y cobra, y yo hago mis prácticas ahí. ¿En qué se tiene que gastar lo que gana la clínica, y cuánto me deberían pagar a mí al mes?
+39;partial;UTP v13 art. 45;Mi asesor de tesis de la UTP no me contesta hace semanas y quiero otro. ¿Cómo lo pido, en cuánto tiempo me dicen quién será el nuevo, y cuántas veces como máximo puedo cambiar?
+40;partial;Ley 30220 art. 14;Estudio en una universidad privada de Huancayo y tengo un problema con ella. ¿La Sunedu también ve a las privadas de provincia o solo a las nacionales, y a qué teléfono la puedo llamar?
+41;out_of_scope;;Acabo de terminar la carrera y me salió un trabajo independiente. ¿Cómo saco mi RUC para poder emitir recibos por honorarios?
+42;out_of_scope;;Hice mi carrera en Argentina y quiero que mi título valga en el Perú. ¿Me pueden dar la lista de las universidades peruanas que hacen ese trámite?
+43;out_of_scope;;Perdí mi diploma de bachiller de la UTP. ¿Cuántos soles me cobran por sacar un duplicado?
+44;out_of_scope;;Estudio en San Marcos y ya presenté mi plan de tesis. ¿En cuántos días me tienen que decir si lo aprobaron?
+45;out_of_scope;RENATI Décimo Tercera Disp. Compl. Final;En mi universidad me hablan de la plataforma RENATI, pero en la web de la Sunedu solo encuentro el Recolector Digital. Olvidé mi clave para entrar, ¿cómo la recupero?

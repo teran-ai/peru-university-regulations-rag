@@ -136,3 +136,16 @@ En `partial`, la parte que falta se define al escribir la pregunta y se confirma
   está en el corpus. La pregunta tendrá que basarse en lo que sí dicen: qué norma la derogó y cuándo.
 - **`ley`:** el sorteo sale de toda la Ley 30220, no solo de grados y títulos. Por eso aparecen el Decano, la
   admisión y el financiamiento de la SUNEDU. Están dentro del corpus; el plan no descarta por tema.
+
+## Notas de la revisión de las preguntas (2026-12-10)
+
+- **Fila 33, limitación:** el corpus no conserva el texto original de la 10.ª Disp. Compl. Final del RENATI, solo la
+  nota de que fue derogada. Por eso la pregunta la nombra por su número y solo mide si el sistema dice que está
+  derogada y por qué norma; no puede medir si explica lo que decía.
+- **Fila 34, fuente alternativa:** se acepta también la Única Disp. Compl. Transitoria del RENATI, vigente, que regula
+  el mismo caso (la universidad sin repositorio debe solicitar el alojamiento en el Recolector Digital RENATI).
+- **Fila 36, fuentes alternativas:** se aceptan también los arts. 13 y 22 de la Ley 30220, que dan el licenciamiento a
+  la SUNEDU.
+- **Fila 24, para la respuesta esperada:** debe mencionar el choque entre el art. 31 de la UTP (exige el recibo de pago
+  de "Asesorías y Sustentación") y el art. 100 de la Ley 30220 (100.13: asesoramiento, elaboración y sustentación de
+  la tesis gratuitos para el bachiller, por una sola vez).
