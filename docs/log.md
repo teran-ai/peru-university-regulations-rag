@@ -184,3 +184,13 @@
 - **Fuentes que faltan (12 en 10 filas), puesto del reranker sin tope:** 3 dentro del top-8 (#30 5.º, #33 6.º, #40 5.º), 4 entre 9 y 20 (#27 9.º, #23 RNGT 28 11.º, #29 12.º, #38 13.º), 1 en el 27.º (#23 Ley 3.ª DCF) y 4 fuera de los 50 candidatos (#19, #22 ×2, #24).
 - **El tope de 4 por documento deja fuera #30, #33 y #40:** sus fuentes entrarían en el top-8 sin él. No se midió qué filas perdería quitarlo (se adoptó por #1 y #15).
 - **Top-20 con el tope actual:** recuperaría 7 de las 12 y completaría 6 de las 10 filas (#27, #29, #30, #33, #38, #40). Las 4 fuera de los 50 están entre el 56.º y el 170.º por embeddings: ahí falla el primer paso, no el reranker.
+
+## 2026-12-10 · Línea base v2 calificada a mano
+
+- **Resultado (✅/⚠️/❌), `base-v2-run1`:** v1 16/2/0, v2-nuevas 16/7/4, **total 32/9/4**. Es la referencia para los próximos experimentos; v1 queda igual que `exp-topk8` (mismas respuestas).
+- **⚠️:** #1, #3, #19, #22, #23, #24, #29, #34, #40. **❌:** #27, #30, #33, #38.
+- **Causa en v2-nuevas:** de las 11 filas sin ✅, 10 son las mismas a las que les falta una fuente en el top-8; la otra es #34 (tiene la fuente, pero no dice que el capítulo está derogado).
+- **Lección 1, negativa falsa:** "los documentos no cubren" cuando el dato sí está en el corpus es un fallo, aunque suene prudente: ❌ si niega toda la respuesta, ⚠️ si niega solo una parte. Pasa en 9 de las 11. En la primera pasada tenían ✅; se corrigieron en la segunda contra `expected_answer`.
+- **Lección 2, consistencia:** respuestas idénticas = misma nota. #1 y #3 vuelven a ⚠️, como en `exp-topk8`.
+- **Métrica frente a mano:** todo lo que pasa los controles automáticos es ✅. De las 16 filas que fallan, 3 son ✅ a mano: #6 (`must_say`), #28 y #42 (cobertura).
+- **Siguiente:** proponer el experimento del tope por documento (#30, #33, #40); no se lanza sin aprobación.
