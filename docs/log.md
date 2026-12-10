@@ -194,3 +194,12 @@
 - **Lección 2, consistencia:** respuestas idénticas = misma nota. #1 y #3 vuelven a ⚠️, como en `exp-topk8`.
 - **Métrica frente a mano:** todo lo que pasa los controles automáticos es ✅. De las 16 filas que fallan, 3 son ✅ a mano: #6 (`must_say`), #28 y #42 (cobertura).
 - **Siguiente:** proponer el experimento del tope por documento (#30, #33, #40); no se lanza sin aprobación.
+
+## 2026-12-10 · `exp-cap`: subir o quitar el tope por documento (no adoptado)
+
+- **Qué:** tope 4 (actual), tope 6 y sin tope, con top-8 y reranker. Solo recuperación, sin LLM y fuera del repo.
+- **Fuentes recuperadas:** 45/59 con las tres; v1 22 → 21 de 24, v2-nuevas 23 → 24 de 35. Ganancia neta 0.
+- **Ganan (igual con 6 y sin tope):** #30, #33, #40. **Pierden:** #1 (RENATI art. 21; UTP vuelve a ocupar 6 de 8 lugares), #19 (RENATI 12.ª DCF) y #25 (Ley 3.ª DCF; hoy ✅). #15 conserva su fuente.
+- **Ojo con el recall medio:** sube de 0,774 a 0,823 sin recuperar más fuentes, porque las filas que ganan tienen una sola fuente y las que pierden, varias.
+- **Decisión:** no se adopta ni se hace la corrida con LLM; `MAX_PER_DOC = 4` sigue igual.
+- **Corrección al piso de ruido:** la búsqueda varía levemente entre procesos. En 2 de 6 procesos completos, una fila cambió 1 de sus 8 fragmentos (#38 en uno, #22 en otro), sin cambiar fuentes recuperadas. El "0 de 45" vale para esas tres corridas, no siempre. Causa sin investigar.
