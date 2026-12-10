@@ -7,6 +7,7 @@
     python -m eval.run --rerank on --rewrite --label exp-rewrite --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --top-k 8 --label exp-topk8 --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --answer-rules 12,13 --label exp-rules --suggest-from 2026-12-08_exp-topk8
+    python -m eval.run --rerank on --extra-cap 6 --label exp-extra --suggest-from 2026-12-10_base-v2-run1 --only-changed
     python -m eval.run --rerank on --prompt neutral --label base-v2-run4-neutral   # noise floor: reworded prompt
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
@@ -31,8 +32,9 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from config import (ANSWER_RULES, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_PER_DOC, NEUTRAL_PROMPT_TEMPLATE,
-                    PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_VARIANTS, RERANK_CANDIDATES, ROOT, RRF_K, TOP_K)
+from config import (ANSWER_RULES, EXTRA_CAP, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_EXTRA_CHUNKS, MAX_PER_DOC,
+                    NEUTRAL_PROMPT_TEMPLATE, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_VARIANTS, RERANK_CANDIDATES, ROOT,
+                    RRF_K, TOP_K)
 from eval.compare import check
 from rag import answer as answer_mod
 from rag.answer import DISCLAIMER
@@ -63,9 +65,9 @@ def _checks(c) -> dict:
 
 
 def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None, rewrite: bool = False,
-        k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE) -> dict:
+        k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE, extra_cap: int | None = EXTRA_CAP) -> dict:
     a = answer_mod.answer(row["question"], rerank=rerank, k=k, max_per_doc=max_per_doc, rewrite_query=rewrite,
-                          rules=rules, template_path=template_path)
+                          rules=rules, template_path=template_path, extra_cap=extra_cap)
     cited = [c for c in a.retrieved if c["cited"]]
     c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
     return {
@@ -79,15 +81,17 @@ def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = N
 
 
 def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None,
-        rewrite: bool = False, k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE) -> list[dict]:
+        rewrite: bool = False, k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE,
+        extra_cap: int | None = EXTRA_CAP) -> list[dict]:
     chunks = load_chunks()
     answer_mod.warmup(rerank)
     records = []
     for row in rows:
-        first = ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path)
+        first = ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path, extra_cap)
         reps = []
         if first["checks"]["failed"]:
-            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path) for _ in range(repeats)]
+            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path, extra_cap)
+                    for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
                                               "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
@@ -166,6 +170,7 @@ def suggest_from(records: list[dict], base_stem: str) -> None:
             changes.append("answer text")
         r["vs_baseline"] = f"same as {base_stem}" if not changes else "changed: " + ", ".join(changes)
         r["suggested"] = verdict.get(r["id"]) if not changes else None
+        r["to_grade"] = not b or b["text"] != r["text"] or b["checks"]["failed"] != r["checks"]["failed"]
 
 
 # ---------------------------------------------------------------- xlsx
@@ -272,7 +277,10 @@ def _type_by_segment_rows(records: list[dict]) -> list[list]:
     return rows
 
 
-def write_xlsx(path, records: list[dict], meta: dict) -> None:
+def write_xlsx(path, records: list[dict], meta: dict, only_changed: bool = False) -> None:
+    """only_changed: the sheet "results" keeps only the rows whose answer or failed checks differ from the baseline
+    (see suggest_from); the sheet "summary" always covers the whole run."""
+    shown = [r for r in records if r["to_grade"]] if only_changed else records
     # "vs baseline"/"suggested" only for a run compared with a baseline; the variant columns only for a --rewrite run
     columns = [c for c in RESULT_COLUMNS
                if (c[0] not in ("vs baseline", "suggested") or any("suggested" in r for r in records))
@@ -281,7 +289,7 @@ def write_xlsx(path, records: list[dict], meta: dict) -> None:
     ws = wb.active
     ws.title = "results"
     ws.append([h for h, _, _ in columns])
-    for r in records:
+    for r in shown:
         ws.append([f(r) for _, _, f in columns])
     for i, (h, width, _) in enumerate(columns, start=1):
         col = get_column_letter(i)
@@ -295,7 +303,7 @@ def write_xlsx(path, records: list[dict], meta: dict) -> None:
     ws.auto_filter.ref = ws.dimensions
     verdict_col = get_column_letter([h for h, _, _ in columns].index("verdict") + 1)
     dv = DataValidation(type="list", formula1=f'"{VERDICTS}"', allow_blank=True)
-    dv.add(f"{verdict_col}2:{verdict_col}{len(records) + 1}")
+    dv.add(f"{verdict_col}2:{verdict_col}{len(shown) + 1}")
     ws.add_data_validation(dv)
 
     sm = wb.create_sheet("summary")
@@ -317,7 +325,7 @@ def write_xlsx(path, records: list[dict], meta: dict) -> None:
     sm.append(["manual verdict (from sheet results)", "count"])
     for cell in sm[sm.max_row]:
         cell.font, cell.fill = HEAD, MANUAL_FILL
-    rng = f"results!{verdict_col}2:{verdict_col}{len(records) + 1}"
+    rng = f"results!{verdict_col}2:{verdict_col}{len(shown) + 1}"
     for v in VERDICTS.split(","):
         sm.append([v, f'=COUNTIF({rng},"{v}")'])
     sm.append(["not graded", f'=COUNTBLANK({rng})'])
@@ -348,11 +356,17 @@ def main() -> None:
                    help="noise floor: 'neutral' = the base rules reworded, same meaning (prompts/answer_es_neutral.txt)")
     p.add_argument("--suggest-from", metavar="STEM", help="baseline run (e.g. 2026-12-07_baseline-rerank): copy its "
                    "manual verdict to the column 'suggested' for identical rows")
+    p.add_argument("--only-changed", action="store_true", help="with --suggest-from: the sheet 'results' has only the "
+                   "rows whose answer or failed checks changed")
+    p.add_argument("--extra-cap", type=int, metavar="N", default=EXTRA_CAP,
+                   help=f"experiment: add up to {MAX_EXTRA_CHUNKS} chunks that a cap of N per document would let in")
     args = p.parse_args()
     if args.recheck:
         return recheck(args.recheck)
     if not (args.rerank and args.label):
         p.error("--rerank and --label are required (or use --recheck)")
+    if args.only_changed and not args.suggest_from:
+        p.error("--only-changed needs --suggest-from")
 
     rows = load_rows()
     if args.ids:
@@ -366,6 +380,7 @@ def main() -> None:
             "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": args.top_k,
             "rerank_candidates": RERANK_CANDIDATES if (rerank or args.diversity) else "—", "questions": len(rows),
             "max_per_doc": args.diversity or "—",
+            "extra_cap": f"{args.extra_cap} (up to {MAX_EXTRA_CHUNKS} more chunks)" if args.extra_cap else "off",
             "rewrite": f"on ({REWRITE_VARIANTS} variants, RRF k={RRF_K})" if args.rewrite else "off",
             "answer_rules": ",".join(map(str, rules)) or "off",
             "prompt": PROMPTS[args.prompt].name, "repeats on failure": args.repeats}
@@ -375,7 +390,7 @@ def main() -> None:
 
     t0 = time.perf_counter()
     records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k, rules,
-                  PROMPTS[args.prompt])
+                  PROMPTS[args.prompt], args.extra_cap)
     if args.suggest_from:
         suggest_from(records, args.suggest_from)
     meta["wall time (s)"] = round(time.perf_counter() - t0, 1)
@@ -387,7 +402,7 @@ def main() -> None:
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     xlsx = RESULTS_DIR / f"{stem}.xlsx"
-    write_xlsx(xlsx, records, meta)
+    write_xlsx(xlsx, records, meta, args.only_changed)
     head, *body = _summary_rows(records)
     for row in body[:len(segments(records))]:
         print(f"{row[0]}: " + " · ".join(f"{h} {v}" for h, v in zip(head[1:], row[1:])))

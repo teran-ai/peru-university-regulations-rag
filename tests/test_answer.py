@@ -180,7 +180,7 @@ def test_disclaimer_is_appended_once():
 
 def test_answer_keeps_the_raw_llm_text_apart_from_what_the_code_adds(monkeypatch):
     raw = "Debe pedirla en 30 días hábiles (RNGT art. 11)."
-    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants, extra_cap: [dict(RNGT11)])
     monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: (raw, 100))
     a = answer_mod.answer("¿Plazo de inscripción?")
     assert a.raw == raw
@@ -206,7 +206,7 @@ def test_parse_variants_drops_repeats_and_a_copy_of_the_question():
 def test_answer_with_rewrite_searches_the_question_and_its_variants(monkeypatch):
     seen = {}
 
-    def fake_search(q, k, rerank, max_per_doc, variants):
+    def fake_search(q, k, rerank, max_per_doc, variants, extra_cap):
         seen.update(q=q, variants=variants)
         return [dict(RNGT11)]
     replies = iter([("Variante uno\nVariante dos\nVariante tres", 50), ("Plazo (RNGT art. 11).", 100)])
@@ -219,7 +219,7 @@ def test_answer_with_rewrite_searches_the_question_and_its_variants(monkeypatch)
 
 def test_answer_without_rewrite_does_not_call_the_llm_for_variants(monkeypatch):
     calls = []
-    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants, extra_cap: [dict(RNGT11)])
     monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: calls.append(prompt) or ("Plazo (RNGT art. 11).", 9))
     a = answer_mod.answer("¿Plazo?", rewrite_query=False)
     assert len(calls) == 1 and a.variants == []
@@ -260,7 +260,7 @@ def test_parse_rules(value, expected):
 
 def test_answer_passes_the_rules_to_the_prompt(monkeypatch):
     prompts = []
-    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants: [dict(RNGT11)])
+    monkeypatch.setattr(answer_mod.search_mod, "search", lambda q, k, rerank, max_per_doc, variants, extra_cap: [dict(RNGT11)])
     monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: prompts.append(prompt) or ("Plazo (RNGT art. 11).", 9))
     answer_mod.answer("¿Plazo?", rules=(13,))
     answer_mod.answer("¿Plazo?")

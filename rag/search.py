@@ -9,8 +9,8 @@ import os
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
-from config import (EMBEDDING_MODEL, MAX_PER_DOC, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL, RRF_K,
-                    TOP_K, embedding_device)
+from config import (EMBEDDING_MODEL, EXTRA_CAP, MAX_EXTRA_CHUNKS, MAX_PER_DOC, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL,
+                    RRF_K, TOP_K, embedding_device)
 from ingest.index import open_collection
 
 
@@ -70,6 +70,15 @@ def cap_per_document(hits: list[dict], k: int, max_per_doc: int | None) -> list[
     return kept + skipped[: k - len(kept)]
 
 
+def add_extra(hits: list[dict], k: int, max_per_doc: int | None, extra_cap: int,
+              max_extra: int = MAX_EXTRA_CHUNKS) -> list[dict]:
+    """The usual capped top-k, unchanged and first, then up to max_extra chunks that enter the top-k with the looser
+    cap extra_cap and were left out by max_per_doc (best first)."""
+    top = cap_per_document(hits, k, max_per_doc)
+    seen = {h["chunk_id"] for h in top}
+    return top + [h for h in cap_per_document(hits, k, extra_cap) if h["chunk_id"] not in seen][:max_extra]
+
+
 def rrf(lists: list[list[dict]], k: int = RRF_K) -> list[dict]:
     """Reciprocal rank fusion: each chunk scores sum(1 / (k + rank)) over the lists it appears in (rank from 1).
     Returns one hit per chunk, best first, with "score" = its RRF score; ties keep first-seen order."""
@@ -107,10 +116,14 @@ def _ranked(question: str, n: int, rerank: bool) -> list[dict]:
 
 
 def search(question: str, k: int = TOP_K, rerank: bool = True, max_per_doc: int | None = MAX_PER_DOC,
-           variants: list[str] | None = None) -> list[dict]:
+           variants: list[str] | None = None, extra_cap: int | None = EXTRA_CAP) -> list[dict]:
     """Top-k chunks: {chunk_id, text, score, **metadata}, best first. max_per_doc: see cap_per_document.
-    variants: rewritten questions searched as well, fused with the original by RRF (see fuse)."""
-    n = max(k, RERANK_CANDIDATES) if (rerank or max_per_doc or variants) else k
+    variants: rewritten questions searched as well, fused with the original by RRF (see fuse).
+    extra_cap: a few more chunks after the top-k (see add_extra); not combined with variants."""
+    if variants and extra_cap:
+        raise ValueError("extra_cap and variants are separate experiments: use one at a time")
+    n = max(k, RERANK_CANDIDATES) if (rerank or max_per_doc or variants or extra_cap) else k
     if variants:
         return fuse([_ranked(q, n, rerank) for q in [question, *variants]], k, max_per_doc)
-    return cap_per_document(_ranked(question, n, rerank), k, max_per_doc)
+    ranked = _ranked(question, n, rerank)
+    return add_extra(ranked, k, max_per_doc, extra_cap) if extra_cap else cap_per_document(ranked, k, max_per_doc)

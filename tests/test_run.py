@@ -39,3 +39,11 @@ def test_type_table_puts_v1_next_to_v2():
     head, *rows = _type_by_segment_rows([record(1), record(2, failed=True), record(19), record(20, "utp")])
     v1_ok, v2_ok = head.index("v1 all checks ok"), head.index("v2-nuevas all checks ok")
     assert [(r[0], r[1], r[v1_ok], r[6], r[v2_ok]) for r in rows] == [("ley", 2, 1, 1, 1), ("utp", 0, 0, 1, 1)]
+
+
+def test_xlsx_with_only_changed_rows_keeps_the_whole_run_in_the_summary(tmp_path):
+    records = [record(1) | {"to_grade": False}, record(19) | {"to_grade": True}]
+    write_xlsx(tmp_path / "r.xlsx", records, {"label": "x"}, only_changed=True)
+    wb = load_workbook(tmp_path / "r.xlsx")
+    assert [r[0] for r in wb["results"].iter_rows(min_row=2, values_only=True)] == [19]
+    assert ("total", 2) in [r[:2] for r in wb["summary"].iter_rows(values_only=True)]

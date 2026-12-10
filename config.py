@@ -28,6 +28,10 @@ TOP_K = 8   # 5 until exp-topk8 (docs/log.md, 2026-12-08)
 # At most this many chunks of one document in the top-k, so that a question about the law is not answered only
 # from the UTP rules. None or 0 = off. Adopted after exp-diversity (docs/log.md, 2026-12-08).
 MAX_PER_DOC = 4
+# Experiment (None = off): after the top-k, add up to MAX_EXTRA_CHUNKS chunks that a looser cap of EXTRA_CAP per
+# document would have let in. The top-k itself does not change. See docs/log.md, exp-extra.
+EXTRA_CAP: int | None = None
+MAX_EXTRA_CHUNKS = 2
 # Experiment (off by default): the LLM rewrites the question into REWRITE_VARIANTS variants in regulatory
 # vocabulary; each query is searched (rerank + cap), the lists are fused with RRF (k=RRF_K) and the cap is applied
 # again to the fused list. See docs/log.md, exp-rewrite.

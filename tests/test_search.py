@@ -1,4 +1,6 @@
-from rag.search import cap_per_document, fuse, rrf
+import pytest
+
+from rag.search import add_extra, cap_per_document, fuse, rrf, search
 
 
 def hits(*files):
@@ -39,6 +41,29 @@ def test_too_few_other_candidates_fill_with_the_skipped_ones():
 
 def test_fewer_hits_than_k():
     assert ids(cap_per_document(hits("u", "r"), 5, 1)) == ["u1", "r2"]
+
+
+# ---------------------------------------------------------------- exp-extra: a looser cap adds chunks after the top-k
+
+def test_extra_keeps_the_capped_top_k_first_and_appends_what_the_looser_cap_lets_in():
+    h = hits("u", "u", "u", "u", "u", "u", "u", "r", "r", "r", "r")
+    assert ids(cap_per_document(h, 8, 4)) == ["u1", "u2", "u3", "u4", "r8", "r9", "r10", "r11"]
+    assert ids(add_extra(h, 8, 4, 6)) == ["u1", "u2", "u3", "u4", "r8", "r9", "r10", "r11", "u5", "u6"]
+
+
+def test_extra_adds_nothing_when_both_caps_agree():
+    h = hits("u", "r", "u", "r", "u", "r", "u", "r", "u")
+    assert ids(add_extra(h, 8, 4, 6)) == ids(cap_per_document(h, 8, 4))
+
+
+def test_extra_respects_its_maximum():
+    h = hits("u", "u", "u", "u", "u", "u", "u", "r", "r", "r", "r")
+    assert len(add_extra(h, 8, 4, 8, max_extra=1)) == 9
+
+
+def test_extra_is_not_combined_with_rewriting():
+    with pytest.raises(ValueError):
+        search("q", variants=["v"], extra_cap=6)
 
 
 # ---------------------------------------------------------------- multi-query: RRF fusion

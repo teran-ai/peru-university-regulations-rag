@@ -13,8 +13,8 @@ import time
 import urllib.error
 import urllib.request
 
-from config import (ANSWER_RULES, ANSWER_RULES_PROMPT, LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED, LLM_TEMPERATURE,
-                    LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT,
+from config import (ANSWER_RULES, ANSWER_RULES_PROMPT, EXTRA_CAP, LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED,
+                    LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT,
                     REWRITE_VARIANTS, TOP_K)
 from ingest.sources import ALL_DOCS
 from rag import search as search_mod
@@ -277,13 +277,15 @@ class Answer:
 
 
 def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int | None = MAX_PER_DOC,
-           rewrite_query: bool = QUERY_REWRITE, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE) -> Answer:
+           rewrite_query: bool = QUERY_REWRITE, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE,
+           extra_cap: int | None = EXTRA_CAP) -> Answer:
     t0 = time.perf_counter()
     variants = rewrite(question) if rewrite_query else []
     t_rewrite = time.perf_counter() - t0
 
     t0 = time.perf_counter()
-    chunks = search_mod.search(question, k=k, rerank=rerank, max_per_doc=max_per_doc, variants=variants)
+    chunks = search_mod.search(question, k=k, rerank=rerank, max_per_doc=max_per_doc, variants=variants,
+                               extra_cap=extra_cap)
     t_search = time.perf_counter() - t0
 
     t0 = time.perf_counter()
