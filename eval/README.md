@@ -96,3 +96,20 @@ de `v1`, da un aviso conocido y no se toca:
 ```bash
 .venv/Scripts/python -m eval.check_questions
 ```
+
+## Set de nombres (16 preguntas, congelado el 2026-12-10)
+
+`eval/questions-names.csv` prueba una sola cosa: la regla por código que responde "no cubren" cuando la pregunta
+pide nombres ("¿qué universidades…?") y la respuesta no da ninguno. No forma parte del set v2 ni suma a sus
+resultados.
+
+- **8 negativas (101–108):** el nombre no está en el corpus, comprobado con búsqueda de texto.
+- **8 positivas (109–116):** el nombre está en la Ley 30220; `expected_names` trae los nombres esperados.
+- **División:** `split` = `dev` (para ajustar la regla) o `test` (una sola corrida final), 4 + 4 en cada mitad,
+  sorteada con la semilla de `split_seed`.
+- **Origen:** las redactó un LLM (Claude) sin correr el RAG y las revisó una persona. Quien ajusta la regla ya leyó
+  las `test`, así que no son ciegas.
+- **#110:** `must_say` reparte los 12 nombres en 3 grupos intercalados y pide uno de cada grupo, porque el formato
+  no permite "3 cualesquiera de 12". Pasan 3 nombres seguidos de la lista; 3 del mismo grupo, no.
+- **Criterio de adopción de la regla:** ninguna respuesta correcta borrada, al menos 3 de las 4 negativas `test` en
+  "no cubren", y en las 45 filas del set v2 solo cambia la #17.
