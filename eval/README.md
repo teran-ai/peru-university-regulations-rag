@@ -75,3 +75,9 @@ Reglas del comparador (`eval/compare.py`):
   Así se distingue si un acierto lo logra el modelo o lo resuelve el código. Ejemplo: en la fila 11 la nota que
   agrega el código ya dice "derogado por el Artículo 6 de la RCD N° 174-2019…", así que la fila pasaría en (1)
   aunque el LLM no mencione la derogación; (2) mide si el modelo cumple la regla de decirlo.
+
+## Borrador del set v2
+
+`questions-v2-draft.csv` tiene las 27 filas nuevas sorteadas en `docs/eval-v2-sorteo.md`, en el mismo formato que
+`questions.csv` (BOM, `;`) y con cuatro columnas: `id`, `type`, `drawn_sources` y `question`. En una fuente dividida,
+`(parte 1/2)` indica qué parte salió en el sorteo. En la #45 la fuente es el artículo vecino, no una que responda.
