@@ -79,7 +79,8 @@ Reglas del comparador (`eval/compare.py`):
 ## Set v2 (45 preguntas, congelado el 2026-12-10)
 
 - **`v1`:** filas 1–18, sobre las que ya se ajustó el sistema. **`v2-nuevas`:** filas 19–45, que el sistema no había
-  visto al congelar el set. Los reportes deben separar los dos grupos (`eval.run` aún no lo hace).
+  visto al congelar el set. La hoja `summary` de `eval.run` separa `v1`,
+  `v2-nuevas` y total.
 - **Regla:** desde el commit `freeze eval set v2 (45 questions)` solo se corrigen errores de verificación contra la
   norma. Nunca se reescribe una pregunta, una respuesta o un término porque el sistema falla.
 - **Origen de las filas 19–45:** sorteo, ajustes y notas de revisión en `docs/eval-v2-sorteo.md`. El borrador

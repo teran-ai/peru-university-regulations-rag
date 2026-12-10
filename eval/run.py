@@ -9,7 +9,8 @@
     python -m eval.run --rerank on --answer-rules 12,13 --label exp-rules --suggest-from 2026-12-08_exp-topk8
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
-"results" and "summary", versioned). A question with a failed check is asked again in the SAME configuration
+"results" and "summary", versioned). The summary is split into v1 (rows 1–18, the ones the system was tuned on),
+v2-nuevas (rows 19–45) and total, then by type. A question with a failed check is asked again in the SAME configuration
 (--repeats times) to see whether the LLM varies. No verdict is computed: the xlsx has empty "verdict" and
 "comment" columns for the manual review.
 """
@@ -39,6 +40,7 @@ from scripts.show_source import EVAL_PATH, load_chunks
 RUNS_DIR = ROOT / "eval" / "runs"
 RESULTS_DIR = ROOT / "eval" / "results"
 VERDICTS = "✅,⚠️,❌"
+LAST_V1_ID = 18   # rows 1–18 were used to tune the system; the rest were frozen before it saw them (eval/README.md)
 
 
 def load_rows() -> list[dict]:
@@ -224,9 +226,16 @@ def _mean(xs: list) -> float | None:
     return sum(xs) / len(xs) if xs else None
 
 
+def segments(records: list[dict]) -> list[tuple[str, list[dict]]]:
+    """v1 / v2-nuevas / total; a segment without rows (e.g. with --ids) is left out."""
+    v1 = [r for r in records if int(r["id"]) <= LAST_V1_ID]
+    v2 = [r for r in records if int(r["id"]) > LAST_V1_ID]
+    return [(name, rs) for name, rs in (("v1 (1–18)", v1), ("v2-nuevas (19–45)", v2), ("total", records)) if rs]
+
+
 def _summary_rows(records: list[dict]) -> list[list]:
-    groups = [("all", records)] + [(t, [r for r in records if r["type"] == t])
-                                   for t in dict.fromkeys(r["type"] for r in records)]
+    groups = segments(records) + [(t, [r for r in records if r["type"] == t])
+                                  for t in dict.fromkeys(r["type"] for r in records)]
     rows = [["group", "n", "must_say ok (full)", "must_say ok (LLM)", "must_not_say ok (full)",
              "must_not_say ok (LLM)", "retrieval_recall (mean)", "citation_recall (mean)", "coverage ok",
              "all checks ok", "varied on repeat", "mean time (s)"]]
@@ -351,6 +360,9 @@ def main() -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     xlsx = RESULTS_DIR / f"{stem}.xlsx"
     write_xlsx(xlsx, records, meta)
+    head, *body = _summary_rows(records)
+    for row in body[:len(segments(records))]:
+        print(f"{row[0]}: " + " · ".join(f"{h} {v}" for h, v in zip(head[1:], row[1:])))
     print(f"→ {jsonl}\n→ {xlsx}")
 
 
