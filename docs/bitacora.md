@@ -13,8 +13,8 @@ lo de abajo se hizo el jueves 10/12, de 07:42 a 07:57. No hay commits del 9/12.
   `eval/check_questions.py`, que avisa si una pregunta copia 4 o más palabras seguidas de su fuente (`701d780`).
 - **Redacción:** las 27 preguntas las escribió un LLM desde las normas, con voz de estudiante y evitando el vocabulario
   del artículo; las revisó una persona (`b4d3464`). Chequeo de copia: 0 avisos.
-- **Cambio de plan:** las iba a escribir el autor del proyecto, pero no domina las normas. El costo es un posible sesgo de
-  vocabulario, anotado en `eval/README.md`.
+- **Cambio de plan:** las iba a escribir el autor del proyecto, pero no es especialista en derecho universitario. El
+  costo es un posible sesgo de vocabulario, anotado en `eval/README.md`.
 - **Ajustes de la revisión** (`e0ac675`; detalle en [`eval-v2-sorteo.md`](eval-v2-sorteo.md)):
   - #36: no probaba vigencia. Se aprobaron fuentes alternativas, pero enseguida se reescribió sobre la licencia
     permanente, con una sola fuente: Ley 30220 art. 13 (numeral 13.4, modificado por la Ley 32105);

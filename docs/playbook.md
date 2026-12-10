@@ -503,7 +503,7 @@ arts. 5 and 8 with the 2015 RNGT. Commit in English, no push.
 - **Anti-copy check** (`eval/check_questions.py`): it warns when a question repeats 4 or more consecutive words of its
   source. It only warns; it fails only if the source is not in the corpus.
 - **An LLM wrote the questions, with human review.** The plan asked the project's author to write them. It changed
-  because the author does not master the regulations.
+  because the author is not a specialist in university law.
   - Cost: the LLM saw the articles while writing, so some vocabulary bias may remain that the check does not detect. It
     is noted in `eval/README.md`.
   - Counterweight: a student's voice, avoiding the regulation's vocabulary on purpose, and not looking at what the RAG

@@ -543,7 +543,7 @@ los arts. 5 y 8 con el RNGT de 2015. Commit en inglés, sin push.
 - **Chequeo anti-copia** (`eval/check_questions.py`): avisa si una pregunta repite 4 o más palabras seguidas de su
   fuente. Solo avisa; falla únicamente si la fuente no existe en el corpus.
 - **Las preguntas las redactó un LLM, con revisión humana.** El plan pedía que las escribiera el autor del proyecto. Se
-  cambió porque el autor no domina las normas.
+  cambió porque el autor no es especialista en derecho universitario.
   - Costo: el LLM vio los artículos al redactar y puede quedar un sesgo de vocabulario que el chequeo no detecta. Está
     anotado en `eval/README.md`.
   - Contrapeso: voz de estudiante, evitar a propósito el vocabulario de la norma y no mirar qué recupera el RAG.
