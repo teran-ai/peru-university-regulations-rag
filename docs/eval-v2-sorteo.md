@@ -155,3 +155,8 @@ En `partial`, la parte que falta se define al escribir la pregunta y se confirma
 - **Fila 24, para la respuesta esperada:** debe mencionar el choque entre el art. 31 de la UTP (exige el recibo de pago
   de "Asesorías y Sustentación") y el art. 100 de la Ley 30220 (100.13: asesoramiento, elaboración y sustentación de
   la tesis gratuitos para el bachiller, por una sola vez).
+- **Fila 19, pregunta:** pasa de "Me titulé" a "Saqué mi bachiller", porque el art. 13 de la UTP está en el título del
+  bachiller.
+- **Fila 20, pregunta y fuentes:** la última parte pasa a "¿y quién tiene que firmar el diploma?". Se acepta también el
+  art. 69 de la UTP, que nombra a todos los que firman. No se afirma que el art. 62 de la Ley 30220 rija para todas las
+  universidades: en las privadas, el gobierno se sujeta a su Estatuto (art. 122).
