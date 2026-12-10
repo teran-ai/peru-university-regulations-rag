@@ -114,3 +114,28 @@ resultados.
 - **Criterio de adopción de la regla:** ninguna respuesta correcta borrada, al menos 3 de las 4 negativas `test` en
   "no cubren", y en las 45 filas del set v2 solo cambia la #17. Cumplido el 2026-12-10; la regla quedó activa por
   defecto (`--no-names-guard` la apaga). Las 8 `test` ya se usaron: ampliar la regla exige preguntas `test` nuevas.
+
+## Set ciego (15 preguntas, congelado el 2026-12-10)
+
+`eval/questions-blind.csv` (201–215) comprueba con preguntas nuevas los dos valores por defecto adoptados el
+2026-12-10: `EXTRA_CAP` (fragmentos extra) y `NAMES_GUARD` (regla de nombres). No forma parte del set v2.
+
+- **Origen:** las preguntas las redactó una sesión aislada que solo tenía el corpus (`eval/blind-draft.md`; la 204 y
+  la 209 vienen de `eval/blind-draft-2.md`). Las respuestas esperadas las escribió, desde las normas, la sesión que
+  ajustó el sistema, y las revisó una persona. El encargo orientaba hacia el caso "respuesta descriptiva".
+- **`group`:** 5 de un artículo, 3 de dos documentos, 4 "no está" y 3 descriptivas. **#214** acepta dos respuestas.
+- **`overlap`:** parecido con filas de otros sets. Alto o medio en 6: #202, #205, #207, #211, #213 y #215.
+
+### Criterio (fijado antes de correr)
+
+Es de **confirmación**: comprueba que los valores por defecto no empeoran. No sirve para adoptar nada nuevo.
+
+- **Corridas:** una sola de cada configuración, en secuencia: la anterior (`--extra-cap 0 --no-names-guard`) y la
+  actual. La actual guarda también el texto del modelo antes de la regla (`raw`), así que cada cambio se mide aparte.
+- **Nota a mano** (✅ / ⚠️ / ❌); respuestas idénticas llevan la misma nota. Una fila gana o pierde si su nota sube o
+  baja.
+- **Regla de nombres:** se apaga si borra una sola respuesta correcta (✅ antes de la regla).
+- **Fragmentos extra:** se quedan si no pierden más filas de las que ganan, comparando la configuración anterior con
+  la actual antes de la regla.
+- **Solapes:** se reporta el total y también el resultado sin las 6 filas de solape alto o medio.
+- Después de correr no se cambian ni las preguntas ni el criterio.

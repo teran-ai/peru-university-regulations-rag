@@ -273,3 +273,13 @@
 - **Error señalado, #14:** no es solo descriptiva. La UTP (arts. 7 y 15) ofrece el PET, otra modalidad de titulación para quienes ingresaron antes del 10/07/2014: hay un nombre concreto en el corpus.
 - **Solapes con el set v2:** fuertes, #9 = #17 (la fila de la que salió la regla) y #4 = #5 (también #20); de tema, #2 con #16, #5 con #19, #7 con #1, #11 con #43 y #13 con #42. Con el set de nombres: #15 con #102. No son evidencia independiente del todo.
 - **Pendiente:** decidir qué se hace con #9, #4 y #14 antes de escribir respuestas esperadas y congelar.
+
+## 2026-12-10 · Set ciego congelado (15 preguntas) y criterio de confirmación
+
+- **Set:** `eval/questions-blind.csv` (201–215), aprobado fila por fila y sin correr. #4 y #9 del borrador se reemplazaron por solaparse casi del todo con #5 y #17: ahora son la 204 (reserva de matrícula) y la 209 (convenios con México).
+- **Criterio, fijado antes de correr:** es de confirmación (no empeorar), no de adopción. Detalle en `eval/README.md`.
+  - Regla de nombres: se apaga si borra una sola respuesta correcta.
+  - Fragmentos extra: se quedan si no pierden más filas de las que ganan.
+  - Se reporta el total y el resultado sin las 6 filas de solape alto o medio (#202, #205, #207, #211, #213, #215).
+- **Límite:** las preguntas son de una sesión aislada, pero las respuestas esperadas las escribió la sesión que ajustó el sistema, con revisión humana.
+- **Siguiente (2026-12-11):** una sola corrida de cada configuración, la anterior y la actual, en secuencia; luego, calificación a mano.
