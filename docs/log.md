@@ -257,3 +257,10 @@
 - **Advertencia de sobreajuste:** las dos ideas salieron de mirar estas 45 filas y la ganancia es justo el mínimo. La regla se cumple, pero no prueba que la mejora generalice.
 - **Confirmación pendiente:** 12–15 preguntas nuevas que incluyan (a) respuestas correctas que describen sin dar nombres, que la regla borraría, y (b) las formas de pedir nombres que no detecta (#106 "¿cuáles de sus…?", #110 "la lista de esas…").
 - **Ajustes al adoptar:** con `--rewrite` no se agregan extras (nunca se midió junto) y hay etiquetas de fragmento de la A a la Z, para que `--top-k` 9 o más no pierda los extras.
+
+## 2026-12-10 · Preguntas de confirmación: redacción aislada (en curso)
+
+- **Qué:** 15 preguntas nuevas para confirmar `EXTRA_CAP` y `NAMES_GUARD`: 5 de un artículo, 3 de dos documentos, 4 sin dato en el corpus (2 piden nombres) y 3 que piden "¿qué universidades…?" y se responden con una descripción.
+- **Aislamiento:** las redacta otra sesión en una carpeta fuera del repo, que solo tiene el corpus y el encargo. La sesión que ajustó la regla no las escribe, porque conoce sus puntos débiles; tampoco basta una sesión nueva en el repo, donde los commits, `CLAUDE.md`, la memoria y `config.py` dan pistas.
+- **Límite:** no es del todo ciega. El encargo orienta hacia el caso "respuesta descriptiva", a propósito, porque es el que falta probar; no dice cómo funciona la regla.
+- **Al recibir el borrador:** anti-copia, fuentes y comprobación de que los datos "no está" de verdad falten. Los errores se señalan; las preguntas no se reescriben en esta sesión.
