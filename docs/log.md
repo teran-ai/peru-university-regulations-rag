@@ -222,3 +222,12 @@
 - **#13 sigue ✅ a mano:** falla `must_say(raw)` porque el modelo ya no explica la vigencia, pero la nota que agrega el código la da.
 - **Calificación:** #1, #3, #19, #29 y #34 quedan en ⚠️ por tener el mismo defecto que en la base. Las 23 filas sin cambios conservan su nota.
 - **Para retomarlo:** con la #17 resuelta daría justo +3, pero sobre las mismas 45 filas de las que salió la idea. Haría falta confirmarlo con preguntas nuevas.
+
+## 2026-12-10 · Mejora 2: "no cubren" por código (`--names-guard`, apagada por defecto, falta el test)
+
+- **Qué:** si la pregunta pide nombres de instituciones ("¿qué universidades…?"), tiene una sola parte y la respuesta no da ninguno de los que están en los fragmentos, el código responde "Los documentos no cubren esta pregunta" (`rag/names_guard.py`). No cuentan los nombres que ya vienen en la pregunta.
+- **Set propio:** `eval/questions-names.csv`, 16 preguntas congeladas (`ff74695`), 8 `dev` y 8 `test`, porque en las 45 solo la #17 la ejercita.
+- **Dev (8):** 4/4 negativas en "no cubren" y 4/4 positivas intactas, sin ajustar nada tras la primera corrida. La regla solo actuó en la #102; en #104, #105 y #107 el modelo ya decía "no cubren" por sí solo.
+- **Regresión en las 45:** reaplicada sin LLM a 569 respuestas guardadas (12 corridas, con repeticiones), solo cambia la #17: todas sus respuestas malas pasan a "no cubren". En `base-v2` no cambia ninguna fila.
+- **Límites:** borraría una respuesta correcta que describe sin nombrar ("¿qué universidades revalidan?" → "las licenciadas que…"); no actúa en preguntas de varias partes.
+- **Siguiente:** una sola corrida de las 8 `test`, con aprobación. Se adopta si no borra ninguna correcta y al menos 3 de 4 negativas dicen "no cubren".
