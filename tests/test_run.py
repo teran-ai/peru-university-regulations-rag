@@ -1,7 +1,8 @@
 from openpyxl import load_workbook
+import pytest
 
 from eval.compare import Checks
-from eval.run import _checks, _summary_rows, _type_by_segment_rows, segments, write_xlsx
+from eval.run import _checks, _summary_rows, _type_by_segment_rows, load_rows, segments, write_xlsx
 
 
 def record(row_id, row_type="ley", failed=False):
@@ -47,3 +48,11 @@ def test_xlsx_with_only_changed_rows_keeps_the_whole_run_in_the_summary(tmp_path
     wb = load_workbook(tmp_path / "r.xlsx")
     assert [r[0] for r in wb["results"].iter_rows(min_row=2, values_only=True)] == [19]
     assert ("total", 2) in [r[:2] for r in wb["summary"].iter_rows(values_only=True)]
+
+
+def test_a_file_with_a_split_column_needs_the_split(tmp_path):
+    path = tmp_path / "q.csv"
+    path.write_text("id;verified;split\n1;approved;dev\n2;approved;test\n3;;dev\n", encoding="utf-8-sig")
+    assert [r["id"] for r in load_rows(path, "dev")] == ["1"]
+    with pytest.raises(ValueError):
+        load_rows(path)

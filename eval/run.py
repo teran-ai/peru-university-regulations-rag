@@ -8,6 +8,7 @@
     python -m eval.run --rerank on --top-k 8 --label exp-topk8 --suggest-from 2026-12-07_exp-diversity
     python -m eval.run --rerank on --answer-rules 12,13 --label exp-rules --suggest-from 2026-12-08_exp-topk8
     python -m eval.run --rerank on --extra-cap 6 --label exp-extra --suggest-from 2026-12-10_base-v2-run1 --only-changed
+    python -m eval.run --rerank on --questions eval/questions-names.csv --split dev --names-guard --label names-dev
     python -m eval.run --rerank on --prompt neutral --label base-v2-run4-neutral   # noise floor: reworded prompt
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
@@ -33,8 +34,8 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from config import (ANSWER_RULES, EXTRA_CAP, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_EXTRA_CHUNKS, MAX_PER_DOC,
-                    NEUTRAL_PROMPT_TEMPLATE, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_VARIANTS, RERANK_CANDIDATES, ROOT,
-                    RRF_K, TOP_K)
+                    NAMES_GUARD, NEUTRAL_PROMPT_TEMPLATE, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_VARIANTS,
+                    RERANK_CANDIDATES, ROOT, RRF_K, TOP_K)
 from eval.compare import check
 from rag import answer as answer_mod
 from rag.answer import DISCLAIMER
@@ -47,9 +48,14 @@ VERDICTS = "✅,⚠️,❌"
 LAST_V1_ID = 18   # rows 1–18 were used to tune the system; the rest were frozen before it saw them (eval/README.md)
 
 
-def load_rows() -> list[dict]:
-    with open(EVAL_PATH, encoding="utf-8-sig", newline="") as f:
-        return [r for r in csv.DictReader(f, delimiter=";") if r["verified"] == "approved"]
+def load_rows(path=EVAL_PATH, split: str | None = None) -> list[dict]:
+    """Approved rows. A file with a "split" column needs one, so that the test rows are never run by accident."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = [r for r in csv.DictReader(f, delimiter=";") if r["verified"] == "approved"]
+    has_split = any("split" in r for r in rows)
+    if has_split != bool(split):
+        raise ValueError(f"{path}: " + ("choose --split dev or test" if has_split else "it has no split column"))
+    return [r for r in rows if not split or r["split"] == split]
 
 
 def git_commit() -> str:
@@ -65,9 +71,11 @@ def _checks(c) -> dict:
 
 
 def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = None, rewrite: bool = False,
-        k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE, extra_cap: int | None = EXTRA_CAP) -> dict:
+        k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE, extra_cap: int | None = EXTRA_CAP,
+        names_guard: bool = NAMES_GUARD) -> dict:
     a = answer_mod.answer(row["question"], rerank=rerank, k=k, max_per_doc=max_per_doc, rewrite_query=rewrite,
-                          rules=rules, template_path=template_path, extra_cap=extra_cap)
+                          rules=rules, template_path=template_path, extra_cap=extra_cap,
+                          names_guard=names_guard)
     cited = [c for c in a.retrieved if c["cited"]]
     c = check(row, a.text, a.raw, a.retrieved, cited, a.coverage, chunks)
     return {
@@ -76,22 +84,23 @@ def ask(row: dict, rerank: bool, chunks: list[dict], max_per_doc: int | None = N
                        "citation": x["citation"], "cited": x["cited"]} for x in a.retrieved],
         "checks": _checks(c),
         "t_search": round(a.t_search, 2), "t_generate": round(a.t_generate, 2), "prompt_tokens": a.prompt_tokens,
+        **({"guarded": a.guarded} if names_guard else {}),
         **({"variants": a.variants, "t_rewrite": round(a.t_rewrite, 2)} if rewrite else {}),
     }
 
 
 def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = None,
         rewrite: bool = False, k: int = TOP_K, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE,
-        extra_cap: int | None = EXTRA_CAP) -> list[dict]:
+        extra_cap: int | None = EXTRA_CAP, names_guard: bool = NAMES_GUARD) -> list[dict]:
     chunks = load_chunks()
     answer_mod.warmup(rerank)
     records = []
     for row in rows:
-        first = ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path, extra_cap)
+        first = ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path, extra_cap, names_guard)
         reps = []
         if first["checks"]["failed"]:
-            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path, extra_cap)
-                    for _ in range(repeats)]
+            reps = [ask(row, rerank, chunks, max_per_doc, rewrite, k, rules, template_path, extra_cap,
+                        names_guard) for _ in range(repeats)]
         records.append({"id": row["id"], "type": row["type"], "question": row["question"], "row": row,
                         **first, "repeats": [{"same_text": r["text"] == first["text"],
                                               "failed": r["checks"]["failed"], "text": r["text"], "raw": r["raw"],
@@ -360,6 +369,10 @@ def main() -> None:
                    "rows whose answer or failed checks changed")
     p.add_argument("--extra-cap", type=int, metavar="N", default=EXTRA_CAP,
                    help=f"experiment: add up to {MAX_EXTRA_CHUNKS} chunks that a cap of N per document would let in")
+    p.add_argument("--names-guard", action="store_true", default=NAMES_GUARD,
+                   help="experiment: 'not covered' by code when names are asked and none is given (rag/names_guard.py)")
+    p.add_argument("--questions", type=pathlib.Path, default=EVAL_PATH, help="questions file")
+    p.add_argument("--split", choices=["dev", "test"], help="only these rows, for a file with a split column")
     args = p.parse_args()
     if args.recheck:
         return recheck(args.recheck)
@@ -368,7 +381,7 @@ def main() -> None:
     if args.only_changed and not args.suggest_from:
         p.error("--only-changed needs --suggest-from")
 
-    rows = load_rows()
+    rows = load_rows(args.questions, args.split)
     if args.ids:
         wanted = set(args.ids.split(","))
         rows = [r for r in rows if r["id"] in wanted]
@@ -383,6 +396,8 @@ def main() -> None:
             "extra_cap": f"{args.extra_cap} (up to {MAX_EXTRA_CHUNKS} more chunks)" if args.extra_cap else "off",
             "rewrite": f"on ({REWRITE_VARIANTS} variants, RRF k={RRF_K})" if args.rewrite else "off",
             "answer_rules": ",".join(map(str, rules)) or "off",
+            "names_guard": "on" if args.names_guard else "off",
+            "questions file": args.questions.name + (f" ({args.split})" if args.split else ""),
             "prompt": PROMPTS[args.prompt].name, "repeats on failure": args.repeats}
     if args.suggest_from:
         meta["suggested from"] = args.suggest_from + " (manual verdict copied only for identical rows)"
@@ -390,7 +405,7 @@ def main() -> None:
 
     t0 = time.perf_counter()
     records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k, rules,
-                  PROMPTS[args.prompt], args.extra_cap)
+                  PROMPTS[args.prompt], args.extra_cap, args.names_guard)
     if args.suggest_from:
         suggest_from(records, args.suggest_from)
     meta["wall time (s)"] = round(time.perf_counter() - t0, 1)

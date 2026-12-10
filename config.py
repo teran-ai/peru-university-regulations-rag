@@ -56,6 +56,9 @@ REWRITE_PROMPT = ROOT / "prompts" / "rewrite_es.txt"
 # for). E.g. (12, 13) or (13,). See docs/log.md, exp-rules.
 ANSWER_RULES: tuple[int, ...] = ()
 ANSWER_RULES_PROMPT = ROOT / "prompts" / "answer_rules_es.txt"
+# Experiment (off by default): when the question asks for names ("¿qué universidades…?") and the answer gives none of
+# the context, the code answers "not covered". See rag/names_guard.py and docs/log.md, names-guard.
+NAMES_GUARD = False
 
 # Chroma
 COLLECTION = "pe_regs"

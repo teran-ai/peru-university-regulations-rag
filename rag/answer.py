@@ -14,10 +14,11 @@ import urllib.error
 import urllib.request
 
 from config import (ANSWER_RULES, ANSWER_RULES_PROMPT, EXTRA_CAP, LLM_MODEL, LLM_NUM_CTX, MAX_PER_DOC, LLM_SEED,
-                    LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, OLLAMA_URL, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT,
+                    LLM_TEMPERATURE, LLM_THINK, LLM_TIMEOUT_S, NAMES_GUARD, OLLAMA_URL, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_PROMPT,
                     REWRITE_VARIANTS, TOP_K)
 from ingest.sources import ALL_DOCS
 from rag import search as search_mod
+from rag.names_guard import missing_names
 
 NOT_COVERED = "Los documentos no cubren esta pregunta."
 PARTIAL_MARK = "Los documentos no cubren:"
@@ -274,11 +275,12 @@ class Answer:
     prompt_tokens: int
     variants: list[str] = field(default_factory=list)   # rewritten queries (multi-query), empty when off
     t_rewrite: float = 0.0
+    guarded: bool = False     # names guard: the answer was replaced by NOT_COVERED (raw keeps the LLM text)
 
 
 def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int | None = MAX_PER_DOC,
            rewrite_query: bool = QUERY_REWRITE, rules=ANSWER_RULES, template_path=PROMPT_TEMPLATE,
-           extra_cap: int | None = EXTRA_CAP) -> Answer:
+           extra_cap: int | None = EXTRA_CAP, names_guard: bool = NAMES_GUARD) -> Answer:
     t0 = time.perf_counter()
     variants = rewrite(question) if rewrite_query else []
     t_rewrite = time.perf_counter() - t0
@@ -292,8 +294,11 @@ def answer(question: str, rerank: bool = True, k: int = TOP_K, max_per_doc: int 
     raw, tokens = call_llm(build_prompt(question, chunks, rules, template_path))
     t_generate = time.perf_counter() - t0
 
-    text, cited = finalize(raw, chunks)
+    guarded = names_guard and missing_names(question, raw, chunks)
+    shown = NOT_COVERED if guarded else raw
+    text, cited = finalize(shown, chunks)
     cited_ids = {c["chunk_id"] for c in cited}
     for label, c in zip(LABELS, chunks):
         c.update(label=label, citation=citation(c), cited=c["chunk_id"] in cited_ids)
-    return Answer(question, text, raw, coverage(raw), chunks, t_search, t_generate, tokens, variants, t_rewrite)
+    return Answer(question, text, raw, coverage(shown), chunks, t_search, t_generate, tokens, variants, t_rewrite,
+                  guarded)
