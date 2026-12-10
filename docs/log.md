@@ -249,3 +249,11 @@
 - **Notas sugeridas:** las 22 filas ya tienen nota para ese mismo texto (21 de `exp-extra`, #17 de la base), en la columna `suggested`. Si se confirman: 35/8/2, **ganancia neta +3** (#30, #33, #40) y ninguna pérdida.
 - **Cautela:** +3 es justo el mínimo de la regla, y las dos ideas salieron de mirar estas mismas filas.
 - **Siguiente:** confirmar las notas en `eval/results/2026-12-10_exp-extra-guard.xlsx` y decidir.
+
+## 2026-12-10 · Adoptados `EXTRA_CAP = 6` y `NAMES_GUARD = True` (35/8/2)
+
+- **Resultado (✅/⚠️/❌), 45 filas:** v1 16/2/0, v2-nuevas 19/6/2, **total 35/8/2** (base v2 32/9/4). Notas confirmadas a mano; el xlsx trae ahora las 45 filas calificadas y es la referencia para los próximos experimentos.
+- **Decisión:** los dos pasan a ser valores por defecto porque cumplen la regla fijada de antemano: +3 netas (#30, #33, #40) y 0 pérdidas. Se apagan con `eval.run --extra-cap 0 --no-names-guard`.
+- **Advertencia de sobreajuste:** las dos ideas salieron de mirar estas 45 filas y la ganancia es justo el mínimo. La regla se cumple, pero no prueba que la mejora generalice.
+- **Confirmación pendiente:** 12–15 preguntas nuevas que incluyan (a) respuestas correctas que describen sin dar nombres, que la regla borraría, y (b) las formas de pedir nombres que no detecta (#106 "¿cuáles de sus…?", #110 "la lista de esas…").
+- **Ajustes al adoptar:** con `--rewrite` no se agregan extras (nunca se midió junto) y hay etiquetas de fragmento de la A a la Z, para que `--top-k` 9 o más no pierda los extras.
