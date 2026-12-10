@@ -231,3 +231,12 @@
 - **Regresión en las 45:** reaplicada sin LLM a 569 respuestas guardadas (12 corridas, con repeticiones), solo cambia la #17: todas sus respuestas malas pasan a "no cubren". En `base-v2` no cambia ninguna fila.
 - **Límites:** borraría una respuesta correcta que describe sin nombrar ("¿qué universidades revalidan?" → "las licenciadas que…"); no actúa en preguntas de varias partes.
 - **Siguiente:** una sola corrida de las 8 `test`, con aprobación. Se adopta si no borra ninguna correcta y al menos 3 de 4 negativas dicen "no cubren".
+
+## 2026-12-10 · `--names-guard`: corrida única de las 8 `test`
+
+- **Criterio cumplido:** ninguna respuesta correcta borrada (4/4 positivas intactas) y 4/4 negativas en "no cubren" (se pedían ≥3).
+- **Qué no prueba:** la regla no actuó en ninguna de las 8; las cuatro negativas ya salían bien del modelo. El test muestra que no estorba, no que ayude. Las únicas preguntas donde ha actuado son #17 y #102 (`dev`).
+- **Test no ciego:** quien ajusta la regla (Claude) también escribió las 16 preguntas y conocía las `test`. La regla no se tocó después de verlas correr.
+- **Formas que no detecta:** #106 ("¿cuáles de sus escuelas…?") y #110 ("la lista de esas universidades"). Ampliar el patrón exige preguntas `test` nuevas.
+- **Pendiente:** el caso "respuesta correcta descriptiva, sin nombres" ("¿qué universidades revalidan?" → "las licenciadas que ofrezcan el servicio"): la regla la borraría y ninguna pregunta lo prueba.
+- **Siguiente:** corrida completa de las 45 con `--extra-cap 6 --names-guard`.
