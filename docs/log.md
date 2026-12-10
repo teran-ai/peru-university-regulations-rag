@@ -175,3 +175,12 @@
 - **#21 es un falso fallo de la métrica:** dice "autorice" y `must_say` pide `autoriza`. El set está congelado: no se toca, se califica a mano.
 - **Dónde falla v2-nuevas (13 filas):** en 10 falta alguna fuente en el top-8 (#19, #22, #23, #24, #27, #29, #30, #33, #38, #40); en 3 no es la búsqueda (#28 y #42 cobertura, #34 no dice que está derogado).
 - **Siguiente:** calificar a mano `eval/results/2026-12-10_base-v2-run1.xlsx`.
+
+## 2026-12-10 · Regla de decisión y diagnóstico de la búsqueda en v2-nuevas
+
+- **Regla de decisión:** un experimento cuenta como mejora solo si gana **≥3 filas** netas (ganadas − perdidas) en las 45, por encima del piso de ruido (0 filas entre corridas idénticas, 1 con el prompt neutro), y la calificación manual lo confirma. Con 1–2 filas no se adopta.
+- **Falso negativo conocido de `must_say`, #21:** con el prompt neutro responde "autorice" y el término es `autoriza`. El set está congelado: no se toca; si reaparece, no cuenta como fila perdida.
+- **Por tipo (corrida 1, hoja `summary`):** la mezcla de tipos no explica la caída. Con las tasas de v1 por tipo, v2-nuevas daría ~22/27 y da 14/27. No separa sobreajuste de dificultad: v1 tiene 1–2 filas en 7 de 8 tipos, y las preguntas v2 evitan a propósito el vocabulario de la norma.
+- **Fuentes que faltan (12 en 10 filas), puesto del reranker sin tope:** 3 dentro del top-8 (#30 5.º, #33 6.º, #40 5.º), 4 entre 9 y 20 (#27 9.º, #23 RNGT 28 11.º, #29 12.º, #38 13.º), 1 en el 27.º (#23 Ley 3.ª DCF) y 4 fuera de los 50 candidatos (#19, #22 ×2, #24).
+- **El tope de 4 por documento deja fuera #30, #33 y #40:** sus fuentes entrarían en el top-8 sin él. No se midió qué filas perdería quitarlo (se adoptó por #1 y #15).
+- **Top-20 con el tope actual:** recuperaría 7 de las 12 y completaría 6 de las 10 filas (#27, #29, #30, #33, #38, #40). Las 4 fuera de los 50 están entre el 56.º y el 170.º por embeddings: ahí falla el primer paso, no el reranker.
