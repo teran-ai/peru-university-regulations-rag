@@ -212,3 +212,13 @@
 - **Pasan a cumplir:** #30, #33, #40. **Dejan de cumplir:** #17 (lista causales de denegación en vez de decir "no cubren") y #13 (solo el texto del LLM: la nota del código sigue dando la vigencia). Los dos fallos se repiten 2 de 2 veces.
 - **Riesgo de sobreajuste:** la idea salió de mirar estas mismas 45 filas, así que ganar #30, #33 y #40 era lo esperado y no prueba que generalice. Si se adopta, hay que confirmarlo con preguntas nuevas.
 - **Siguiente:** calificar a mano las 22 filas con texto o controles distintos (`eval/results/2026-12-10_exp-extra.xlsx`). Se adopta solo con ganancia neta ≥3 filas.
+
+## 2026-12-10 · `exp-extra` calificado: no adoptado, prometedor
+
+- **Resultado (✅/⚠️/❌):** v1 15/2/1, v2-nuevas 19/6/2, **total 34/8/3** (base 32/9/4).
+- **Ganancia neta +2:** mejoran #30 ❌ → ✅, #33 ❌ → ✅ y #40 ⚠️ → ✅; empeora #17 ✅ → ❌. No llega a la regla de ≥3.
+- **Decisión:** no se adopta; `EXTRA_CAP = None` sigue igual y `--extra-cap 6` queda disponible.
+- **Única pérdida, #17:** lista causales de denegación en vez de decir "no cubren". Es el mismo fallo de `exp-rules` y de las corridas anteriores a top-8: depende de la mejora 2 (detectar por código el "no cubren"), no de la búsqueda.
+- **#13 sigue ✅ a mano:** falla `must_say(raw)` porque el modelo ya no explica la vigencia, pero la nota que agrega el código la da.
+- **Calificación:** #1, #3, #19, #29 y #34 quedan en ⚠️ por tener el mismo defecto que en la base. Las 23 filas sin cambios conservan su nota.
+- **Para retomarlo:** con la #17 resuelta daría justo +3, pero sobre las mismas 45 filas de las que salió la idea. Haría falta confirmarlo con preguntas nuevas.
