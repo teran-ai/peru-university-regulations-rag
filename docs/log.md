@@ -264,3 +264,12 @@
 - **Aislamiento:** las redacta otra sesión en una carpeta fuera del repo, que solo tiene el corpus y el encargo. La sesión que ajustó la regla no las escribe, porque conoce sus puntos débiles; tampoco basta una sesión nueva en el repo, donde los commits, `CLAUDE.md`, la memoria y `config.py` dan pistas.
 - **Límite:** no es del todo ciega. El encargo orienta hacia el caso "respuesta descriptiva", a propósito, porque es el que falta probar; no dice cómo funciona la regla.
 - **Al recibir el borrador:** anti-copia, fuentes y comprobación de que los datos "no está" de verdad falten. Los errores se señalan; las preguntas no se reescriben en esta sesión.
+
+## 2026-12-10 · Borrador ciego recibido y revisado (15 preguntas, sin correr)
+
+- **Entrega:** `eval/blind-draft.md`, traído sin cambios. Cumple el reparto pedido: 5 de un artículo, 3 de dos documentos, 4 "no está" y 3 descriptivas.
+- **Indicios que reportó quien redactó:** el nombre de la carpeta (`preguntas-ciegas`), los campos de `chunks.jsonl` (parecen de un sistema de búsqueda) y la skill `eval-driven-rag` en su entorno, que no abrió. Pudo suponer que es una evaluación de un RAG; no vio la regla ni la configuración.
+- **Controles:** 0 copias de 4 palabras o más contra todo el corpus; las 14 fuentes citadas existen y están vigentes; los 4 datos "no está" faltan de verdad.
+- **Error señalado, #14:** no es solo descriptiva. La UTP (arts. 7 y 15) ofrece el PET, otra modalidad de titulación para quienes ingresaron antes del 10/07/2014: hay un nombre concreto en el corpus.
+- **Solapes con el set v2:** fuertes, #9 = #17 (la fila de la que salió la regla) y #4 = #5 (también #20); de tema, #2 con #16, #5 con #19, #7 con #1, #11 con #43 y #13 con #42. Con el set de nombres: #15 con #102. No son evidencia independiente del todo.
+- **Pendiente:** decidir qué se hace con #9, #4 y #14 antes de escribir respuestas esperadas y congelar.
