@@ -76,22 +76,22 @@ Reglas del comparador (`eval/compare.py`):
   agrega el código ya dice "derogado por el Artículo 6 de la RCD N° 174-2019…", así que la fila pasaría en (1)
   aunque el LLM no mencione la derogación; (2) mide si el modelo cumple la regla de decirlo.
 
-## Borrador del set v2
+## Set v2 (45 preguntas, congelado el 2026-12-10)
 
-`questions-v2-draft.csv` tiene las 27 filas nuevas sorteadas en `docs/eval-v2-sorteo.md`, en el mismo formato que
-`questions.csv` (BOM, `;`) y con cuatro columnas: `id`, `type`, `drawn_sources` y `question`. En una fuente dividida,
-`(parte 1/2)` indica qué parte salió en el sorteo. En la #45 la fuente es el artículo vecino, no una que responda.
-En la #20 y la #34, la alternativa tras ` / ` no salió en el sorteo: se agregó al revisar las filas. Las fuentes de la #36 y la
-#37 se eligieron, no se sortearon.
+- **`v1`:** filas 1–18, sobre las que ya se ajustó el sistema. **`v2-nuevas`:** filas 19–45, que el sistema no había
+  visto al congelar el set. Los reportes deben separar los dos grupos (`eval.run` aún no lo hace).
+- **Regla:** desde el commit `freeze eval set v2 (45 questions)` solo se corrigen errores de verificación contra la
+  norma. Nunca se reescribe una pregunta, una respuesta o un término porque el sistema falla.
+- **Origen de las filas 19–45:** sorteo, ajustes y notas de revisión en `docs/eval-v2-sorteo.md`. El borrador
+  (`questions-v2-draft.csv`, con las fuentes sorteadas) se borró al congelar; queda en el historial de git.
+- **Autoría:** las preguntas v2 (19–45) y sus respuestas esperadas las redactó un LLM (Claude) a partir del texto de las
+  normas, sin correr el RAG ni mirar qué recupera, con revisión humana fila por fila. Es un cambio respecto de
+  `docs/plan-eval-v2.md`, que pedía que una persona escribiera las preguntas: el LLM vio los artículos al redactar, así
+  que puede quedar algún sesgo de vocabulario que el chequeo de copia no detecta.
 
-**Autoría:** las preguntas v2 (19–45) las redactó un LLM (Claude) a partir del texto de las fuentes sorteadas, sin
-correr el RAG ni mirar qué recupera, y pasan por revisión humana. Es un cambio respecto de `docs/plan-eval-v2.md`,
-que pedía que las escribiera una persona: el LLM vio los artículos al redactar, así que puede quedar algún sesgo de
-vocabulario que el chequeo de copia no detecta.
-
-Chequeo de copia de vocabulario (avisa si una pregunta repite 4 o más palabras seguidas de un artículo fuente):
+Chequeo de copia de vocabulario (avisa si una pregunta repite 4 o más palabras seguidas de un artículo fuente). La #4,
+de `v1`, da un aviso conocido y no se toca:
 
 ```bash
-.venv/Scripts/python -m eval.check_questions                      # el borrador
-.venv/Scripts/python -m eval.check_questions eval/questions.csv   # otro archivo
+.venv/Scripts/python -m eval.check_questions
 ```

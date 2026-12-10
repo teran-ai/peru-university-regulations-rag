@@ -162,3 +162,5 @@
 - **Qué:** 27 preguntas (19–45) en `eval/questions-v2-draft.csv`, redactadas por un LLM desde las normas y revisadas a mano; chequeo de copia (`eval.check_questions`) en 0 avisos.
 - **Cambios en la revisión:** la 36 se reescribió sobre la licencia permanente (Ley art. 13.4, elegida); la 29 pasa a `validity` y la 35 a `sunedu`. Detalle en `docs/eval-v2-sorteo.md`.
 - **Pendiente opcional:** comparar los arts. 5 y 8 del RNGT con el texto original de 2015 (RCD 009-2015-SUNEDU/CD), para confirmar que la 29 prueba vigencia y la 35 no. gob.pe bloquea la lectura automática: hay que bajarlo a mano.
+- **Set congelado:** 45 filas en `eval/questions.csv`, todas `approved` (18 de `v1` + 27 nuevas), antes de correr el sistema sobre las nuevas. El borrador se borró (queda en git). Desde aquí solo se corrigen errores de verificación.
+- **Siguiente:** corrida base y piso de ruido, en secuencia (`docs/plan-eval-v2.md`, sección 4).

@@ -31,18 +31,16 @@ def test_empty_question_has_no_copies():
     assert copied_runs("", SOURCE) == []
 
 
-def test_row_sources_reads_both_files_and_drops_the_part():
-    assert row_sources({"drawn_sources": "Ley 30220 art. 47 (parte 2/2); RNGT art. 4"}) == \
-        ["Ley 30220 art. 47", "RNGT art. 4"]
-    assert row_sources({"expected_sources": "Ley 30220 art. 43 / Ley 30220 art. 45"}) == \
-        ["Ley 30220 art. 43", "Ley 30220 art. 45"]
-    assert row_sources({"drawn_sources": ""}) == []
+def test_row_sources_includes_the_alternatives():
+    assert row_sources({"expected_sources": "Ley 30220 art. 43 / Ley 30220 art. 45; RNGT art. 4"}) == \
+        ["Ley 30220 art. 43", "Ley 30220 art. 45", "RNGT art. 4"]
+    assert row_sources({"expected_sources": ""}) == []
 
 
 def test_check_row_skips_the_heading_path_and_reports_missing_sources():
     chunks = [chunk("Ley 30220 > CAPÍTULO V ORGANIZACIÓN ACADÉMICA > Artículo 43\n" + SOURCE)]
     row = {"question": "¿Qué dice el capítulo V organización académica?",
-           "drawn_sources": "Ley 30220 art. 43; Ley 30220 art. 999"}
+           "expected_sources": "Ley 30220 art. 43; Ley 30220 art. 999"}
     assert check_row(row, chunks) == ([], ["Ley 30220 art. 999"])
     row["question"] = "¿La maestría tiene una qué?"
     assert check_row(row, chunks)[0] == [("Ley 30220 art. 43", "la maestria tiene una")]
