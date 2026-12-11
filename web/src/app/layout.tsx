@@ -45,8 +45,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-line bg-surface py-6 text-sm text-muted">
           <Container className="flex flex-col gap-2 sm:flex-row sm:justify-between">
             <p>
-              Hecho por <ExternalLink href={site.portfolioUrl}>{site.author}</ExternalLink> · código en{" "}
-              <ExternalLink href={site.repoUrl}>GitHub</ExternalLink>
+              Hecho por <ExternalLink href={site.portfolioUrl}>{site.author}</ExternalLink>
+              {site.repoPublic && (
+                <>
+                  {" "}
+                  · código en <ExternalLink href={site.repoUrl}>GitHub</ExternalLink>
+                </>
+              )}
             </p>
             <p>Información referencial basada en normas públicas; verifica el texto oficial vigente.</p>
           </Container>
