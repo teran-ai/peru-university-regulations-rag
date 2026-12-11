@@ -302,6 +302,7 @@ From here on, the frozen set v2 (45 questions):
 | `exp-cap` (cap of 6, or no cap; retrieval only, outside the repo) | — | — | — | **Rejected**, no answers generated. 45/59 sources in all cases: #30, #33 and #40 gain one; #1, #19 and #25 lose one |
 | `exp-extra` (top-8 + up to 2 chunks that a cap of 6 lets in) | 34 | 8 | 3 | Net +2: #30, #33, #40 better; #17 worse. Not adopted alone |
 | `exp-extra-guard` (exp-extra + names guard, **default since 2026-12-10**) | 35 | 8 | 2 | Net +3, no losses: the guard restores #17 |
+| `exp-enrich-v2` (LLM context per chunk, separate collection; modes embed, embed_rerank, embed_rerank_fit; retrieval only, off by default) | — | — | — | **Rejected** (criterion fixed before the last run: ≥ +2 sources in top-8 and #8 intact). Sources in top-8: off 45/59, embed 44, embed_rerank 43 (#8 breaks), embed_rerank_fit 43 (#8 intact; loses #1, #21, #22, gains #23, #27 as an extra) |
 
 - **Each baseline configuration wins one question:** without the reranker on #1, with the reranker on #15.
 - **The diversity cap was chosen on data.** N was simulated over the 50 reranked candidates:
@@ -342,6 +343,13 @@ From here on, the frozen set v2 (45 questions):
   - The reranker truncates at 512 tokens: a long prefix pushes the "Artículo N" header out of the window and
     breaks questions that name an article by number. Any prefix added to a chunk must be checked against the
     reranker's limit, or the reranker must read the original text.
+- **Lessons from exp-enrich-v2 (context only, in the repo behind `--enrich`):**
+  - a short context (median 53 tokens) still breaks #8: its chunk already has 563 tokens, so any prefix pushes
+    the end out of the reranker's window. Reading the context only when the pair fits fixes #8 but not the total;
+  - the context helps when it names what the question names (#23: "ENAP", from the 27th candidate to the 1st)
+    and hurts when it summarizes the article in other words (#21: Ley 30220 art. 47 leaves the 50 candidates);
+  - fix the adoption criterion before the last run, and measure retrieval alone first: four modes cost
+    ~15 min of LLM once and seconds per run, with no answers to grade.
 - **exp-topk8 result (`--top-k 8`, max 4 per document kept):**
   - automatic: all checks ok 15/18 (exp-diversity 16), retrieval recall 0.971 (22/24 sources, before 21/24);
     mean prompt_tokens 3,604 vs 2,517 (+43 %); median time 4.8 s vs 3.65 s;

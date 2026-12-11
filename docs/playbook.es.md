@@ -330,6 +330,7 @@ Desde aquí, el set v2 congelado (45 preguntas):
 | `exp-cap` (tope de 6, o sin tope; solo recuperación, fuera del repo) | — | — | — | **Rechazado**, sin generar respuestas. 45/59 fuentes en todos los casos: #30, #33 y #40 ganan una; #1, #19 y #25 pierden una |
 | `exp-extra` (top-8 + hasta 2 chunks que deja entrar un tope de 6) | 34 | 8 | 3 | +2 netas: mejoran #30, #33, #40; empeora #17. No se adoptó solo |
 | `exp-extra-guard` (exp-extra + regla de nombres, **por defecto desde 2026-12-10**) | 35 | 8 | 2 | +3 netas, sin pérdidas: la regla recupera la #17 |
+| `exp-enrich-v2` (contexto del LLM por chunk, colección aparte; modos embed, embed_rerank, embed_rerank_fit; solo recuperación, apagado por defecto) | — | — | — | **Rechazado** (criterio fijado antes de la última corrida: ≥ +2 fuentes en el top-8 y #8 intacta). Fuentes en el top-8: off 45/59, embed 44, embed_rerank 43 (se rompe #8), embed_rerank_fit 43 (#8 intacta; pierde #1, #21, #22, gana #23 y #27 como extra) |
 
 - **Cada configuración de la línea base gana una pregunta:** sin reranker en #1, con reranker en #15.
 - **El tope de diversidad se eligió con datos.** N se simuló sobre los 50 candidatos reordenados:
@@ -371,6 +372,13 @@ Desde aquí, el set v2 congelado (45 preguntas):
   - El reranker corta en 512 tokens: un prefijo largo empuja el encabezado "Artículo N" fuera de la ventana y rompe
     las preguntas que nombran un artículo por número. Todo prefijo que se agregue a un chunk debe revisarse contra
     el límite del reranker, o el reranker debe leer el texto original.
+- **Lecciones de exp-enrich-v2 (solo contexto, en el repo detrás de `--enrich`):**
+  - un contexto corto (mediana de 53 tokens) igual rompe #8: su chunk ya tiene 563 tokens, así que cualquier prefijo
+    saca el final de la ventana del reranker. Leer el contexto solo cuando el par cabe arregla #8, pero no el total;
+  - el contexto ayuda cuando nombra lo que nombra la pregunta (#23: "ENAP", del candidato 27 al 1.º) y estorba
+    cuando resume el artículo con otras palabras (#21: Ley 30220 art. 47 sale de los 50 candidatos);
+  - fijar el criterio de adopción antes de la última corrida, y medir primero solo la recuperación: cuatro modos
+    cuestan ~15 min de LLM una vez y segundos por corrida, sin respuestas que calificar.
 - **Resultado de exp-topk8 (`--top-k 8`, se mantiene el tope de 4 por documento):**
   - automático: todos los controles ok 15/18 (exp-diversity 16), recall de recuperación 0,971 (22/24 fuentes,
     antes 21/24); prompt_tokens medio 3.604 vs. 2.517 (+43 %); tiempo mediano 4,8 s vs. 3,65 s;

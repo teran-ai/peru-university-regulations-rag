@@ -293,3 +293,12 @@
 - **embed:** casi igual que off; pierde #21 (Ley 30220 art. 47 sale de los 50 candidatos).
 - **embed_rerank:** gana #23 (Tercera Disp. Compl. Final del 27.º al 1.º: el contexto nombra la ENAP) y #40 (del 9.º al 2.º); pierde #8 (RENATI art. 8 del 1.º al 10.º, como en v1; el chunk tiene 563 tokens y el prefijo saca el final de la ventana), #1 (RENATI art. 21) y #22 (UTP v13 art. 30).
 - **Estado:** sin generar respuestas; `ENRICH_V2 = "off"` por defecto.
+
+## 2026-12-11 · exp-enrich-v2: modo `embed_rerank_fit` y cierre (descartado)
+
+- **Criterio (fijado antes de correr):** se adopta solo si gana a `off` por ≥ 2 fuentes en el top-8 y no rompe #8.
+- **Qué:** como `embed_rerank`, pero el reranker lee `context + texto` solo si (pregunta + contexto + texto) cabe en 512 tokens de su tokenizer; si no, lee el original.
+- **Recuperación (45 preguntas, 59 fuentes):** top-8 off 45 · embed_rerank_fit 43; filas completas 28 · 27; posición media en las 42 fuentes comunes 2,0 · 2,0.
+- **#8:** intacta (RENATI art. 8 en el 1.º). Gana #23 (Tercera Disp. Compl. Final, del 27.º candidato al 1.º) y #27 (entra como extra). Pierde #1 (RENATI art. 21), #21 (Ley 30220 art. 47) y #22 (UTP v13 art. 30). Respecto a `embed_rerank`, pierde la mejora de #40.
+- **Decisión:** no cumple (−2). `ENRICH_V2 = "off"`; los cuatro modos quedan como opción apagada (`eval.run --enrich`), con `pe_regs_ctx_v2` y la caché de contextos sin versionar. Experimento cerrado; no se generaron respuestas.
+- **Comparador:** `scripts/compare_retrieval.py` compara corridas `--retrieval-only` (resumen y fuentes que cambian).
