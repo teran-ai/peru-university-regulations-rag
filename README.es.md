@@ -7,27 +7,13 @@ reglamentos de SUNEDU, el reglamento propio de una universidad). Responde en esp
 de su versión, avisa cuando una disposición está derogada y nunca presenta una regla de una sola universidad
 como si fuera general. Funciona 100 % en local con Ollama: no usa APIs externas.
 
-**Estado:** ingesta, índice y respuestas con citas por línea de comandos, medidas con un set congelado de 45
-preguntas verificadas (`eval/questions.csv`). Configuración actual, calificada a mano: 34 correctas, 8 parciales y
-3 incorrectas. Algunos valores se eligieron mirando estas mismas preguntas, así que con preguntas nuevas cabe
-esperar resultados algo peores. En un set ciego congelado de 15 preguntas nuevas, corrido una sola vez: 13 correctas,
-1 parcial y 1 incorrecta.
-Enriquecimiento contextual probado en 4 modos (solo recuperación, 45 preguntas): ninguno superó la línea base; apagado por defecto.
+**[Demo en vivo](https://rag-normativa-universitaria.vercel.app)** · [Cómo funciona](#cómo-funciona) ·
+[Evaluación](#evaluación) · [Instalación](#instalación) · [Uso](#uso) · [Sitio web](#sitio-web) · [Límites](#límites)
 
-## Demo en vivo
+[![Página de inicio del sitio de la demo](docs/img/web-home.png)](https://rag-normativa-universitaria.vercel.app)
 
-**<https://rag-normativa-universitaria.vercel.app>**
-
-Un sitio estático en [`web/`](web/) muestra las 45 preguntas de evaluación con la respuesta, las citas, los
-fragmentos recuperados y la calificación manual, además de la evaluación y todos los experimentos (adoptados y
-descartados). **Las respuestas están pregeneradas con este sistema corriendo en local**: el sitio no consulta ningún
-modelo ni tiene backend.
-
-- **Datos:** `.venv/Scripts/python -m scripts.export_demo` (necesita Ollama; un solo proceso, en secuencia) escribe
-  `web/data/*.json`; `--check` solo los valida. Solo se exporta `eval/questions.csv`, nunca los sets ciegos.
-- **Sitio:** Next.js con `output: 'export'`; `cd web && pnpm install && pnpm build` deja el sitio estático en
-  `web/out/`. Se despliega en Vercel con Root Directory = `web`.
-- **Por qué estático:** [`docs/adr/0001-static-demo-with-pregenerated-answers.md`](docs/adr/0001-static-demo-with-pregenerated-answers.md).
+**Resultados hasta ahora**, calificados a mano: 34 de 45 preguntas de desarrollo correctas y 13 de 15 en un set ciego
+corrido una sola vez. Detalle y salvedades en [Evaluación](#evaluación).
 
 ## Cómo funciona
 
@@ -43,8 +29,8 @@ pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-8 ◄───
      código: citas exactas + notas de los fragmentos citados + aviso fijo
 ```
 
-- **Fragmentos:** un artículo o disposición por fragmento, con metadatos de documento, artículo, fecha de
-  versión, si está vigente y una nota (por ejemplo, qué norma lo derogó).
+- **Fragmentos:** un artículo o disposición por fragmento (dividido por numeral si pasa de 600 tokens), con metadatos
+  de documento, artículo, fecha de versión, si está vigente y una nota (por ejemplo, qué norma lo derogó).
 - **Búsqueda:** 50 candidatos por embeddings, reordenados por el reranker; el top-8 lleva como máximo 4
   fragmentos de un mismo documento (`MAX_PER_DOC` en `config.py`), para que una pregunta sobre la ley no se
   responda solo con el reglamento de una universidad. Al final se agregan hasta 2 fragmentos más que el tope dejó
@@ -62,9 +48,10 @@ pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-8 ◄───
 $ .venv/Scripts/python ask.py "¿En cuánto tiempo debe la universidad pedir a SUNEDU la inscripción de un grado después de expedir el diploma?"
 
 El Secretario General o quien haga sus veces de las universidades, instituciones y escuelas de educación
-superior, debe presentar la solicitud de inscripción del grado o título ante la Dirección de Documentación e
-Información Universitaria y Registro de Grados y Títulos dentro de los treinta (30) días hábiles siguientes a
-la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por RCD 0003-2026).
+superior, debe presentar ante la Dirección de Documentación e Información Universitaria y Registro de Grados y
+Títulos, la solicitud de inscripción del grado o título según corresponda, dentro de los treinta (30) días
+hábiles siguientes a la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por
+RCD 0003-2026).
 
 Nota (RNGT art. 11): La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el
 17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.
@@ -79,16 +66,53 @@ Retrieved sources (rerank score):
   [C] rcd0003-0012     0.937  in force     -      (RNGT art. 12, modificado por RCD 0003-2026)
   [D] renati-0033      0.723  in force     -      (Reglamento RENATI, art. 22 — texto integrado 03/2023)
   [E] rcd0003-0001     0.682  in force     -      (RCD 0003-2026, considerandos)
+  [F] renati-0031      0.517  in force     -      (Reglamento RENATI, art. 20 — texto integrado 03/2023)
+  [G] renati-0018      0.499  in force     -      (Reglamento RENATI, art. 8 — texto integrado 03/2023)
+  [H] renati-0032      0.432  in force     -      (Reglamento RENATI, art. 21 — texto integrado 03/2023)
 
-Times: search 0.50s · generation 3.39s · total 3.89s · prompt 2552 tokens
+Times: search 0.70s · generation 3.86s · total 4.56s · prompt 4078 tokens
 ```
 
 La salida del programa (etiquetas, cobertura, fuentes, tiempos) está en inglés, como el código; la respuesta,
 en español.
 
+## Evaluación
+
+Cada respuesta se califica a mano contra el texto de las normas; los controles automáticos (fuentes recuperadas y
+citadas, términos obligatorios) solo orientan la revisión. Resultados de la configuración actual por defecto:
+
+| Set | Preguntas | Correctas | Parciales | Incorrectas |
+|---|---:|---:|---:|---:|
+| Desarrollo, v1 (usadas para ajustar el sistema) | 18 | 15 | 2 | 1 |
+| Desarrollo, v2 (no vistas antes de congelar el set) | 27 | 19 | 6 | 2 |
+| **Desarrollo, total** | **45** | **34** | **8** | **3** |
+| **Set ciego, una sola corrida** | **15** | **13** | **1** | **1** |
+| Set ciego, sin las 6 preguntas parecidas a las de otros sets | 9 | 7 | 1 | 1 |
+
+- **La cifra de desarrollo se lee con cuidado:** algunos valores se eligieron mirando esas mismas preguntas, así que
+  con preguntas nuevas cabe esperar resultados algo peores. El set ciego es pequeño y ya se usó: no sirve para confirmar
+  cambios futuros.
+- **Recuperación:** 48 de las 59 fuentes esperadas del set de desarrollo llegan al modelo.
+- **Adoptado después de medir:** el reranker, el tope por documento, el top-8 en lugar del top-5 y los fragmentos extra.
+- **Probado y no adoptado:** reescritura de la consulta, reglas extra en el prompt, un tope más amplio, enriquecimiento
+  contextual de los fragmentos (ninguno de sus modos superó la línea base) y la regla de nombres. La reescritura, las
+  reglas, el enriquecimiento v2 y la regla de nombres quedan como opciones apagadas.
+
+Las preguntas y las reglas de calificación están en [`eval/README.md`](eval/README.md); cada experimento, con su antes
+y después, en [`eval/experiments.csv`](eval/experiments.csv), y las corridas calificadas, en `eval/results/`. Para correr
+la evaluación:
+
+```bash
+.venv/Scripts/python -m eval.run --rerank on --label mi-corrida                    # respuestas + controles automáticos (necesita Ollama)
+.venv/Scripts/python -m eval.run --rerank on --retrieval-only --label mi-corrida   # solo búsqueda, sin LLM
+```
+
+Ambos escriben un `.xlsx` en `eval/results/`; el del primero trae la columna `verdict` vacía para la calificación manual.
+
 ## Instalación
 
 Requisitos: Python 3.14 y [Ollama](https://ollama.com) 0.40 o superior. La GPU NVIDIA es opcional.
+Los comandos usan Git Bash en Windows; en Linux o macOS, cambia `.venv/Scripts/python` por `.venv/bin/python`.
 
 ```bash
 python -m venv .venv
@@ -141,17 +165,64 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
 
 5. **Tests:** `.venv/Scripts/python -m pytest -q tests` (no necesitan Ollama ni GPU).
 
+## Sitio web
+
+La [demo](https://rag-normativa-universitaria.vercel.app) es un sitio estático en Next.js, en [`web/`](web/). Muestra las
+45 preguntas de desarrollo con la respuesta, sus citas, los fragmentos recuperados y la calificación manual, además de
+la evaluación, todos los experimentos y el pipeline. **Las respuestas están pregeneradas con este sistema corriendo en
+local**: el sitio no consulta ningún modelo ni tiene backend, así que no se pueden hacer preguntas propias.
+
+```bash
+cd web
+pnpm install
+pnpm dev          # http://localhost:3000
+```
+
+Se construye con los JSON versionados de `web/data/`, sin Python, modelos ni Ollama. Si cambia la configuración por
+defecto, vuelve a exportar los datos desde la raíz del repo:
+
+```bash
+.venv/Scripts/python -m scripts.export_demo           # responde las 45 preguntas (necesita Ollama y el índice)
+.venv/Scripts/python -m scripts.export_demo --check   # solo valida web/data/
+```
+
+Páginas, arquitectura, contrato de datos y despliegue: [`web/README.es.md`](web/README.es.md). Por qué es estático:
+[ADR 0001](docs/adr/0001-static-demo-with-pregenerated-answers.md).
+
+## Estructura del proyecto
+
+```
+ask.py        preguntas por línea de comandos
+config.py     rutas, modelos y todos los ajustes de búsqueda y generación
+ingest/       PDF → fragmentos → índice en Chroma
+rag/          búsqueda, generación de respuestas, citas exactas
+prompts/      prompts en español
+eval/         sets de preguntas, controles automáticos, corridas calificadas, experimentos
+scripts/      reportes, visor de fuentes, exportación de los datos de la demo
+tests/        tests con pytest
+web/          sitio estático de la demo (Next.js)
+docs/         fuentes, bitácora, playbook, decisiones (ADR)
+```
+
 ## Límites
 
 - **Corpus pequeño:** 4 documentos (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD y el Reglamento de
   Grados y Títulos v13 de la UTP). No cubre los reglamentos de otras universidades.
 - **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13).
-- **Punto débil conocido:** una pregunta general puede recuperar solo fragmentos de la universidad (ver
-  `docs/log.md`).
+- **Punto débil conocido:** las preguntas que necesitan varios documentos: 4 de 9 correctas en el set de desarrollo;
+  las otras 5, parciales.
 - **No es asesoría legal:** las respuestas son referenciales; verifica siempre el texto oficial vigente.
 
-## Apuntes y bitácora
+## Documentación
 
-Los apuntes de estudio y la bitácora están en español: [`docs/log.md`](docs/log.md) (decisiones, problemas,
-cifras), [`docs/bitacora.md`](docs/bitacora.md) (resumen por día) y
-[`docs/notes/playbook.md`](docs/notes/playbook.md) (cómo se construye este RAG, paso a paso).
+- [`docs/playbook.es.md`](docs/playbook.es.md): cómo se construyó este RAG, fase por fase, con los prompts de trabajo.
+- [`docs/sources.md`](docs/sources.md): corpus, enlaces oficiales y vigencia.
+- [`docs/log.md`](docs/log.md): decisiones, problemas y cifras; [`docs/bitacora.md`](docs/bitacora.md) es el resumen por
+  día.
+- [`docs/notes/playbook.md`](docs/notes/playbook.md): apuntes de estudio sobre los conceptos.
+- [`docs/adr/`](docs/adr/): decisiones de arquitectura (en inglés).
+
+## Licencia
+
+Código bajo la [licencia MIT](LICENSE). Las normas son de sus emisores y no se incluyen: los PDF no se versionan y el
+sitio solo muestra extractos del reglamento de la UTP, que prohíbe su reproducción.
