@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Every theme lives in one place: data-theme on <html> when the visitor picks one, the system scheme otherwise. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Dark by default; data-theme="light" on <html> when the visitor picks light. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /* ── Design tokens ────────────────────────────────────────────────────────────
    Direction "Expediente TERÁN": the navy, ivory and bronze of the TERÁN brand, with a vermilion
@@ -10,6 +10,35 @@
    pair (bg, surface, sunken, accent-soft) was computed and passes WCAG AA (min 4.6:1 light, 5.9:1 dark).
    ─────────────────────────────────────────────────────────────────────────── */
 :root {
+  /* Dark is the default: the brand's home scheme, whatever the system prefers. */
+  color-scheme: dark;
+  --c-bg: #0b1624;
+  --c-surface: #111f31;
+  --c-sunken: #0e1a2a;
+  --c-raised: #15263b;
+  --c-fg: #f3f0e8; /* 16.0:1 */
+  --c-muted: #a3adbd; /* 8.0:1 */
+  --c-line: #22324a;
+  --c-line-strong: #34486a;
+  --c-accent: #ff6b5e; /* 6.5:1 */
+  --c-accent-fg: #1a0705; /* on accent, 7.0:1 */
+  --c-accent-soft: #3a1a1f;
+  --c-bronze: #c9ad7d; /* 8.5:1 */
+  --c-ok: #74d39c;
+  --c-ok-soft: #12301f;
+  --c-partial: #f0c463;
+  --c-partial-soft: #33280f;
+  --c-fail: #ff8f85;
+  --c-fail-soft: #3b1a1b;
+  --c-focus: #ff6b5e;
+  --c-dot: #2b3d57;
+  --c-pattern: rgb(152 162 182 / 0.09);
+  --c-shadow: 0 0 0;
+  --c-grain: 0.05;
+}
+
+/* Light, only when the visitor picks it with the toggle (saved in localStorage). */
+:root[data-theme="light"] {
   color-scheme: light;
   --c-bg: #f6f3ec; /* architectural ivory */
   --c-surface: #fffdf8;
@@ -36,62 +65,6 @@
   --c-grain: 0.035;
 }
 
-/* Dark is the brand's home scheme. Same values for the system preference and the explicit toggle. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --c-bg: #0b1624;
-    --c-surface: #111f31;
-    --c-sunken: #0e1a2a;
-    --c-raised: #15263b;
-    --c-fg: #f3f0e8; /* 16.0:1 */
-    --c-muted: #a3adbd; /* 8.0:1 */
-    --c-line: #22324a;
-    --c-line-strong: #34486a;
-    --c-accent: #ff6b5e; /* 6.5:1 */
-    --c-accent-fg: #1a0705; /* on accent, 7.0:1 */
-    --c-accent-soft: #3a1a1f;
-    --c-bronze: #c9ad7d; /* 8.5:1 */
-    --c-ok: #74d39c;
-    --c-ok-soft: #12301f;
-    --c-partial: #f0c463;
-    --c-partial-soft: #33280f;
-    --c-fail: #ff8f85;
-    --c-fail-soft: #3b1a1b;
-    --c-focus: #ff6b5e;
-    --c-dot: #2b3d57;
-    --c-pattern: rgb(152 162 182 / 0.09);
-    --c-shadow: 0 0 0;
-    --c-grain: 0.05;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --c-bg: #0b1624;
-  --c-surface: #111f31;
-  --c-sunken: #0e1a2a;
-  --c-raised: #15263b;
-  --c-fg: #f3f0e8;
-  --c-muted: #a3adbd;
-  --c-line: #22324a;
-  --c-line-strong: #34486a;
-  --c-accent: #ff6b5e;
-  --c-accent-fg: #1a0705;
-  --c-accent-soft: #3a1a1f;
-  --c-bronze: #c9ad7d;
-  --c-ok: #74d39c;
-  --c-ok-soft: #12301f;
-  --c-partial: #f0c463;
-  --c-partial-soft: #33280f;
-  --c-fail: #ff8f85;
-  --c-fail-soft: #3b1a1b;
-  --c-focus: #ff6b5e;
-  --c-dot: #2b3d57;
-  --c-pattern: rgb(152 162 182 / 0.09);
-  --c-shadow: 0 0 0;
-  --c-grain: 0.05;
-}
-
 @theme inline {
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
@@ -113,7 +86,7 @@
   --color-fail-soft: var(--c-fail-soft);
   --color-dot: var(--c-dot);
 
-  /* Three voices: Fraunces speaks (titles, big figures), Archivo informs, Plex Mono quotes data. */
+  /* Three voices: Instrument Serif speaks (titles, big figures), Archivo informs, Plex Mono quotes data. */
   --font-display: var(--font-display-face), ui-serif, Georgia, serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
@@ -128,11 +101,16 @@
 /* ── Type roles ─────────────────────────────────────────────────────────────── */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-optical-sizing: auto;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
 }
+/* The italic of the display face is the accent: <em> inside any .display title. */
+.display em {
+  font-style: italic;
+  color: var(--c-accent);
+}
+
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -244,12 +222,13 @@ body::after {
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 
-/* Lit dots of the hero map: they switch on one after another, then a soft ping keeps them alive. */
+/* Lit dots of the hero map: they switch on one after another, then a soft ping keeps them alive.
+   --base delays the first set until the hero has settled (PeruMap sets it). */
 .dot-lit {
   fill: var(--c-accent);
   r: calc(var(--r0) * 1.35);
   animation: dot-on 600ms var(--ease-out-soft) both;
-  animation-delay: calc(600ms + var(--i, 0) * 140ms);
+  animation-delay: calc(var(--base, 600ms) + var(--i, 0) * 140ms);
 }
 .dot-ping {
   fill: var(--c-accent);
@@ -257,7 +236,7 @@ body::after {
   transform-origin: center;
   opacity: 0;
   animation: ping 2.8s var(--ease-out-soft) infinite;
-  animation-delay: calc(1800ms + var(--i, 0) * 350ms);
+  animation-delay: calc(var(--base, 600ms) + 1200ms + var(--i, 0) * 350ms);
 }
 
 /* Scroll reveals with CSS scroll timelines, no JavaScript. Without support, everything is simply visible. */

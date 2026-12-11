@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 
 import { site } from "@/shared/config/site";
@@ -10,12 +10,13 @@ import { THEME_INIT_SCRIPT, ThemeToggle } from "@/shared/ui/ThemeToggle";
 
 import "./globals.css";
 
-// Display: Fraunces (variable, optical sizes) gives titles the weight of a legal text without feeling old.
+// Display: Instrument Serif, an editorial serif (with its italic for the accents) for titles and big figures.
 // Reading: Archivo, the TERÁN brand's text face. Data and citations: IBM Plex Mono.
-const display = Fraunces({
+const display = Instrument_Serif({
   variable: "--font-display-face",
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 const sans = Archivo({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
@@ -28,10 +29,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1624" },
-  ],
+  themeColor: "#0b1624",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

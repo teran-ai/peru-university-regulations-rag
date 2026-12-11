@@ -14,7 +14,7 @@ export function Container({ children, className }: { children: ReactNode; classN
 export function PageHeader({ title, lead }: { title: string; lead?: ReactNode }) {
   return (
     <header className="mb-10 border-b border-line pb-8">
-      <h1 className="display text-4xl text-balance sm:text-5xl">{title}</h1>
+      <h1 className="display text-5xl text-balance sm:text-6xl">{title}</h1>
       {lead && <p className="measure mt-4 text-lg text-muted">{lead}</p>}
     </header>
   );
@@ -27,7 +27,8 @@ export function Section({
   lead,
   children,
 }: {
-  title: string;
+  /** May hold an <em> for the italic accent of the display face. */
+  title: ReactNode;
   id?: string;
   /** Small mono kicker above the title, e.g. "01 · El problema". */
   eyebrow?: string;
@@ -39,7 +40,7 @@ export function Section({
     <section id={id} aria-labelledby={headingId} className="mt-20 first:mt-0 sm:mt-28">
       <div className="reveal mb-8">
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-        <h2 id={headingId} className="display text-3xl text-balance sm:text-4xl">
+        <h2 id={headingId} className="display text-4xl text-balance sm:text-5xl">
           {title}
         </h2>
         {lead && <p className="measure mt-4 text-muted">{lead}</p>}
@@ -122,7 +123,7 @@ export function Stat({ value, label, hint }: { value: ReactNode; label: string; 
   return (
     <div className="rounded-card border border-line bg-surface p-5 shadow-card">
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className="display mt-2 text-4xl tabular-nums">{value}</dd>
+      <dd className="display mt-2 text-5xl tabular-nums">{value}</dd>
       {hint && <dd className="mt-2 text-xs text-muted">{hint}</dd>}
     </div>
   );

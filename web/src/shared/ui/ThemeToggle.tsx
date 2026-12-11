@@ -7,24 +7,19 @@ const STORAGE_KEY = "theme";
 
 /**
  * Runs inline in <head> before the first paint, so a saved choice never flashes the other scheme.
- * Without a saved choice the CSS follows prefers-color-scheme and no attribute is set.
+ * Dark is the default (no attribute); only a saved "light" sets data-theme.
  */
-export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem("${STORAGE_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem("${STORAGE_KEY}");if(t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
 
 function currentTheme(): Theme {
-  const chosen = document.documentElement.dataset.theme;
-  if (chosen === "light" || chosen === "dark") return chosen;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 const listeners = new Set<() => void>();
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", listener);
   return () => {
     listeners.delete(listener);
-    media.removeEventListener("change", listener);
   };
 }
 
@@ -34,7 +29,8 @@ export function ThemeToggle() {
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   function toggle() {
-    document.documentElement.dataset.theme = next;
+    if (next === "light") document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

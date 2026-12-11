@@ -1,6 +1,7 @@
 // Generated once by a throwaway script: a hexagonal dot grid clipped to a hand-traced outline of Peru
 // (own drawing, approximate). Exactly 331 dots, one per indexed chunk of the corpus (meta.json).
-// Coordinates are in a 307×444 viewBox; LIT are the 8 dots the hero lights up (the top-8 of a query).
+// Coordinates are in a 307×444 viewBox, sorted top to bottom. Dot i is chunk i of the corpus in meta.json order
+// (each document's chunks are numbered from 1, contiguous), so a retrieved chunk id maps to exactly one dot.
 
 export const MAP_WIDTH = 307;
 export const MAP_HEIGHT = 444;
@@ -16,5 +17,3 @@ function parse(flat: string): [number, number][] {
 }
 
 export const DOTS: readonly (readonly [number, number])[] = parse(FLAT);
-
-export const LIT: readonly number[] = [222, 209, 235, 210, 248, 223, 198, 199];

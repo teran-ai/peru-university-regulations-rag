@@ -6,7 +6,7 @@ import { Container, ExternalLink, PregeneratedNotice, Section } from "@/shared/u
 import { CountUp } from "@/shared/ui/CountUp";
 import { PageTransition } from "@/shared/ui/PageTransition";
 
-import { PeruMap } from "./PeruMap";
+import { PeruMap, type MapQuery } from "./PeruMap";
 
 /** A piece of text; `k` pairs a student's words with the norm's words that mean the same (1, 2, 3…). */
 type Span = { t: string; k?: number };
@@ -66,6 +66,35 @@ const STACK = [
   ["Evaluación", "45 preguntas verificadas a mano + set ciego, calificación manual ✅ / ⚠️ / ❌"],
 ] as const;
 
+// Real questions the hero map cycles through: a UTP rule, a SUNEDU licence and a repealed provision.
+const MAP_QUESTION_IDS = [30, 36, 12];
+
+/** Dot index of each retrieved chunk: chunk ids are "<doc_id>-<n>", n from 1, and dots follow meta.json corpus order. */
+function mapQueries(data: DemoData, topK: number): MapQuery[] {
+  const offsets = new Map<string, { start: number; size: number }>();
+  let start = 0;
+  for (const doc of data.meta.corpus) {
+    offsets.set(doc.doc_id, { start, size: doc.chunks });
+    start += doc.chunks;
+  }
+  const toDot = (chunkId: string) => {
+    const cut = chunkId.lastIndexOf("-");
+    const doc = offsets.get(chunkId.slice(0, cut));
+    const n = Number(chunkId.slice(cut + 1));
+    return doc && n >= 1 && n <= doc.size ? doc.start + n - 1 : undefined;
+  };
+  return MAP_QUESTION_IDS.flatMap((id) => {
+    const q = data.questions.find((item) => item.id === id);
+    if (!q) return [];
+    const lit = q.retrieved
+      .filter((r) => !r.extra)
+      .slice(0, topK)
+      .map((r) => toDot(r.chunk_id))
+      .filter((dot): dot is number => dot !== undefined);
+    return [{ id, question: q.question, lit }];
+  });
+}
+
 function Highlight({ spans, tone }: { spans: Span[]; tone: "student" | "norm" }) {
   return spans.map((s, i) =>
     s.k ? (
@@ -97,7 +126,7 @@ function Metric({ children, label, hint, i }: { children: ReactNode; label: stri
         className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
       />
       <dt className="eyebrow order-2 mt-4 text-[0.68rem]">{label}</dt>
-      <dd className="display order-1 text-5xl sm:text-6xl">{children}</dd>
+      <dd className="display order-1 text-6xl sm:text-7xl">{children}</dd>
       <dd className="order-3 mt-2 text-sm leading-snug text-muted">{hint}</dd>
     </div>
   );
@@ -126,17 +155,17 @@ export function Overview({ data }: { data: DemoData }) {
           aria-hidden="true"
           className="absolute top-1/3 right-[8%] -z-10 size-[28rem] rounded-full bg-accent/10 blur-[110px]"
         />
-        <Container className="grid items-center gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:gap-8 lg:pb-24">
+        <Container className="grid items-center gap-x-8 gap-y-10 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:pb-24">
           <div>
             <p className="eyebrow rise flex items-center gap-2">
               <span aria-hidden="true" className="h-px w-6 bg-accent" />
               RAG · evaluado a mano · 100 % local
             </p>
             <h1
-              className="display rise mt-6 text-[2.6rem] text-balance sm:text-6xl lg:text-[4.4rem]"
+              className="display rise mt-6 text-[2.9rem] text-balance sm:text-7xl lg:text-[5.2rem]"
               style={{ "--i": 1 } as CSSProperties}
             >
-              Preguntas de estudiantes, respondidas con la <span className="text-accent">norma exacta</span>
+              Preguntas de estudiantes, respondidas con la <em>norma exacta</em>
             </h1>
             <p className="measure rise mt-6 text-lg leading-relaxed text-muted" style={{ "--i": 2 } as CSSProperties}>
               Un sistema de búsqueda y respuesta (RAG) sobre la Ley Universitaria 30220, los reglamentos de SUNEDU y el
@@ -160,12 +189,12 @@ export function Overview({ data }: { data: DemoData }) {
                 Ver la evaluación
               </Link>
             </div>
-            <div className="rise mt-10 max-w-2xl" style={{ "--i": 4 } as CSSProperties}>
-              <PregeneratedNotice date={data.meta.generated_on} />
-            </div>
           </div>
-          <div className="rise" style={{ "--i": 2 } as CSSProperties}>
-            <PeruMap chunks={totalChunks} topK={topK} />
+          <div className="rise lg:col-start-2 lg:row-span-2 lg:row-start-1" style={{ "--i": 2 } as CSSProperties}>
+            <PeruMap chunks={totalChunks} topK={topK} queries={mapQueries(data, topK)} />
+          </div>
+          <div className="rise max-w-2xl lg:-mt-2" style={{ "--i": 4 } as CSSProperties}>
+            <PregeneratedNotice date={data.meta.generated_on} />
           </div>
         </Container>
       </div>
@@ -173,7 +202,11 @@ export function Overview({ data }: { data: DemoData }) {
       <Container className="pt-20 sm:pt-28">
         {/* ── Metrics ────────────────────────────────────────────────────── */}
         <Section
-          title="Medido, no prometido"
+          title={
+            <>
+              Medido, no <em>prometido</em>
+            </>
+          }
           eyebrow="01 · Métricas clave"
           id="metricas"
           lead="Cada respuesta se calificó a mano contra el texto de la norma. Las cifras son de la configuración que está publicada."
@@ -224,7 +257,11 @@ export function Overview({ data }: { data: DemoData }) {
 
         {/* ── The problem: before / after ────────────────────────────────── */}
         <Section
-          title="El estudiante no habla como la norma"
+          title={
+            <>
+              El estudiante no habla como <em>la norma</em>
+            </>
+          }
           eyebrow="02 · El problema"
           id="problema"
           lead="Un buscador por palabras falla cuando la pregunta y el artículo no comparten vocabulario. El RAG busca por significado (embeddings) y reordena con un reranker para encontrar el artículo correcto aunque no repita las palabras de la pregunta."
@@ -258,7 +295,7 @@ export function Overview({ data }: { data: DemoData }) {
                 {/* After: what the norm says */}
                 <div className="flex flex-col bg-sunken/40 p-6 sm:p-8">
                   <p className="eyebrow">Texto de la norma</p>
-                  <blockquote className="display mt-4 text-xl leading-snug font-medium sm:text-2xl">
+                  <blockquote className="display mt-4 text-2xl leading-snug sm:text-[1.7rem]">
                     “<Highlight spans={ex.norm} tone="norm" />”
                   </blockquote>
                   <p className="mt-4 font-mono text-xs text-muted">{ex.source}</p>
@@ -292,7 +329,11 @@ export function Overview({ data }: { data: DemoData }) {
 
         {/* ── Stack ──────────────────────────────────────────────────────── */}
         <Section
-          title="Todo corre en una computadora"
+          title={
+            <>
+              Todo corre en <em>una computadora</em>
+            </>
+          }
           eyebrow="03 · Stack"
           id="stack"
           lead={
@@ -310,7 +351,7 @@ export function Overview({ data }: { data: DemoData }) {
               <div key={term} className="reveal bg-surface p-6 transition-colors hover:bg-raised">
                 <dt className="flex items-baseline gap-3">
                   <span className="font-mono text-xs text-bronze">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="display text-xl">{term}</span>
+                  <span className="display text-2xl">{term}</span>
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted">{desc}</dd>
               </div>
@@ -320,7 +361,11 @@ export function Overview({ data }: { data: DemoData }) {
 
         {/* ── Corpus ─────────────────────────────────────────────────────── */}
         <Section
-          title="Cuatro normas públicas"
+          title={
+            <>
+              Cuatro normas <em>públicas</em>
+            </>
+          }
           eyebrow="04 · Corpus"
           id="corpus"
           lead={`${totalChunks} fragmentos indexados, uno por artículo. Cada norma enlaza a su fuente oficial.`}
@@ -360,8 +405,8 @@ export function Overview({ data }: { data: DemoData }) {
         >
           <div aria-hidden="true" className="andean-lattice-ink absolute inset-0 -z-10" />
           <p className="eyebrow">Pruébalo</p>
-          <p className="display mt-3 max-w-2xl text-3xl text-balance sm:text-4xl">
-            Abre una pregunta y sigue cada cita hasta el artículo que la respalda.
+          <p className="display mt-3 max-w-2xl text-4xl text-balance sm:text-5xl">
+            Abre una pregunta y sigue cada cita hasta <em>el artículo</em> que la respalda.
           </p>
           <Link
             href="/explorador/"
