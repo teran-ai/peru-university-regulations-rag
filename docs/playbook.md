@@ -890,9 +890,11 @@ Freeze the set with a commit in English. Do not run it today: the single run is 
 
 ---
 
-## 7. Prompts used - 11/12
+## 7. 11/12 - enrichment v2 + blind run
 
-Context prompt of `exp-enrich-v2` (rejected, see section 5). File: `prompts/context_es.txt`, exact text:
+### Context prompt of `exp-enrich-v2`
+
+Rejected (see section 5 and `docs/log.md`). File: `prompts/context_es.txt`, exact text:
 
 ```text
 Vas a situar un fragmento de una norma universitaria peruana dentro de su documento, para mejorar la búsqueda.
@@ -916,6 +918,44 @@ Responde solo con las frases, sin comillas, viñetas ni encabezados.
 - **Parameters:** temperature 0, seed 42, `num_predict` 120 (80 cut 9 of 331 contexts mid-sentence), `think` off.
 - **Input:** title (`{documento}`), short name (`{nombre_corto}`) and issuer (`{emisor}`) of the document, from
   `ingest/sources.py`, plus the chunk text (`{fragmento}`). Nothing from the eval set.
+
+### Blind run: rules as applied
+
+- **Frozen configuration:** commit `579688b` with a clean tree; no code or prompt changed before or during the runs.
+  `gemma4:26b`, temperature 0, seed 42, reranker, top-8, max 4 chunks per document, `ENRICH_V2` off.
+- **One run per configuration**, in sequence, single process, no parallel requests to Ollama, `--repeats 0` (each
+  question generated once): previous (`--extra-cap 0 --no-names-guard`) and current (`EXTRA_CAP` 6 + `NAMES_GUARD`).
+- **Manual grade** (✅ / ⚠️ / ❌) in the xlsx, previous run first; the current run keeps the model's text before the
+  names guard (`raw`), graded apart for the rows the guard replaced.
+- **Same answer, same grade:** `eval.pair_verdicts` marks the rows identical to the previous run
+  (`igual_a_anterior`), puts the different ones first and copies the grade to the identical ones (10 of 15).
+- **Overlap:** the result is reported in total and without the 6 rows with high or medium overlap with other sets
+  (#202, #205, #207, #211, #213, #215).
+- **No fixes from its failures:** the blind set only confirms or switches off; nothing is tuned by looking at it,
+  and its questions and criterion do not change after the run.
+
+### The two frozen criteria and their result
+
+| Run | Total (15) | Without overlap (9) |
+|---|---|---|
+| Previous (no extra chunks, no names guard) | 13 ✅ / 1 ⚠️ / 1 ❌ | 7 / 1 / 1 |
+| Current, before the names guard | 13 / 1 / 1 | 7 / 1 / 1 |
+| Current | 12 / 1 / 2 | 6 / 1 / 2 |
+
+- **Extra chunks stay if they lose no more rows than they win** (previous vs current before the guard): they
+  changed the text of #201, #206, #207, #208 and #214 and no grade; 0 won, 0 lost → **kept** (`EXTRA_CAP = 6`).
+- **Names guard is switched off if it deletes a single correct answer:** it replaced #214 with "not covered" while
+  the model's text was ✅ → **switched off** (`NAMES_GUARD = False`, `eval.run --names-guard` turns it on).
+- Retrieval (sources in top-8): blind 13/14 (93 %), dev set 45/59 (76 %); the extra chunks brought no expected
+  source. Resulting defaults: those of `exp-extra` (34 ✅ / 8 ⚠️ / 3 ❌ on set v2).
+
+### Pending
+
+- **#204** (taking a break from studies): the question does not use the regulatory term "reserva de matrícula";
+  Ley 30220 art. 100 is not retrieved in either configuration (❌).
+- **#208** (embargoed thesis): the answer does not say that the metadata stay visible during the embargo (⚠️).
+- **The next tuning needs a new blind set:** this one is spent. A change made after reading its failures can no
+  longer be confirmed on it.
 
 ## Checklist: next RAG
 

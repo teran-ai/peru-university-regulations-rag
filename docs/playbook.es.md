@@ -925,7 +925,9 @@ Congela el set con commit en inglés. No lo corras hoy: la corrida única es ma�
 
 ---
 
-## 7. Prompts usados - 11/12
+## 7. 11/12 - enriquecimiento v2 + corrida ciega
+
+### Prompt de contexto de `exp-enrich-v2`
 
 Prompt de contexto de `exp-enrich-v2` (rechazado, ver la sección 5). Archivo: `prompts/context_es.txt`, texto exacto:
 
@@ -952,6 +954,46 @@ Responde solo con las frases, sin comillas, viñetas ni encabezados.
   `think` apagado.
 - **Entrada:** título (`{documento}`), nombre corto (`{nombre_corto}`) y emisor (`{emisor}`) del documento, de
   `ingest/sources.py`, más el texto del chunk (`{fragmento}`). Nada del set de evaluación.
+
+### Corrida ciega: reglas tal como se aplicaron
+
+- **Configuración congelada:** commit `579688b` con el árbol limpio; no se cambió código ni prompts antes ni durante
+  las corridas. `gemma4:26b`, temperatura 0, seed 42, reranker, top-8, máx. 4 chunks por documento, `ENRICH_V2` off.
+- **Una corrida por configuración**, en secuencia, un solo proceso, sin peticiones paralelas a Ollama, `--repeats 0`
+  (cada pregunta se generó una vez): anterior (`--extra-cap 0 --no-names-guard`) y actual (`EXTRA_CAP` 6 +
+  `NAMES_GUARD`).
+- **Calificación manual** (✅ / ⚠️ / ❌) en el xlsx, primero la anterior; la actual guarda el texto del modelo antes de
+  la regla de nombres (`raw`), que se califica aparte en las filas que la regla reemplazó.
+- **Misma respuesta, misma nota:** `eval.pair_verdicts` marca las filas idénticas a la anterior (`igual_a_anterior`),
+  pone primero las distintas y copia la nota a las idénticas (10 de 15).
+- **Solapes:** el resultado se reporta en total y sin las 6 filas de solape alto o medio con otros sets (#202, #205,
+  #207, #211, #213, #215).
+- **No corregir mirando sus fallos:** el set ciego solo confirma o apaga; no se ajusta nada mirándolo, y sus preguntas
+  y su criterio no cambian después de correr.
+
+### Los dos criterios congelados y su resultado
+
+| Corrida | Total (15) | Sin solapes (9) |
+|---|---|---|
+| Anterior (sin fragmentos extra, sin regla de nombres) | 13 ✅ / 1 ⚠️ / 1 ❌ | 7 / 1 / 1 |
+| Actual, antes de la regla de nombres | 13 / 1 / 1 | 7 / 1 / 1 |
+| Actual | 12 / 1 / 2 | 6 / 1 / 2 |
+
+- **Los fragmentos extra se quedan si no pierden más filas de las que ganan** (anterior frente a actual antes de la
+  regla): cambiaron el texto de #201, #206, #207, #208 y #214 y ninguna nota; 0 ganan, 0 pierden → **se quedan**
+  (`EXTRA_CAP = 6`).
+- **La regla de nombres se apaga si borra una sola respuesta correcta:** reemplazó la #214 por "no cubren" cuando el
+  texto del modelo era ✅ → **se apaga** (`NAMES_GUARD = False`; `eval.run --names-guard` la enciende).
+- Recuperación (fuentes en el top-8): ciego 13/14 (93 %), set de desarrollo 45/59 (76 %); los fragmentos extra no
+  trajeron ninguna fuente esperada. Valores por defecto resultantes: los de `exp-extra` (34 ✅ / 8 ⚠️ / 3 ❌ en el set v2).
+
+### Pendientes
+
+- **#204** (dejar de estudiar un tiempo): la pregunta no usa el término normativo "reserva de matrícula"; Ley 30220
+  art. 100 no se recupera en ninguna configuración (❌).
+- **#208** (tesis con embargo): la respuesta no dice que los metadatos siguen visibles durante el embargo (⚠️).
+- **El próximo ajuste exige un set ciego nuevo:** este ya se consumió. Un cambio hecho después de leer sus fallos ya no
+  se puede confirmar con él.
 
 ## Checklist: próximo RAG
 
