@@ -14,7 +14,7 @@ export function SiteNav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Principal">
-      <ul className="flex flex-wrap gap-x-1 gap-y-1 text-sm">
+      <ul className="flex gap-x-0.5 text-[0.78rem] whitespace-nowrap sm:gap-x-1 sm:text-sm">
         {nav.map((item) => {
           const active = isActive(pathname, item.href);
           return (
@@ -24,8 +24,8 @@ export function SiteNav() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "rounded px-2 py-1 font-medium text-fg underline decoration-accent decoration-2 underline-offset-4"
-                    : "rounded px-2 py-1 text-muted hover:text-fg"
+                    ? "block rounded-full px-1.5 py-1.5 sm:px-3 font-medium text-fg underline decoration-accent decoration-2 underline-offset-[6px]"
+                    : "block rounded-full px-1.5 py-1.5 sm:px-3 text-muted transition-colors hover:bg-sunken hover:text-fg"
                 }
               >
                 {item.label}

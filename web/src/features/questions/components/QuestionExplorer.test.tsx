@@ -14,13 +14,13 @@ describe("QuestionExplorer", () => {
   it("filters the list as the user types and announces the count", async () => {
     render(<QuestionExplorer items={items} docs={["UTP"]} />);
     await userEvent.type(screen.getByRole("searchbox", { name: "Buscar" }), "sustentacion");
-    expect(screen.getByText("1 de 2 preguntas")).toBeInTheDocument();
+    expect(screen.getByText(/de 2 preguntas/)).toHaveTextContent("1 de 2 preguntas");
     expect(screen.getByRole("link", { name: /reclamar la nota/ })).toHaveAttribute("href", expect.stringMatching(/^\/explorador\/30\/?$/));
   });
 
   it("shows an empty state and clears the filters", async () => {
     render(<QuestionExplorer items={items} docs={["UTP"]} />);
-    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Calificación" }), "partial");
+    await userEvent.click(screen.getByRole("button", { name: /^Parcial/ }));
     expect(screen.getByText("Ninguna pregunta coincide con los filtros.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Limpiar filtros" }));
     expect(screen.getAllByRole("link")).toHaveLength(2);
