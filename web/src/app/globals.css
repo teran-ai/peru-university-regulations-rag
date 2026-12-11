@@ -35,6 +35,7 @@
   --c-pattern: rgb(152 162 182 / 0.09);
   --c-shadow: 0 0 0;
   --c-grain: 0.05;
+  --c-brand: #187f82; /* TERÁN mineral teal: only inside the logo */
 }
 
 /* Light, only when the visitor picks it with the toggle (saved in localStorage). */
@@ -63,6 +64,7 @@
   --c-pattern: rgb(12 24 38 / 0.07);
   --c-shadow: 12 24 38;
   --c-grain: 0.035;
+  --c-brand: #13747c; /* TERÁN teal as in the light-background logo files */
 }
 
 @theme inline {
@@ -85,6 +87,7 @@
   --color-fail: var(--c-fail);
   --color-fail-soft: var(--c-fail-soft);
   --color-dot: var(--c-dot);
+  --color-brand: var(--c-brand);
 
   /* Three voices: Instrument Serif speaks (titles, big figures), Archivo informs, Plex Mono quotes data. */
   --font-display: var(--font-display-face), ui-serif, Georgia, serif;
@@ -176,14 +179,6 @@ body::after {
       0 0 / 48px 48px,
     radial-gradient(ellipse 75% 70% at 70% 40%, #000 25%, transparent 75%);
   mask-composite: intersect;
-}
-
-/* A thin band of stepped diamonds in vermilion and ivory: the section rule. */
-.andean-band {
-  height: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M10 0l2 2 2 0 0 2 2 0 0 2-2 0 0 2-2 0-2 2-2-2-2 0 0-2-2 0 0-2 2 0 0-2 2 0z' fill='%23b3261e'/%3E%3C/svg%3E");
-  background-size: 20px 10px;
-  background-repeat: repeat-x;
 }
 
 /* ── Motion ───────────────────────────────────────────────────────────────── */

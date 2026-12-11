@@ -3,8 +3,11 @@ import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 
 import { site } from "@/shared/config/site";
-import { Container, ExternalLink } from "@/shared/ui";
+import { getDemoData } from "@/shared/data";
+import { Container } from "@/shared/ui";
 import { BrandMark } from "@/shared/ui/BrandMark";
+import { Logo } from "@/shared/ui/Logo";
+import { SiteFooter } from "@/shared/ui/SiteFooter";
 import { SiteNav } from "@/shared/ui/SiteNav";
 import { THEME_INIT_SCRIPT, ThemeToggle } from "@/shared/ui/ThemeToggle";
 
@@ -34,6 +37,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const { meta } = getDemoData();
   return (
     <html
       lang="es"
@@ -51,13 +55,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Saltar al contenido
         </a>
-        <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
+        <header id="top" className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
           <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
             <Link href="/" className="group flex items-center gap-2.5">
               <BrandMark className="size-7 text-fg transition-transform duration-500 group-hover:rotate-90" />
               <span className="leading-tight">
                 <span className="block text-sm font-semibold tracking-tight">{site.shortName}</span>
-                <span className="eyebrow block text-[0.625rem]">por TERÁN</span>
+                <span className="mt-0.5 flex items-center gap-1.5 text-[0.625rem] text-muted">
+                  por <Logo variant="wordmark" title="TERÁN" className="h-2.5 w-auto text-fg" />
+                </span>
               </span>
             </Link>
             <div className="order-3 -mx-2 w-full overflow-x-auto [scrollbar-width:none] sm:order-2 sm:mx-0 sm:w-auto">
@@ -71,29 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenido" className="flex-1 pb-24">
           {children}
         </main>
-        <footer className="border-t border-line bg-sunken/60">
-          <div className="andean-band opacity-80" aria-hidden="true" />
-          <Container className="grid gap-6 py-10 text-sm sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
-              <p className="display text-2xl">
-                TERÁN<span className="text-accent">.</span>
-              </p>
-              <p className="eyebrow mt-1">Del diseño al deploy</p>
-              <p className="mt-4 text-muted">
-                Hecho por <ExternalLink href={site.portfolioUrl}>{site.author}</ExternalLink>
-                {site.repoPublic && (
-                  <>
-                    {" "}
-                    · código en <ExternalLink href={site.repoUrl}>GitHub</ExternalLink>
-                  </>
-                )}
-              </p>
-            </div>
-            <p className="max-w-sm text-muted sm:text-right">
-              Información referencial basada en normas públicas; verifica el texto oficial vigente.
-            </p>
-          </Container>
-        </footer>
+        <SiteFooter generatedOn={meta.generated_on} commit={meta.commit} />
       </body>
     </html>
   );
