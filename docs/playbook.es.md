@@ -925,6 +925,34 @@ Congela el set con commit en inglés. No lo corras hoy: la corrida única es ma�
 
 ---
 
+## 7. Prompts usados - 11/12
+
+Prompt de contexto de `exp-enrich-v2` (rechazado, ver la sección 5). Archivo: `prompts/context_es.txt`, texto exacto:
+
+```text
+Vas a situar un fragmento de una norma universitaria peruana dentro de su documento, para mejorar la búsqueda.
+
+NORMA: {documento}
+NOMBRE CORTO: {nombre_corto}
+EMISOR: {emisor}
+
+FRAGMENTO:
+"""
+{fragmento}
+"""
+
+Escribe como máximo 2 frases en español que digan qué norma es, qué artículo o sección es y de qué trata el fragmento.
+Empieza con el nombre corto de la norma y el artículo o sección, seguidos de dos puntos (por ejemplo: "Reglamento RENATI, art. 8: ...").
+Usa solo lo que dice el fragmento; no agregues datos que no estén en él.
+Responde solo con las frases, sin comillas, viñetas ni encabezados.
+```
+
+- **Modelo:** `gemma4:26b` en Ollama, llamado por `ingest/enrich.py`, un chunk a la vez en un solo proceso.
+- **Parámetros:** temperatura 0, seed 42, `num_predict` 120 (con 80 se cortaron 9 de 331 contextos a media frase),
+  `think` apagado.
+- **Entrada:** título (`{documento}`), nombre corto (`{nombre_corto}`) y emisor (`{emisor}`) del documento, de
+  `ingest/sources.py`, más el texto del chunk (`{fragmento}`). Nada del set de evaluación.
+
 ## Checklist: próximo RAG
 
 1. **Elegir un solo tema** con jerarquía normativa, una norma modificatoria y un documento trampa sustituido. Usar

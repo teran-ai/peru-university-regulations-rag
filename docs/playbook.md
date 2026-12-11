@@ -890,6 +890,33 @@ Freeze the set with a commit in English. Do not run it today: the single run is 
 
 ---
 
+## 7. Prompts used - 11/12
+
+Context prompt of `exp-enrich-v2` (rejected, see section 5). File: `prompts/context_es.txt`, exact text:
+
+```text
+Vas a situar un fragmento de una norma universitaria peruana dentro de su documento, para mejorar la búsqueda.
+
+NORMA: {documento}
+NOMBRE CORTO: {nombre_corto}
+EMISOR: {emisor}
+
+FRAGMENTO:
+"""
+{fragmento}
+"""
+
+Escribe como máximo 2 frases en español que digan qué norma es, qué artículo o sección es y de qué trata el fragmento.
+Empieza con el nombre corto de la norma y el artículo o sección, seguidos de dos puntos (por ejemplo: "Reglamento RENATI, art. 8: ...").
+Usa solo lo que dice el fragmento; no agregues datos que no estén en él.
+Responde solo con las frases, sin comillas, viñetas ni encabezados.
+```
+
+- **Model:** `gemma4:26b` in Ollama, called by `ingest/enrich.py`, one chunk at a time in a single process.
+- **Parameters:** temperature 0, seed 42, `num_predict` 120 (80 cut 9 of 331 contexts mid-sentence), `think` off.
+- **Input:** title (`{documento}`), short name (`{nombre_corto}`) and issuer (`{emisor}`) of the document, from
+  `ingest/sources.py`, plus the chunk text (`{fragmento}`). Nothing from the eval set.
+
 ## Checklist: next RAG
 
 1. **Pick one topic** with a normative hierarchy, an amending act and a superseded trap document. Use public
