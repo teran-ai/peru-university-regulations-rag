@@ -283,3 +283,13 @@
   - Se reporta el total y el resultado sin las 6 filas de solape alto o medio (#202, #205, #207, #211, #213, #215).
 - **Límite:** las preguntas son de una sesión aislada, pero las respuestas esperadas las escribió la sesión que ajustó el sistema, con revisión humana.
 - **Siguiente (2026-12-11):** una sola corrida de cada configuración, la anterior y la actual, en secuencia; luego, calificación a mano.
+
+## 2026-12-11 · Mejora 1e: enriquecimiento v2 (`exp-enrich-v2`), solo recuperación
+
+- **Qué:** gemma4:26b (temp 0, seed 42, `num_predict` 120) escribe 1–2 frases de contexto por chunk a partir de título + emisor + chunk (`ingest/enrich.py`, sin el set de eval); colección aparte `pe_regs_ctx_v2` con `context + texto`. Modos (`ENRICH_V2` / `eval.run --enrich`): `off`, `embed` (el reranker lee el original) y `embed_rerank`. El generador recibe siempre el original.
+- **Costo:** 13,9 min de LLM (mediana 2,5 s por chunk) + 12 s de embedding. Con `num_predict` 80 se cortaron 9 contextos; se regeneraron con 120.
+- **Tokens (tokenizer del reranker, límite 512):** 18 chunks ya lo pasan sin contexto; con contexto, 28 (10 solo por el prefijo; mediana del contexto: 53 tokens).
+- **Recuperación (`--retrieval-only`, 45 preguntas, 59 fuentes en 39 filas):** fuentes en el top-8: off 45 · embed 44 · embed_rerank 43; filas con todas sus fuentes: 28 · 27 · 27.
+- **embed:** casi igual que off; pierde #21 (Ley 30220 art. 47 sale de los 50 candidatos).
+- **embed_rerank:** gana #23 (Tercera Disp. Compl. Final del 27.º al 1.º: el contexto nombra la ENAP) y #40 (del 9.º al 2.º); pierde #8 (RENATI art. 8 del 1.º al 10.º, como en v1; el chunk tiene 563 tokens y el prefijo saca el final de la ventana), #1 (RENATI art. 21) y #22 (UTP v13 art. 30).
+- **Estado:** sin generar respuestas; `ENRICH_V2 = "off"` por defecto.
