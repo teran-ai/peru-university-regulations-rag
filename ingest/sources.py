@@ -26,6 +26,7 @@ class DocSpec:
     cite_name: str = ""
     cite_version: str = ""
     scope: str = "general"   # general = law / SUNEDU, applies to every university · utp = only UTP
+    url: str = ""            # official source, the same link as in docs/sources.md (tests/test_sources.py checks it)
 
 
 def _rx(*patterns: str) -> tuple[re.Pattern, ...]:
@@ -34,6 +35,7 @@ def _rx(*patterns: str) -> tuple[re.Pattern, ...]:
 
 LEY_30220 = DocSpec(
     file="ley-30220_actualizada_2026-07-02.pdf",
+    url="https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=50",
     doc_id="ley30220",
     document="Ley 30220, Ley Universitaria",
     short="Ley 30220",
@@ -52,6 +54,7 @@ LEY_30220 = DocSpec(
 
 RENATI = DocSpec(
     file="sunedu_renati_texto-integrado_2023.pdf",
+    url="https://www.gob.pe/institucion/sunedu/informes-publicaciones/991491-reglamento-del-registro-nacional-de-trabajos-conducentes-a-grados-y-titulos-renati",
     doc_id="renati",
     document="Reglamento RENATI (texto integrado)",
     short="Reglamento RENATI",
@@ -82,6 +85,7 @@ _RNGT_VALIDITY_NOTE = ("La modificación entró en vigencia a más tardar a los 
 
 RCD_0003_2026 = DocSpec(
     file="sunedu_rcd-0003-2026.pdf",
+    url="https://busquedas.elperuano.pe/dispositivo/NL/2477436-1",
     doc_id="rcd0003",
     document="RCD N° 0003-2026-SUNEDU-CD (modifica el Reglamento del Registro Nacional de Grados y Títulos)",
     short="RCD 0003-2026-SUNEDU-CD",
@@ -124,6 +128,7 @@ _UTP_DROP = _rx(
 
 UTP_V13 = DocSpec(
     file="utp_ggtt_v13_2026.pdf",
+    url="https://www.utp.edu.pe/web/sites/default/files/transparencia/REC%20-%20RG002%20Reglamento%20de%20Grados%20y%20Ti%CC%81tulos%20v13%20-%20PT-01.pdf",
     doc_id="utp_v13",
     document="Reglamento de Grados y Títulos UTP v13",
     short="Reglamento GyT UTP v13",
@@ -139,6 +144,7 @@ UTP_V13 = DocSpec(
 
 UTP_V05 = DocSpec(
     file="utp_ggtt_v05_2022.pdf",
+    url="https://www.utp.edu.pe/sites/default/files/transparencia/REC%E2%80%93RG002%20Reglamento%20de%20Grados%20y%20Titulos%20-%20PT.pdf",
     doc_id="utp_v05",
     document="Reglamento de Grados y Títulos UTP v05",
     short="Reglamento GyT UTP v05",
