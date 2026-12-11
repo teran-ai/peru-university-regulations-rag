@@ -77,6 +77,17 @@ local RAG ──► scripts/export_demo.py ──► web/data/*.json ──► Z
 - **Never published:** the questions of the blind and names sets (`tests/test_export_demo.py` checks it). Only excerpts of
   the UTP rules are shown, because they forbid reproduction.
 
+## Share image and icons
+
+`src/app/opengraph-image.png`, `apple-icon.png` and `favicon.ico` are generated files. After changing the title, the fonts
+or the corpus, render them again (needs Google Chrome and a connection for the web fonts):
+
+```bash
+node scripts/brand-images.mjs
+```
+
+`brand/` holds the TERÁN logo files, copied as-is from the portfolio.
+
 ## Architecture
 
 ```

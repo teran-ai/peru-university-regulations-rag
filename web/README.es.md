@@ -77,6 +77,17 @@ RAG local ──► scripts/export_demo.py ──► web/data/*.json ──► v
 - **Lo que nunca se publica:** las preguntas del set ciego y del set de nombres (lo comprueba
   `tests/test_export_demo.py`). Del reglamento de la UTP solo se muestran extractos, porque prohíbe su reproducción.
 
+## Imagen al compartir e iconos
+
+`src/app/opengraph-image.png`, `apple-icon.png` y `favicon.ico` son archivos generados. Si cambian el título, las fuentes
+o el corpus, se vuelven a crear así (requiere Google Chrome y conexión para las fuentes web):
+
+```bash
+node scripts/brand-images.mjs
+```
+
+`brand/` guarda los archivos del logo TERÁN, copiados tal cual del portafolio.
+
 ## Arquitectura
 
 ```
