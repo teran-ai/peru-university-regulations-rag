@@ -10,12 +10,18 @@
     python -m eval.run --rerank on --extra-cap 0 --no-names-guard --label base-v2   # defaults before 2026-12-10
     python -m eval.run --rerank on --questions eval/questions-names.csv --split dev --label names-dev
     python -m eval.run --rerank on --prompt neutral --label base-v2-run4-neutral   # noise floor: reworded prompt
+    python -m eval.run --rerank on --enrich embed_rerank --label exp-enrich-v2   # file name ends in _enrich-<mode>
+    python -m eval.run --rerank on --enrich embed --retrieval-only --label exp-enrich-v2   # no LLM: sources and ranks
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
 "results" and "summary", versioned). The summary is split into v1 (rows 1–18, the ones the system was tuned on),
 v2-nuevas (rows 19–45) and total, then by type. A question with a failed check is asked again in the SAME configuration
 (--repeats times) to see whether the LLM varies. No verdict is computed: the xlsx has empty "verdict" and
 "comment" columns for the manual review.
+
+--retrieval-only searches without generating (no Ollama): for each expected source, its rank among the chunks given to
+the LLM (top-k, then the extras) and among the RERANK_CANDIDATES ranked candidates. Writes the .jsonl and an .xlsx with
+the sheet "retrieval".
 """
 
 import argparse
@@ -33,13 +39,14 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from config import (ANSWER_RULES, EXTRA_CAP, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_EXTRA_CHUNKS, MAX_PER_DOC,
+from config import (ANSWER_RULES, ENRICH_V2, ENRICH_V2_MODES, EXTRA_CAP, LLM_MODEL, LLM_SEED, LLM_TEMPERATURE, MAX_EXTRA_CHUNKS, MAX_PER_DOC,
                     NAMES_GUARD, NEUTRAL_PROMPT_TEMPLATE, PROMPT_TEMPLATE, QUERY_REWRITE, REWRITE_VARIANTS,
                     RERANK_CANDIDATES, ROOT, RRF_K, TOP_K)
 from eval.compare import check
 from rag import answer as answer_mod
+from rag import search as search_mod
 from rag.answer import DISCLAIMER
-from scripts.show_source import EVAL_PATH, load_chunks
+from scripts.show_source import EVAL_PATH, alternatives, find, load_chunks, split_refs
 
 RUNS_DIR = ROOT / "eval" / "runs"
 RESULTS_DIR = ROOT / "eval" / "results"
@@ -114,6 +121,79 @@ def run(rows: list[dict], rerank: bool, repeats: int, max_per_doc: int | None = 
         print(f"#{row['id']:>2} {row['type']:<12} {_total_time(first):5.1f}s  "
               f"{'ok' if not f else 'FAILED ' + ', '.join(f)}{rep}", flush=True)
     return records
+
+
+# ---------------------------------------------------------------- retrieval only (no LLM)
+
+def _rank(ids: set[str], hits: list[dict]) -> int | None:
+    """1-based position of the first hit in ids, None if absent."""
+    return next((i for i, h in enumerate(hits, 1) if h["chunk_id"] in ids), None)
+
+
+def source_ranks(row: dict, given: list[dict], ranked: list[dict], chunks: list[dict]) -> list[dict]:
+    """For each expected source (any of its " / " alternatives): rank among the chunks given to the LLM and among the
+    ranked candidates."""
+    out = []
+    for ref in split_refs([row["expected_sources"]]):
+        ids = {c["chunk_id"] for a in alternatives(ref) for c in find(a, chunks)}
+        if not ids:
+            raise ValueError(f"row {row['id']}: expected source not found in the corpus: {ref}")
+        out.append({"ref": ref, "rank": _rank(ids, given), "rank_candidates": _rank(ids, ranked)})
+    return out
+
+
+def retrieval_run(rows: list[dict], rerank: bool, k: int, max_per_doc: int | None, extra_cap: int | None) -> list[dict]:
+    chunks = load_chunks()
+    search_mod.warmup(rerank)
+    records = []
+    for row in rows:
+        t0 = time.perf_counter()
+        ranked = search_mod.candidates(row["question"], rerank)
+        given = search_mod.select(ranked, k, max_per_doc, extra_cap)
+        t = time.perf_counter() - t0
+        sources = source_ranks(row, given, ranked, chunks)
+        records.append({"id": row["id"], "type": row["type"], "question": row["question"], "sources": sources,
+                        "given": [x["chunk_id"] for x in given], "t_search": round(t, 2)})
+        shown = " · ".join(f"{s['ref']} {s['rank'] or '—'}" for s in sources) or "(no expected sources)"
+        print(f"#{row['id']:>2} {row['type']:<12} {shown}", flush=True)
+    return records
+
+
+def retrieval_summary(records: list[dict], k: int) -> list[list]:
+    """Per segment: expected sources in the top-k and among all chunks given to the LLM, rows with every source in
+    the top-k, mean rank of the sources found in the top-k."""
+    head = ["segment", "rows", "sources", f"in top-{k}", "given (top-k + extra)", f"rows all in top-{k}",
+            f"mean rank (in top-{k})"]
+    out = [head]
+    for name, recs in segments(records):
+        recs = [r for r in recs if r["sources"]]
+        srcs = [s for r in recs for s in r["sources"]]
+        in_k = [s for s in srcs if s["rank"] and s["rank"] <= k]
+        out.append([name, len(recs), len(srcs), len(in_k), sum(1 for s in srcs if s["rank"]),
+                    sum(1 for r in recs if all(s["rank"] and s["rank"] <= k for s in r["sources"])),
+                    round(sum(s["rank"] for s in in_k) / len(in_k), 2) if in_k else None])
+    return out
+
+
+def write_retrieval_xlsx(path, records: list[dict], meta: dict, k: int) -> None:
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "retrieval"
+    ws.append(["id", "type", "question", "expected source", f"rank (given; ≤{k} = top-{k})", "rank (candidates)"])
+    for r in records:
+        for s in r["sources"] or [{"ref": "", "rank": None, "rank_candidates": None}]:
+            ws.append([int(r["id"]), r["type"], r["question"], s["ref"], s["rank"], s["rank_candidates"]])
+    for col, w in zip("ABCDEF", (5, 12, 70, 34, 14, 14)):
+        ws.column_dimensions[col].width = w
+    sm = wb.create_sheet("summary")
+    for row in retrieval_summary(records, k):
+        sm.append(row)
+    sm.append([])
+    for key, v in meta.items():
+        sm.append([key, str(v)])
+    sm.column_dimensions["A"].width = 30
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
 
 
 def _total_time(r: dict) -> float:
@@ -376,6 +456,9 @@ def main() -> None:
                    help="'not covered' by code when names are asked and none is given (rag/names_guard.py)")
     p.add_argument("--questions", type=pathlib.Path, default=EVAL_PATH, help="questions file")
     p.add_argument("--split", choices=["dev", "test"], help="only these rows, for a file with a split column")
+    p.add_argument("--enrich", choices=ENRICH_V2_MODES, help=f"exp-enrich-v2 mode (default {ENRICH_V2!r} from "
+                   "config.py); when given, the file name ends in _enrich-<mode>")
+    p.add_argument("--retrieval-only", action="store_true", help="search only, no LLM: ranks of the expected sources")
     args = p.parse_args()
     if args.recheck:
         return recheck(args.recheck)
@@ -383,6 +466,10 @@ def main() -> None:
         p.error("--rerank and --label are required (or use --recheck)")
     if args.only_changed and not args.suggest_from:
         p.error("--only-changed needs --suggest-from")
+    if args.retrieval_only and (args.rewrite or args.suggest_from):
+        p.error("--retrieval-only does not support --rewrite or --suggest-from")
+    if args.enrich:
+        search_mod.ENRICH_V2 = args.enrich
 
     rows = load_rows(args.questions, args.split)
     if args.ids:
@@ -391,7 +478,7 @@ def main() -> None:
     rerank = args.rerank == "on"
     rules = answer_mod.parse_rules(args.answer_rules)
     answer_mod.extra_rules(rules)   # fail now on an unknown rule number
-    stem = f"{date.today().isoformat()}_{args.label}"
+    stem = f"{date.today().isoformat()}_{args.label}" + (f"_enrich-{args.enrich}" if args.enrich else "")
     meta = {"label": args.label, "date": date.today().isoformat(), "commit": git_commit(), "llm": LLM_MODEL,
             "temperature": LLM_TEMPERATURE, "seed": LLM_SEED, "rerank": args.rerank, "top_k": args.top_k,
             "rerank_candidates": RERANK_CANDIDATES if (rerank or args.diversity) else "—", "questions": len(rows),
@@ -402,10 +489,18 @@ def main() -> None:
             "answer_rules": ",".join(map(str, rules)) or "off",
             "names_guard": "on" if args.names_guard else "off",
             "questions file": args.questions.name + (f" ({args.split})" if args.split else ""),
-            "prompt": PROMPTS[args.prompt].name, "repeats on failure": args.repeats}
+            "prompt": PROMPTS[args.prompt].name, "repeats on failure": args.repeats,
+            "enrich_v2": search_mod.enrich_mode()}
+    if args.retrieval_only:
+        for key in ("llm", "temperature", "seed", "answer_rules", "names_guard", "prompt", "repeats on failure"):
+            meta.pop(key)
+        meta["mode"] = "retrieval only (no LLM)"
     if args.suggest_from:
         meta["suggested from"] = args.suggest_from + " (manual verdict copied only for identical rows)"
     print(" · ".join(f"{k} {v}" for k, v in meta.items()), flush=True)
+
+    if args.retrieval_only:
+        return _retrieval_main(rows, rerank, args, meta, stem)
 
     t0 = time.perf_counter()
     records = run(rows, rerank, args.repeats, args.diversity, args.rewrite, args.top_k, rules,
@@ -424,6 +519,24 @@ def main() -> None:
     write_xlsx(xlsx, records, meta, args.only_changed)
     head, *body = _summary_rows(records)
     for row in body[:len(segments(records))]:
+        print(f"{row[0]}: " + " · ".join(f"{h} {v}" for h, v in zip(head[1:], row[1:])))
+    print(f"→ {jsonl}\n→ {xlsx}")
+
+
+def _retrieval_main(rows: list[dict], rerank: bool, args, meta: dict, stem: str) -> None:
+    t0 = time.perf_counter()
+    records = retrieval_run(rows, rerank, args.top_k, args.diversity, args.extra_cap)
+    meta["wall time (s)"] = round(time.perf_counter() - t0, 1)
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    jsonl = RUNS_DIR / f"{stem}.jsonl"
+    with open(jsonl, "w", encoding="utf-8") as f:
+        f.write(json.dumps({"meta": meta}, ensure_ascii=False) + "\n")
+        for r in records:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    xlsx = RESULTS_DIR / f"{stem}.xlsx"
+    write_retrieval_xlsx(xlsx, records, meta, args.top_k)
+    head, *body = retrieval_summary(records, args.top_k)
+    for row in body:
         print(f"{row[0]}: " + " · ".join(f"{h} {v}" for h, v in zip(head[1:], row[1:])))
     print(f"→ {jsonl}\n→ {xlsx}")
 

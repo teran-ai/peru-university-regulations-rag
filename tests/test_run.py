@@ -60,3 +60,31 @@ def test_a_file_with_a_split_column_needs_the_split(tmp_path):
 
 def test_rows_of_another_questions_file_are_not_v2():
     assert [name for name, _ in segments([record(101), record(116)])] == ["total"]
+
+
+def test_source_ranks_take_the_best_alternative_and_report_misses():
+    from eval.run import source_ranks
+    chunks = [{"chunk_id": "a", "kind": "article"}, {"chunk_id": "b"}, {"chunk_id": "c"}]
+    import eval.run as run_mod
+    found = {"X": [{"chunk_id": "c"}], "Y": [{"chunk_id": "b"}], "Z": [{"chunk_id": "z"}]}
+    orig = run_mod.find
+    run_mod.find = lambda ref, _chunks: found[ref]
+    try:
+        out = source_ranks({"id": "1", "expected_sources": "X / Y; Z"}, [{"chunk_id": "a"}, {"chunk_id": "b"}],
+                           [{"chunk_id": "a"}, {"chunk_id": "c"}, {"chunk_id": "b"}], chunks)
+    finally:
+        run_mod.find = orig
+    assert out == [{"ref": "X / Y", "rank": 2, "rank_candidates": 2},
+                   {"ref": "Z", "rank": None, "rank_candidates": None}]
+
+
+def test_retrieval_summary_counts_top_k_extras_and_complete_rows():
+    from eval.run import retrieval_summary
+    recs = [{"id": "1", "sources": [{"rank": 1}, {"rank": 9}]},     # 9 = an extra chunk, not in the top-8
+            {"id": "2", "sources": [{"rank": 3}]},
+            {"id": "3", "sources": []},                               # out of scope: not counted
+            {"id": "20", "sources": [{"rank": None}]}]
+    head, v1, v2, total = retrieval_summary(recs, 8)
+    assert v1[1:] == [2, 3, 2, 3, 1, 2.0]
+    assert v2[1:] == [1, 1, 0, 0, 0, None]
+    assert total[1:4] == [3, 4, 2]
