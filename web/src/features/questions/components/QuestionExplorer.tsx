@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 
-import { QUESTION_TYPES, VERDICTS, type Verdict } from "@/shared/data/schema";
+import { QUESTION_TYPES, VERDICTS } from "@/shared/data/enums";
+import type { Verdict } from "@/shared/data/schema";
 import { TYPE_LABELS, VERDICT_LABELS } from "@/shared/lib/labels";
-import { Tag, VerdictBadge, cx } from "@/shared/ui";
+import { Chevron, Tag, VerdictBadge, cx } from "@/shared/ui";
 
 import { EMPTY_FILTERS, filterQuestions, type Filters, type QuestionSummary } from "../model";
 
@@ -13,26 +14,11 @@ const select =
   "h-full w-full appearance-none rounded-xl border border-line bg-surface py-2.5 pr-9 pl-3.5 text-sm text-fg transition-colors hover:border-line-strong";
 
 const VERDICT_TONE: Record<Verdict | "none", string> = {
-  ok: "bg-ok",
-  partial: "bg-partial",
-  fail: "bg-fail",
+  ok: "bg-ok-fill",
+  partial: "bg-partial-fill",
+  fail: "bg-fail-fill",
   none: "bg-line-strong",
 };
-
-function Chevron() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 12 8"
-      className="pointer-events-none absolute top-1/2 right-3.5 w-3 -translate-y-1/2 text-muted"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M1 1.5l5 5 5-5" />
-    </svg>
-  );
-}
 
 export function QuestionExplorer({ items, docs }: { items: QuestionSummary[]; docs: string[] }) {
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
@@ -86,7 +72,7 @@ export function QuestionExplorer({ items, docs }: { items: QuestionSummary[]; do
             />
           </div>
           <div className="relative">
-            <Chevron />
+            <Chevron className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2" />
             <label htmlFor={`${id}-t`} className="sr-only">
               Tipo
             </label>
@@ -105,7 +91,7 @@ export function QuestionExplorer({ items, docs }: { items: QuestionSummary[]; do
             </select>
           </div>
           <div className="relative">
-            <Chevron />
+            <Chevron className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2" />
             <label htmlFor={`${id}-d`} className="sr-only">
               Norma citada
             </label>

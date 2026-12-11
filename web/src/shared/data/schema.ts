@@ -1,19 +1,10 @@
 import { z } from "zod";
 
+import { DECISIONS, QUESTION_TYPES, VERDICTS } from "./enums";
+
 // Contract of data/*.json, written by scripts/export_demo.py (SCHEMA_VERSION). Change both together.
 
-export const QUESTION_TYPES = [
-  "ley",
-  "sunedu",
-  "utp",
-  "derogated",
-  "validity",
-  "cross_doc",
-  "out_of_scope",
-  "partial",
-] as const;
-export const VERDICTS = ["ok", "partial", "fail"] as const;
-export const DECISIONS = ["adopted", "rejected", "reverted", "reference", "confirmation"] as const;
+export { DECISIONS, QUESTION_TYPES, VERDICTS };
 
 const tally = z.object({
   questions: z.number().int(),

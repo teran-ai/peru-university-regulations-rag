@@ -47,20 +47,55 @@ export function percent(part: number, total: number): string {
 
 export type CitedSpan = { text: string; chunkId?: string };
 
+const stripParens = (citation: string) => citation.replace(/^\(|\)$/g, "");
+
 /**
- * Splits an answer paragraph around its citations ("(Ley 30220, art. 13)"), so each citation can link to its
- * fragment. The citations come from the export (built by code), so an exact string match is enough.
+ * Splits an answer line around its citations so each one can link to its fragment. `refs` are the retrieved
+ * fragments in rank order: when two parts of one article share a citation, the best ranked wins.
+ * Handles a single citation "(Ley 30220, art. 13)" (returned without its parentheses), a group "(A; B)", an
+ * abbreviated group "(Reglamento X, art. 13; art. 25)" and a path before the citation "(RCD … > RNGT art. 28)".
+ * Parentheses that name no retrieved fragment stay as plain text.
  */
-export function splitCitations(text: string, citations: { citation: string; chunk_id: string }[]): CitedSpan[] {
-  const known = citations.filter((c) => c.citation && text.includes(c.citation));
-  if (!known.length) return [{ text }];
-  const escaped = known
-    .map((c) => c.citation)
-    .sort((a, b) => b.length - a.length)
-    .map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const byText = new Map(known.map((c) => [c.citation, c.chunk_id]));
-  return text
-    .split(new RegExp(`(${escaped.join("|")})`))
-    .filter(Boolean)
-    .map((part) => (byText.has(part) ? { text: part, chunkId: byText.get(part) } : { text: part }));
+export function splitCitations(line: string, refs: { citation: string; chunk_id: string }[]): CitedSpan[] {
+  const byCitation = new Map<string, string>();
+  for (const ref of refs) {
+    const key = stripParens(ref.citation);
+    if (!byCitation.has(key)) byCitation.set(key, ref.chunk_id);
+  }
+
+  const spans: CitedSpan[] = [];
+  const plain = (text: string) => {
+    const last = spans.at(-1);
+    if (last && !last.chunkId) last.text += text;
+    else if (text) spans.push({ text });
+  };
+
+  for (const piece of line.split(/(\([^()]+\))/)) {
+    if (!/^\(.+\)$/.test(piece)) {
+      plain(piece);
+      continue;
+    }
+    let norm = ""; // "Reglamento X" of the previous part, for "art. 25" alone
+    const parts = stripParens(piece)
+      .split("; ")
+      .map((text) => {
+        const full = text.startsWith("art. ") && norm ? `${norm}, ${text}` : text;
+        norm = full.split(", art. ")[0];
+        return { text, chunkId: byCitation.get(full) ?? byCitation.get(full.split(" > ").at(-1)!) };
+      });
+    if (parts.length === 1 && parts[0].chunkId) {
+      spans.push(parts[0]);
+    } else if (parts.some((p) => p.chunkId)) {
+      plain("(");
+      parts.forEach((p, i) => {
+        if (i) plain("; ");
+        if (p.chunkId) spans.push(p);
+        else plain(p.text);
+      });
+      plain(")");
+    } else {
+      plain(piece);
+    }
+  }
+  return spans;
 }

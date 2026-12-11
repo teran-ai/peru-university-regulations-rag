@@ -33,9 +33,9 @@ export function PageHeader({ title, lead, eyebrow }: { title: ReactNode; lead?: 
 }
 
 const TALLY_PARTS = [
-  { key: "ok", label: "aciertos", one: "acierto", cls: "bg-ok", text: "text-ok" },
-  { key: "partial", label: "parciales", one: "parcial", cls: "bg-partial", text: "text-partial" },
-  { key: "fail", label: "fallos", one: "fallo", cls: "bg-fail", text: "text-fail" },
+  { key: "ok", label: "aciertos", one: "acierto", cls: "bg-ok-fill", text: "text-ok" },
+  { key: "partial", label: "parciales", one: "parcial", cls: "bg-partial-fill", text: "text-partial" },
+  { key: "fail", label: "fallos", one: "fallo", cls: "bg-fail-fill", text: "text-fail" },
 ] as const;
 
 /**
@@ -52,9 +52,9 @@ export function VerdictBar({
   emphasis?: boolean;
 }) {
   return (
-    <div className="grid gap-2 sm:grid-cols-[13rem_minmax(8rem,1fr)_auto] sm:items-center sm:gap-5">
+    <div className="grid gap-2 sm:grid-cols-[13rem_minmax(6rem,1fr)_auto] sm:items-center sm:gap-5">
       <p className={cx("text-sm", emphasis ? "font-semibold" : "text-muted")}>{label}</p>
-      <div aria-hidden="true" className={cx("flex overflow-hidden rounded-full bg-sunken", emphasis ? "h-4" : "h-3")}>
+      <div aria-hidden="true" className={cx("flex gap-0.5 overflow-hidden rounded-full bg-sunken", emphasis ? "h-4" : "h-3")}>
         {TALLY_PARTS.map((p) =>
           tally[p.key] ? (
             <span
@@ -65,7 +65,7 @@ export function VerdictBar({
           ) : null,
         )}
       </div>
-      <p className="font-mono text-xs whitespace-nowrap text-muted sm:text-right">
+      <p className="font-mono text-xs text-muted sm:text-right sm:whitespace-nowrap">
         {TALLY_PARTS.map((p, i) => (
           <span key={p.key}>
             {i > 0 && " · "}
@@ -184,6 +184,24 @@ export function Stat({ value, label, hint }: { value: ReactNode; label: string; 
       <dd className="figure mt-2 text-4xl">{value}</dd>
       {hint && <dd className="mt-2 text-xs text-muted">{hint}</dd>}
     </div>
+  );
+}
+
+/** Chevron of selects and disclosure rows. */
+export function Chevron({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 8"
+      className={cx("w-3 shrink-0 text-muted", className)}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M1 1.5l5 5 5-5" />
+    </svg>
   );
 }
 

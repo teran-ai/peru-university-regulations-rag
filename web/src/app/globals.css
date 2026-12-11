@@ -30,6 +30,9 @@
   --c-partial-soft: #33280f;
   --c-fail: #ff8f85;
   --c-fail-soft: #3b1a1b;
+  --c-ok-fill: #74d39c; /* bars and dots, never text */
+  --c-partial-fill: #f0c463;
+  --c-fail-fill: #ff8f85;
   --c-focus: #ff6b5e;
   --c-dot: #2b3d57;
   --c-pattern: rgb(152 162 182 / 0.09);
@@ -59,6 +62,9 @@
   --c-partial-soft: #f8ecd0;
   --c-fail: #a3271f;
   --c-fail-soft: #f8e1de;
+  --c-ok-fill: #2f9159; /* bars and dots, never text: brighter than the text tones */
+  --c-partial-fill: #bd8010;
+  --c-fail-fill: #d2483c;
   --c-focus: #b3261e;
   --c-dot: #c9bfab; /* resting dots of the map */
   --c-pattern: rgb(12 24 38 / 0.07);
@@ -86,6 +92,9 @@
   --color-partial-soft: var(--c-partial-soft);
   --color-fail: var(--c-fail);
   --color-fail-soft: var(--c-fail-soft);
+  --color-ok-fill: var(--c-ok-fill);
+  --color-partial-fill: var(--c-partial-fill);
+  --color-fail-fill: var(--c-fail-fill);
   --color-dot: var(--c-dot);
   --color-brand: var(--c-brand);
 
@@ -254,12 +263,19 @@ body::after {
   animation: grow-x 900ms var(--ease-out-soft) 200ms both;
 }
 
-/* Scroll reveals with CSS scroll timelines, no JavaScript. Without support, everything is simply visible. */
+/* Scroll reveals with CSS scroll timelines, no JavaScript. Without support, everything is simply in place.
+   Movement only, never opacity: the progress follows the scroll, so a fade would leave text half visible (and
+   under AA contrast) wherever the visitor stops. Fixed length, so tall cards settle as fast as short ones. */
+@keyframes settle {
+  from {
+    transform: translateY(36px) scale(0.985);
+  }
+}
 @supports (animation-timeline: view()) {
   .reveal {
-    animation: rise linear both;
+    animation: settle var(--ease-out-soft) both;
     animation-timeline: view();
-    animation-range: entry 0% entry 55%;
+    animation-range: entry 0px entry 220px;
   }
 }
 
@@ -269,12 +285,12 @@ body::after {
     transform: scaleY(0);
   }
 }
+/* Off or on, with nothing in between: both states keep AA contrast for the number. */
 @keyframes node-on {
   from {
     background: var(--c-surface);
     color: var(--c-muted);
     border-color: var(--c-line-strong);
-    transform: scale(0.85);
   }
 }
 @supports (animation-timeline: view()) {
@@ -287,9 +303,9 @@ body::after {
     animation-range: entry 30% exit 40%;
   }
   .flow-node {
-    animation: node-on linear both;
+    animation: node-on steps(1, end) both;
     animation-timeline: view();
-    animation-range: entry 60% cover 45%;
+    animation-range: entry 0% cover 35%;
   }
 }
 

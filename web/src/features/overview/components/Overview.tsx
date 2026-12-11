@@ -62,7 +62,7 @@ const STACK = [
   ["Embeddings", "BAAI/bge-m3 (multilingüe) en Chroma, local"],
   ["Reranker", "BAAI/bge-reranker-v2-m3 sobre 50 candidatos"],
   ["LLM", "gemma4:26b en Ollama, temperatura 0, seed fija"],
-  ["Citas", "Armadas por código desde la metadata, nunca escritas libremente por el modelo"],
+  ["Citas", "El modelo cita y el código reescribe cada referencia en su forma exacta, desde la metadata del fragmento"],
   ["Evaluación", "45 preguntas verificadas a mano + set ciego, calificación manual ✅ / ⚠️ / ❌"],
 ] as const;
 
@@ -141,9 +141,9 @@ export function Overview({ data }: { data: DemoData }) {
   const discarded = data.experiments.filter((e) => e.decision === "rejected" || e.decision === "reverted").length;
   const sourcesPct = Math.round((automatic.sources_retrieved / automatic.sources_expected) * 100);
   const devSplit = [
-    { n: dev.ok, cls: "bg-ok", label: "aciertos" },
-    { n: dev.partial, cls: "bg-partial", label: "parciales" },
-    { n: dev.fail, cls: "bg-fail", label: "fallos" },
+    { n: dev.ok, cls: "bg-ok-fill", label: "aciertos" },
+    { n: dev.partial, cls: "bg-partial-fill", label: "parciales" },
+    { n: dev.fail, cls: "bg-fail-fill", label: "fallos" },
   ];
 
   return (
@@ -169,7 +169,7 @@ export function Overview({ data }: { data: DemoData }) {
             </h1>
             <p className="measure rise mt-6 text-lg leading-relaxed text-muted" style={{ "--i": 2 } as CSSProperties}>
               Un sistema de búsqueda y respuesta (RAG) sobre la Ley Universitaria 30220, los reglamentos de SUNEDU y el
-              reglamento de grados y títulos de una universidad. Cada afirmación lleva su cita (norma + artículo) y todo
+              reglamento de grados y títulos de una universidad. Las respuestas citan la norma y el artículo, y todo
               se midió con un set de evaluación verificado a mano.
             </p>
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--i": 3 } as CSSProperties}>
@@ -217,7 +217,7 @@ export function Overview({ data }: { data: DemoData }) {
               label="Aciertos · desarrollo"
               hint={
                 <>
-                  <span className="mt-1 mb-2 flex h-2 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
+                  <span className="mt-1 mb-2 flex h-2 gap-0.5 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
                     {devSplit.map((s) => (
                       <span key={s.label} className={s.cls} style={{ width: `${(s.n / dev.questions) * 100}%` }} />
                     ))}

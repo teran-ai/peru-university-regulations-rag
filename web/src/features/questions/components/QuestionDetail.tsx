@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import type { Chunk, CorpusDoc, Question } from "@/shared/data/schema";
-import { SEGMENT_LABELS, TYPE_LABELS } from "@/shared/lib/labels";
+import { CHECK_LABELS, SEGMENT_LABELS, TYPE_LABELS, headingLabel } from "@/shared/lib/labels";
 import { answerBlocks, splitCitations } from "@/shared/lib/text";
-import { ExternalLink, PregeneratedNotice, Section, Tag, VerdictBadge, cx } from "@/shared/ui";
+import { Chevron, ExternalLink, PregeneratedNotice, Section, Tag, VerdictBadge, cx } from "@/shared/ui";
 
 type Props = {
   question: Question;
@@ -19,16 +19,16 @@ const anchor = (chunkId: string) => `fragmento-${chunkId}`;
 const bare = (citation: string) => citation.replace(/^\(|\)$/g, "");
 
 /** Answer text with each citation turned into a link to its fragment in the ranking below. */
-function AnswerText({ text, citations }: { text: string; citations: Question["citations"] }) {
+function AnswerText({ text, refs }: { text: string; refs: Question["citations"] }) {
   const inline = (line: string) =>
-    splitCitations(line, citations).map((part, i) =>
+    splitCitations(line, refs).map((part, i) =>
       part.chunkId ? (
         <a
           key={i}
           href={`#${anchor(part.chunkId)}`}
-          className="mx-0.5 inline rounded-md bg-accent-soft px-1.5 py-0.5 font-mono text-[0.8em] whitespace-nowrap text-accent ring-1 ring-accent/30 transition hover:ring-accent"
+          className="mx-0.5 rounded-md bg-accent-soft box-decoration-clone px-1.5 py-0.5 font-mono text-[0.8em] text-accent ring-1 ring-accent/30 transition hover:ring-accent"
         >
-          {bare(part.text)}
+          {part.text}
         </a>
       ) : (
         <span key={i}>{part.text}</span>
@@ -38,7 +38,16 @@ function AnswerText({ text, citations }: { text: string; citations: Question["ci
     <div className="space-y-4 text-[1.05rem] leading-relaxed">
       {answerBlocks(text).map((b, i) =>
         b.kind === "paragraph" ? (
-          <p key={i}>{inline(b.text)}</p>
+          <p
+            key={i}
+            className={cx(
+              // both are added by the code after the model's text: validity notes and the closing notice
+              b.text.startsWith("Nota (") && "rounded-lg bg-partial-soft px-4 py-3 text-sm",
+              b.text.startsWith("Información referencial") && "border-t border-line pt-4 text-sm text-muted",
+            )}
+          >
+            {inline(b.text)}
+          </p>
         ) : (
           <ul key={i} className="space-y-2.5">
             {b.items.map((item, j) => (
@@ -67,6 +76,8 @@ export function QuestionDetail({ question: q, chunks, corpus, generatedOn, prevI
   const docs = new Map(corpus.map((d) => [d.doc_id, d]));
   const graded = q.grade.status === "inherited";
   const topScore = Math.max(...q.retrieved.map((r) => r.score), 0.0001);
+  const refs = q.retrieved.map((r) => ({ citation: chunks[r.chunk_id].citation, chunk_id: r.chunk_id }));
+  const rank = new Map(q.retrieved.map((r) => [r.chunk_id, r.rank]));
   const missing = new Set(q.checks.sources_not_retrieved);
 
   return (
@@ -106,12 +117,12 @@ export function QuestionDetail({ question: q, chunks, corpus, generatedOn, prevI
                 Respuesta del sistema
               </h2>
               <div className="mt-5">
-                <AnswerText text={q.answer} citations={q.citations} />
+                <AnswerText text={q.answer} refs={refs} />
               </div>
             </div>
             <p className="mt-3 text-sm text-muted">
-              Las citas resaltadas llevan a su fragmento. Las arma el código desde la metadata de cada fragmento; el
-              modelo no puede inventar una referencia que no recibió.
+              Las citas resaltadas llevan a su fragmento. El modelo las escribe y el código las pasa a su forma exacta
+              con la metadata del fragmento recuperado.
             </p>
           </section>
 
@@ -121,7 +132,7 @@ export function QuestionDetail({ question: q, chunks, corpus, generatedOn, prevI
         </div>
 
         {/* ── Side column ───────────────────────────────────────────────── */}
-        <aside className="grid content-start gap-4 lg:sticky lg:top-24" aria-label="Resumen de la evaluación">
+        <aside className="grid gap-4 lg:sticky lg:top-24 lg:self-start" aria-label="Resumen de la evaluación">
           <SideCard title="Calificación manual">
             <div className="flex items-center gap-2">
               <VerdictBadge verdict={q.grade.verdict} />
@@ -142,9 +153,7 @@ export function QuestionDetail({ question: q, chunks, corpus, generatedOn, prevI
                       className="group flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent-soft"
                     >
                       {bare(c.citation)}
-                      <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">
-                        ↓
-                      </span>
+                      <span className="shrink-0 text-muted">n.º {rank.get(c.chunk_id)}</span>
                     </a>
                   </li>
                 ))}
@@ -182,15 +191,20 @@ export function QuestionDetail({ question: q, chunks, corpus, generatedOn, prevI
             )}
           </SideCard>
           <SideCard title="Controles automáticos">
-            <p className="text-sm">
+            <div className="text-sm">
               {q.checks.failed.length ? (
-                <>
-                  Fallan: <span className="font-mono text-xs text-fail">{q.checks.failed.join(", ")}</span>
-                </>
+                <ul className="grid gap-1.5">
+                  {[...new Set(q.checks.failed.map((name) => CHECK_LABELS[name] ?? name))].map((label) => (
+                    <li key={label} className="flex items-start gap-2">
+                      <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-fail-fill" />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
               ) : (
                 <span className="text-ok">Todos pasan</span>
               )}
-            </p>
+            </div>
             <p className="mt-2 text-xs text-muted">Orientan; la nota final es humana.</p>
           </SideCard>
         </aside>
@@ -239,7 +253,7 @@ export function QuestionDetail({ question: q, chunks, corpus, generatedOn, prevI
                         {!c.in_force && <Tag>Derogado</Tag>}
                       </span>
                       <span className="mt-1 block truncate text-sm text-muted">
-                        [{r.label}] {c.heading} · pág. {c.page === c.page_end ? c.page : `${c.page}–${c.page_end}`}
+                        [{r.label}] {headingLabel(c.heading)} · pág. {c.page === c.page_end ? c.page : `${c.page}–${c.page_end}`}
                       </span>
                     </span>
                     <span className="col-start-2 flex items-center gap-3 sm:col-start-auto">
@@ -250,12 +264,7 @@ export function QuestionDetail({ question: q, chunks, corpus, generatedOn, prevI
                         />
                       </span>
                       <span className="w-12 text-right font-mono text-xs text-muted">{r.score.toFixed(3)}</span>
-                      <span
-                        aria-hidden="true"
-                        className="text-muted transition-transform group-open:rotate-180"
-                      >
-                        ⌄
-                      </span>
+                      <Chevron className="transition-transform group-open:rotate-180" />
                     </span>
                   </summary>
                   <div className="border-t border-line px-5 pt-4 pb-5 sm:pl-[5.5rem]">

@@ -4,7 +4,7 @@ import type { DemoData } from "@/shared/data/load";
 import type { Decision } from "@/shared/data/schema";
 import { DECISION_LABELS, TYPE_LABELS } from "@/shared/lib/labels";
 import { percent } from "@/shared/lib/text";
-import { Section, VerdictBar, cx } from "@/shared/ui";
+import { Chevron, Section, VerdictBar, cx } from "@/shared/ui";
 import { CountUp } from "@/shared/ui/CountUp";
 
 const DECISION_STYLE: Record<Decision, { badge: string; dot: string }> = {
@@ -96,7 +96,7 @@ export function Evaluation({ data }: { data: DemoData }) {
               key={m.title}
               className="reveal relative overflow-hidden rounded-card border border-line bg-surface p-6 shadow-card sm:p-7"
             >
-              <span aria-hidden="true" className="figure absolute top-5 right-6 text-5xl text-line">
+              <span aria-hidden="true" className="absolute top-6 right-6 font-mono text-xs text-bronze">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="display text-xl">{m.title}</h3>
@@ -144,9 +144,7 @@ export function Evaluation({ data }: { data: DemoData }) {
           <details className="group reveal rounded-card border border-line bg-surface shadow-card">
             <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-medium sm:p-6">
               Desarrollo por tipo de pregunta
-              <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">
-                ⌄
-              </span>
+              <Chevron className="transition-transform group-open:rotate-180" />
             </summary>
             <div className="grid gap-4 border-t border-line p-5 sm:p-6">
               {Object.entries(dev.by_type).map(([k, t]) => (

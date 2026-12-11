@@ -105,7 +105,7 @@ export function Pipeline({ meta }: { meta: Meta }) {
     {
       title: "Citas y notas por código",
       detail:
-        "El código reemplaza cada cita por la referencia exacta (norma + artículo + versión) desde la metadata, agrega las notas de vigencia de los fragmentos citados y el aviso final. El modelo no puede inventar una cita.",
+        "El código compara cada cita del modelo con los fragmentos recuperados y la reescribe en su forma exacta (norma + artículo + versión); después agrega las notas de vigencia de lo citado y el aviso final. Una cita que no coincide con ningún fragmento queda tal como la escribió el modelo, sin enlace.",
       chips: ["norma + artículo + versión", "notas de vigencia"],
     },
   ];
