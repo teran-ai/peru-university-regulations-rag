@@ -143,3 +143,20 @@ Es de **confirmación**: comprueba que los valores por defecto no empeoran. No s
 **Resultado (2026-12-11, commit `579688b`, una corrida de cada configuración):** anterior 13 ✅ / 1 ⚠️ / 1 ❌; actual
 12 / 1 / 2 (13 / 1 / 1 antes de la regla). Fragmentos extra: 0 filas ganan y 0 pierden → se quedan. Regla de nombres:
 borra la #214 (✅ antes de la regla) → se apaga. Detalle en `docs/log.md` ("blind run - única").
+
+## Tabla de experimentos (`experiments.csv`)
+
+Resumen curado a mano de cada experimento, para la demo pública (`scripts/export_demo.py`). Mismo formato que
+`questions.csv` (UTF-8 con BOM, separador `;`). Las cifras salen de `docs/log.md`, que sigue siendo la fuente de verdad.
+
+| Columna | Contenido |
+|---|---|
+| `id` | Nombre corto (`exp-topk8`) |
+| `date` | Fecha de la decisión |
+| `name`, `change` | Qué se probó, en una línea |
+| `questions` | Set sobre el que se midió |
+| `metric`, `before`, `after` | Métrica y resultado antes y después |
+| `decision` | `adopted`, `rejected`, `reverted` (adoptado y luego apagado), `reference` o `confirmation` |
+| `log_heading` | Encabezado exacto de la entrada en `docs/log.md` (sin `## `); el exportador falla si no existe |
+
+Solo cifras agregadas del set ciego: nunca sus preguntas, ids ni textos.
