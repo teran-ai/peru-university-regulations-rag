@@ -1,0 +1,15 @@
+Vas a situar un fragmento de una norma universitaria peruana dentro de su documento, para mejorar la búsqueda.
+
+NORMA: {documento}
+NOMBRE CORTO: {nombre_corto}
+EMISOR: {emisor}
+
+FRAGMENTO:
+"""
+{fragmento}
+"""
+
+Escribe como máximo 2 frases en español que digan qué norma es, qué artículo o sección es y de qué trata el fragmento.
+Empieza con el nombre corto de la norma y el artículo o sección, seguidos de dos puntos (por ejemplo: "Reglamento RENATI, art. 8: ...").
+Usa solo lo que dice el fragmento; no agregues datos que no estén en él.
+Responde solo con las frases, sin comillas, viñetas ni encabezados.

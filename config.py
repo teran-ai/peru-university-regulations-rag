@@ -63,6 +63,17 @@ NAMES_GUARD = True
 # Chroma
 COLLECTION = "pe_regs"
 
+# Experiment exp-enrich-v2 (Contextual Retrieval; off by default): the LLM writes 1-2 sentences of context per chunk
+# (ingest/enrich.py, cached in CONTEXTS_V2_PATH) and context + "\n\n" + text is embedded in COLLECTION_V2. The LLM that
+# answers always gets the original text. Modes: "off" = pe_regs, as before · "embed" = COLLECTION_V2, the reranker
+# reads the original text · "embed_rerank" = COLLECTION_V2, the reranker reads context + text.
+ENRICH_V2 = "off"
+ENRICH_V2_MODES = ("off", "embed", "embed_rerank")
+COLLECTION_V2 = "pe_regs_ctx_v2"
+CONTEXTS_V2_PATH = PROCESSED_DIR / "contexts_v2.jsonl"
+CONTEXT_PROMPT = ROOT / "prompts" / "context_es.txt"
+CONTEXT_NUM_PREDICT = 120   # max output tokens of the context LLM (80 cut 9 of 331 mid-sentence)
+
 # Chunking (tokens counted with the EMBEDDING_MODEL tokenizer)
 MAX_TOKENS = 600   # an article above this is split by numeral
 MIN_TOKENS = 40    # below this a chunk is reported as "very short" (not merged: one article = one chunk)
