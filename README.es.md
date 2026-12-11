@@ -16,6 +16,8 @@ Enriquecimiento contextual probado en 4 modos (solo recuperación, 45 preguntas)
 
 ## Demo en vivo
 
+**<https://rag-normativa-universitaria.vercel.app>**
+
 Un sitio estático en [`web/`](web/) muestra las 45 preguntas de evaluación con la respuesta, las citas, los
 fragmentos recuperados y la calificación manual, además de la evaluación y todos los experimentos (adoptados y
 descartados). **Las respuestas están pregeneradas con este sistema corriendo en local**: el sitio no consulta ningún
