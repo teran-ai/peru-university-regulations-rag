@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "generated_on": "2026-12-11",
+ "commit": "f6e1316",
+ "llm": "gemma4:26b",
+ "embedding_model": "BAAI/bge-m3",
+ "reranker_model": "BAAI/bge-reranker-v2-m3",
+ "config": {
+  "top_k": 8,
+  "rerank_candidates": 50,
+  "max_per_doc": 4,
+  "extra_cap": 6,
+  "max_extra_chunks": 2,
+  "names_guard": false,
+  "query_rewrite": false,
+  "enrich_v2": "off",
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 8192
+ },
+ "grade_sources": [
+  "2026-12-10_exp-extra",
+  "2026-12-10_base-v2-run1"
+ ],
+ "wall_time_s": 216.7,
+ "corpus": [
+  {
+   "doc_id": "ley30220",
+   "document": "Ley 30220, Ley Universitaria",
+   "short": "Ley 30220",
+   "issuer": "Congreso / El Peruano",
+   "version_date": "2026-07-02",
+   "in_force": true,
+   "scope": "general",
+   "url": "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=50",
+   "chunks": 177,
+   "excerpt_only": false
+  },
+  {
+   "doc_id": "renati",
+   "document": "Reglamento RENATI (texto integrado)",
+   "short": "Reglamento RENATI",
+   "issuer": "SUNEDU",
+   "version_date": "2023-03",
+   "in_force": true,
+   "scope": "general",
+   "url": "https://www.gob.pe/institucion/sunedu/informes-publicaciones/991491-reglamento-del-registro-nacional-de-trabajos-conducentes-a-grados-y-titulos-renati",
+   "chunks": 52,
+   "excerpt_only": false
+  },
+  {
+   "doc_id": "rcd0003",
+   "document": "RCD N° 0003-2026-SUNEDU-CD (modifica el Reglamento del Registro Nacional de Grados y Títulos)",
+   "short": "RCD 0003-2026",
+   "issuer": "SUNEDU",
+   "version_date": "2026-01-15",
+   "in_force": true,
+   "scope": "general",
+   "url": "https://busquedas.elperuano.pe/dispositivo/NL/2477436-1",
+   "chunks": 21,
+   "excerpt_only": false
+  },
+  {
+   "doc_id": "utp_v13",
+   "document": "Reglamento de Grados y Títulos UTP v13",
+   "short": "Reglamento GyT UTP v13",
+   "issuer": "UTP",
+   "version_date": "2026-10-21",
+   "in_force": true,
+   "scope": "utp",
+   "url": "https://www.utp.edu.pe/web/sites/default/files/transparencia/REC%20-%20RG002%20Reglamento%20de%20Grados%20y%20Ti%CC%81tulos%20v13%20-%20PT-01.pdf",
+   "chunks": 81,
+   "excerpt_only": true
+  }
+ ]
+}

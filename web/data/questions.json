@@ -1,0 +1,5308 @@
+[
+ {
+  "id": 1,
+  "question": "¿Qué pasa si una universidad detecta plagio en una tesis que ya está registrada?",
+  "type": "cross_doc",
+  "segment": "v1",
+  "expected_answer": "La universidad investiga según su normativa interna (se recomienda un comité de integridad académica), informa a SUNEDU el inicio de las acciones en 15 días hábiles y luego el resultado; mientras dure la investigación, el trabajo lleva el rótulo \"Observado\" en el repositorio y en RENATI. Si decide retirarlo, avisa a SUNEDU 5 días hábiles antes. Si se anula el grado, se cancela su inscripción y también el registro del trabajo.",
+  "expected_sources": [
+   "RENATI art. 20",
+   "RENATI art. 21",
+   "RENATI art. 22",
+   "RNGT art. 17-A"
+  ],
+  "answer": "En el ámbito general (aplicable a todas las universidades):\n* Si una universidad toma conocimiento de una presunta evidencia de falta a la integridad académica en un trabajo que permitió optar un grado o título, debe disponer las investigaciones correspondientes según su normativa interna (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* Se recomienda conformar un comité de integridad académica para evaluar la investigación, con miembros internos con trayectoria investigativa en el área, independientes, pudiendo invitar a especialistas externos (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* La universidad tiene un plazo de quince (15) días hábiles para informar a la Sunedu sobre el inicio de las acciones dispuestas y, posteriormente, debe informar sobre el resultado final de las investigaciones, facilitando los documentos de sustento y reportando a los participantes (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* Mientras duren las investigaciones, la universidad y la Sunedu incluyen de forma preventiva el rótulo “Observado” en el registro del trabajo en el repositorio institucional y en el Recolector Digital RENATI (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* Si la universidad decide retirar el trabajo de su repositorio institucional por un presunto caso de falta a la integridad académica, debe informar a la Sunedu de forma motivada y acreditada en un plazo máximo de cinco (5) días hábiles previo a su retiro (Reglamento RENATI, art. 21 — texto integrado 03/2023).\n* La Sunedu realiza acciones de supervisión, fiscalización y control posterior para verificar la veracidad de la información y puede imponer sanciones según el Reglamento de Infracciones y Sanciones de la Sunedu (Reglamento RENATI, art. IV — texto integrado 03/2023).\n\nEn el ámbito de la UTP:\n* La Universidad se reserva el derecho de revisar la tesis o trabajo de investigación en cualquier momento, incluso después de otorgado el grado académico (Reglamento GyT UTP v13, art. 13; art. 25; art. 22).\n* Si se identifica o reporta una irregularidad como el plagio o violación de derechos de autor que atente contra la autoría o autenticidad, procede el Comité Disciplinario que investiga y finalmente sanciona y/o recomienda la anulación del grado académico o título otorgado (Reglamento GyT UTP v13, art. 13). En el caso de grado de maestro o título de segunda especialidad, el Comité Disciplinario podría recomendar la anulación (Reglamento GyT UTP v13, art. 25; art. 22).\n* El acto será notificado al egresado y al área de Grados y Títulos. Asimismo, se informará a la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (DIGRAT) cinco (5) días hábiles antes de retirar el trabajo del repositorio institucional (Reglamento GyT UTP v13, art. 13; art. 25; art. 22).\n* La Universidad se reserva el derecho de validar la declaración de autenticidad y no plagio de los trabajos antes y después de la tramitación de los mismos y tomar las medidas que considere pertinentes (Reglamento GyT UTP v13, Primera Disp. Final).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "En el ámbito general (aplicable a todas las universidades):\n* Si una universidad toma conocimiento de una presunta evidencia de falta a la integridad académica en un trabajo que permitió optar un grado o título, debe disponer las investigaciones correspondientes según su normativa interna (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* Se recomienda conformar un comité de integridad académica para evaluar la investigación, con miembros internos con trayectoria investigativa en el área, independientes, pudiendo invitar a especialistas externos (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* La universidad tiene un plazo de quince (15) días hábiles para informar a la Sunedu sobre el inicio de las acciones dispuestas y, posteriormente, debe informar sobre el resultado final de las investigaciones, facilitando los documentos de sustento y reportando a los participantes (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* Mientras duren las investigaciones, la universidad y la Sunedu incluyen de forma preventiva el rótulo “Observado” en el registro del trabajo en el repositorio institucional y en el Recolector Digital RENATI (Reglamento RENATI, art. 20 — texto integrado 03/2023).\n* Si la universidad decide retirar el trabajo de su repositorio institucional por un presunto caso de falta a la integridad académica, debe informar a la Sunedu de forma motivada y acreditada en un plazo máximo de cinco (5) días hábiles previo a su retiro (Reglamento RENATI, art. 21 — texto integrado 03/2023).\n* La Sunedu realiza acciones de supervisión, fiscalización y control posterior para verificar la veracidad de la información y puede imponer sanciones según el Reglamento de Infracciones y Sanciones de la Sunedu (Reglamento RENATI, art. IV — texto integrado 03/2023).\n\nEn el ámbito de la UTP:\n* La Universidad se reserva el derecho de revisar la tesis o trabajo de investigación en cualquier momento, incluso después de otorgado el grado académico (Reglamento GyT UTP v13, art. 13; art. 25; art. 22).\n* Si se identifica o reporta una irregularidad como el plagio o violación de derechos de autor que atente contra la autoría o autenticidad, procede el Comité Disciplinario que investiga y finalmente sanciona y/o recomienda la anulación del grado académico o título otorgado (Reglamento GyT UTP v13, art. 13). En el caso de grado de maestro o título de segunda especialidad, el Comité Disciplinario podría recomendar la anulación (Reglamento GyT UTP v13, art. 25; art. 22).\n* El acto será notificado al egresado y al área de Grados y Títulos. Asimismo, se informará a la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (DIGRAT) cinco (5) días hábiles antes de retirar el trabajo del repositorio institucional (Reglamento GyT UTP v13, art. 13; art. 25; art. 22).\n* La Universidad se reserva el derecho de validar la declaración de autenticidad y no plagio de los trabajos antes y después de la tramitación de los mismos y tomar las medidas que considere pertinentes (Reglamento GyT UTP v13, Primera Disp. Final).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 13)",
+    "chunk_id": "utp_v13-0015"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 25)",
+    "chunk_id": "utp_v13-0027"
+   },
+   {
+    "citation": "(Reglamento RENATI, art. 20 — texto integrado 03/2023)",
+    "chunk_id": "renati-0031"
+   },
+   {
+    "citation": "(Reglamento RENATI, art. IV — texto integrado 03/2023)",
+    "chunk_id": "renati-0006"
+   },
+   {
+    "citation": "(Reglamento RENATI, art. 21 — texto integrado 03/2023)",
+    "chunk_id": "renati-0032"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, Primera Disp. Final)",
+    "chunk_id": "utp_v13-0072"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0015",
+    "score": 0.8773,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0027",
+    "score": 0.8184,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0024",
+    "score": 0.8039,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0068",
+    "score": 0.5337,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0031",
+    "score": 0.0436,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0006",
+    "score": 0.028,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0023",
+    "score": 0.0197,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0032",
+    "score": 0.0178,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0072",
+    "score": 0.1919,
+    "cited": true,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0032",
+    "score": 0.0212,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "retrieval",
+    "citation"
+   ],
+   "retrieval_recall": 0.5,
+   "citation_recall": 0.5,
+   "sources_not_retrieved": [
+    "RENATI art. 22",
+    "RNGT art. 17-A"
+   ],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.43,
+   "generate_s": 6.87
+  },
+  "prompt_tokens": 3818
+ },
+ {
+  "id": 2,
+  "question": "¿Qué se requiere para obtener el título profesional según la Ley 30220?",
+  "type": "ley",
+  "segment": "v1",
+  "expected_answer": "Grado de bachiller y aprobar una tesis o trabajo de suficiencia profesional",
+  "expected_sources": [
+   "Ley 30220 art. 45"
+  ],
+  "answer": "Para obtener el título profesional, según la Ley 30220, se requiere del grado de Bachiller y la aprobación de una tesis o trabajo de suficiencia profesional (Ley 30220, art. 45 — versión 02/07/2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para obtener el título profesional, según la Ley 30220, se requiere del grado de Bachiller y la aprobación de una tesis o trabajo de suficiencia profesional (Ley 30220, art. 45 — versión 02/07/2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Ley 30220, art. 45 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0050"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0050",
+    "score": 0.9983,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0081",
+    "score": 0.9895,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0091",
+    "score": 0.9823,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0029",
+    "score": 0.973,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0049",
+    "score": 0.9597,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0048",
+    "score": 0.9373,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0003",
+    "score": 0.8562,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0016",
+    "score": 0.7687,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0095",
+    "score": 0.9002,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0088",
+    "score": 0.8836,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.43,
+   "generate_s": 3.38
+  },
+  "prompt_tokens": 4699
+ },
+ {
+  "id": 3,
+  "question": "¿Cuál es la duración mínima de una maestría según la Ley 30220?",
+  "type": "ley",
+  "segment": "v1",
+  "expected_answer": "Mínimo dos semestres académicos con un contenido mínimo de 48 créditos",
+  "expected_sources": [
+   "Ley 30220 art. 43 / Ley 30220 art. 45"
+  ],
+  "answer": "La duración mínima de una maestría es de dos (2) semestres académicos (Ley 30220, art. 45 — versión 02/07/2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La duración mínima de una maestría es de dos (2) semestres académicos (Ley 30220, art. 45 — versión 02/07/2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Ley 30220, art. 45 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0050"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0048",
+    "score": 0.9634,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0050",
+    "score": 0.928,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0044",
+    "score": 0.8269,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0046",
+    "score": 0.6646,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "utp_v13-0078",
+    "score": 0.1567,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0081",
+    "score": 0.145,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0025",
+    "score": 0.0969,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0079",
+    "score": 0.0631,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0045",
+    "score": 0.6023,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0091",
+    "score": 0.5156,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)"
+   ],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [
+    "48 créditos"
+   ],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.41,
+   "generate_s": 3.22
+  },
+  "prompt_tokens": 3803
+ },
+ {
+  "id": 4,
+  "question": "¿Qué documentos acompañan la solicitud de inscripción de un grado ante SUNEDU?",
+  "type": "sunedu",
+  "segment": "v1",
+  "expected_answer": "Padrón en hoja de cálculo (Anexo 04) con el enlace URL del trabajo en el repositorio, y el diploma escaneado anverso y reverso en PDF",
+  "expected_sources": [
+   "RNGT art. 12"
+  ],
+  "answer": "La solicitud de inscripción de grados y títulos, suscrita por el Secretario General o el que haga sus veces, debe acompañarse de la siguiente documentación:\n\na) Padrón de Grados Académicos y Títulos Profesionales en formato de hoja de cálculo, el cual debe contemplar los campos establecidos en el Anexo N° 04 - “Manual de Instrucciones del llenado del Padrón de Registro” del presente Reglamento. Debe señalarse el enlace URL donde se encuentra alojado el trabajo de investigación mediante el cual se optó el grado académico o título profesional, en el repositorio académico digital de la universidad de origen. Cuando no sea posible señalar el enlace, se adjunta el archivo del trabajo de investigación (RNGT art. 12, modificado por RCD 0003-2026).\n\nb) Diploma escaneado en anverso y reverso en formato PDF, que debe permitir verificar de forma nítida la información declarada (RNGT art. 12, modificado por RCD 0003-2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La solicitud de inscripción de grados y títulos, suscrita por el Secretario General o el que haga sus veces, debe acompañarse de la siguiente documentación:\n\na) Padrón de Grados Académicos y Títulos Profesionales en formato de hoja de cálculo, el cual debe contemplar los campos establecidos en el Anexo N° 04 - “Manual de Instrucciones del llenado del Padrón de Registro” del presente Reglamento. Debe señalarse el enlace URL donde se encuentra alojado el trabajo de investigación mediante el cual se optó el grado académico o título profesional, en el repositorio académico digital de la universidad de origen. Cuando no sea posible señalar el enlace, se adjunta el archivo del trabajo de investigación (RNGT art. 12, modificado por RCD 0003-2026).\n\nb) Diploma escaneado en anverso y reverso en formato PDF, que debe permitir verificar de forma nítida la información declarada (RNGT art. 12, modificado por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 12, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0012"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.997,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0014",
+    "score": 0.9752,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.7693,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0006",
+    "score": 0.7437,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0018",
+    "score": 0.736,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0051",
+    "score": 0.715,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0030",
+    "score": 0.6979,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.6713,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.42,
+   "generate_s": 4.06
+  },
+  "prompt_tokens": 4531
+ },
+ {
+  "id": 5,
+  "question": "¿Puede el propio graduado pedir a SUNEDU que corrija sus datos personales en el registro?",
+  "type": "sunedu",
+  "segment": "v1",
+  "expected_answer": "Sí, el titular puede presentarla por mesa de partes física o virtual si los datos son inexactos o incompletos",
+  "expected_sources": [
+   "RNGT art. 16"
+  ],
+  "answer": "Sí, en el supuesto de corrección de datos personales, la solicitud puede ser presentada directamente por el titular del grado o título a través de la mesa de partes física o virtual de la Sunedu, siempre y cuando los datos personales objeto de tratamiento sean de carácter inexacto o incompleto (RNGT art. 16, modificado por RCD 0003-2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Sí, en el supuesto de corrección de datos personales, la solicitud puede ser presentada directamente por el titular del grado o título a través de la mesa de partes física o virtual de la Sunedu, siempre y cuando los datos personales objeto de tratamiento sean de carácter inexacto o incompleto (RNGT art. 16, modificado por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 16, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0014"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0014",
+    "score": 0.9941,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0013",
+    "score": 0.9739,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.6635,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0051",
+    "score": 0.6494,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0003",
+    "score": 0.4831,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0027",
+    "score": 0.4068,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0006",
+    "score": 0.3578,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0048",
+    "score": 0.2824,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "rcd0003-0002",
+    "score": 0.3718,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "rcd0003-0009",
+    "score": 0.363,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.38,
+   "generate_s": 3.46
+  },
+  "prompt_tokens": 4432
+ },
+ {
+  "id": 6,
+  "question": "¿Cuál es la diferencia entre la nulidad y la cancelación de una inscripción de grado?",
+  "type": "sunedu",
+  "segment": "v1",
+  "expected_answer": "Nulidad: la declara de oficio la Dirgratu por fraude/falsedad o causales de la LPAG (prescribe en 2 años desde que quedó consentida; si se registró con documentación falsa o adulterada presentada por el administrado, hasta 1 año después de notificada la sentencia penal condenatoria firme). Cancelación: la URGT cancela el registro cuando la universidad, un juez o la Dirgratu declaran la nulidad",
+  "expected_sources": [
+   "RNGT art. 17",
+   "RNGT art. 17-A"
+  ],
+  "answer": "A nivel general (SUNEDU):\n\n*   **Nulidad de la inscripción:** La nulidad de oficio de la inscripción del grado académico o título profesional en el Registro es declarada por la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria, y procede si se comprueba fraude o falsedad en la declaración, información o documentación presentada por la universidad como resultado de un control posterior, o si se configura alguna de las causales previstas en la Ley del Procedimiento Administrativo General (RNGT art. 17, modificado por RCD 0003-2026).\n*   **Cancelación de la inscripción:** La Unidad de Registro de Grados y Títulos procede a cancelar el registro del grado académico o título profesional cuando se declare su nulidad por la universidad, institución o escuela de educación superior, por mandato judicial, o como resultado de la declaración de nulidad de la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (RNGT art. 17-A, incorporado por RCD 0003-2026). La cancelación del registro del grado o título se realiza atendiendo al plazo y condiciones para la calificación de registro de grados y títulos previstos en el artículo 12 del Reglamento (RNGT art. 17-A, incorporado por RCD 0003-2026).\n\nAsimismo, la cancelación de la inscripción de los grados y títulos en el Registro Nacional de Grados y Títulos trae como consecuencia la cancelación del registro del trabajo que sirvió para optar el grado o título, en el plazo máximo de cinco (5) días hábiles (Reglamento RENATI, art. 22 — texto integrado 03/2023).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "A nivel general (SUNEDU):\n\n*   **Nulidad de la inscripción:** La nulidad de oficio de la inscripción del grado académico o título profesional en el Registro es declarada por la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria, y procede si se comprueba fraude o falsedad en la declaración, información o documentación presentada por la universidad como resultado de un control posterior, o si se configura alguna de las causales previstas en la Ley del Procedimiento Administrativo General (RNGT art. 17, modificado por RCD 0003-2026).\n*   **Cancelación de la inscripción:** La Unidad de Registro de Grados y Títulos procede a cancelar el registro del grado académico o título profesional cuando se declare su nulidad por la universidad, institución o escuela de educación superior, por mandato judicial, o como resultado de la declaración de nulidad de la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (RNGT art. 17-A, incorporado por RCD 0003-2026). La cancelación del registro del grado o título se realiza atendiendo al plazo y condiciones para la calificación de registro de grados y títulos previstos en el artículo 12 del Reglamento (RNGT art. 17-A, incorporado por RCD 0003-2026).\n\nAsimismo, la cancelación de la inscripción de los grados y títulos en el Registro Nacional de Grados y Títulos trae como consecuencia la cancelación del registro del trabajo que sirvió para optar el grado o título, en el plazo máximo de cinco (5) días hábiles (Reglamento RENATI, art. 22 — texto integrado 03/2023).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 17-A, incorporado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0018"
+   },
+   {
+    "citation": "(RNGT art. 17, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0015"
+   },
+   {
+    "citation": "(Reglamento RENATI, art. 22 — texto integrado 03/2023)",
+    "chunk_id": "renati-0033"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0018",
+    "score": 0.9404,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0015",
+    "score": 0.6933,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0003",
+    "score": 0.6919,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0033",
+    "score": 0.1947,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.0106,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0024",
+    "score": 0.0079,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0015",
+    "score": 0.0065,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0027",
+    "score": 0.0042,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)"
+   ],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [
+    "2 años / dos años"
+   ],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.34,
+   "generate_s": 4.64
+  },
+  "prompt_tokens": 3513
+ },
+ {
+  "id": 7,
+  "question": "¿Qué tipos de acceso puede tener una tesis en RENATI?",
+  "type": "sunedu",
+  "segment": "v1",
+  "expected_answer": "Acceso abierto, acceso restringido, periodo de embargo y condición cerrada",
+  "expected_sources": [
+   "RENATI art. 12"
+  ],
+  "answer": "El Recolector Digital RENATI considera cuatro tipos de acceso a los metadatos y trabajos conducentes a grados y títulos:\n\n(i) **Acceso abierto**: los metadatos y el texto completo se encuentran de modo inmediato, permanente en línea y gratuitos para cualquier persona, sin barreras de pago ni técnicas (Reglamento RENATI, art. 12 — texto integrado 03/2023).\n\n(ii) **Acceso restringido**: cuando existe algún tipo de limitación para el acceso completo (por ejemplo, requerir nombre y contraseña, enviar un correo al autor o administrador, o disponibilidad solo dentro de la institución o comunidad específica). En este caso, se requiere como mínimo cargar la carátula y el resumen, y se debe cargar el texto completo con un candado que impida su descarga en el repositorio institucional para fines de preservación y recuperación interna (Reglamento RENATI, art. 12 — texto integrado 03/2023).\n\n(iii) **Acceso con un periodo de embargo**: solo se tiene acceso a los metadatos hasta una fecha determinada en la que se tendrá acceso al texto completo. Si se invoca, se hará bajo lo dispuesto por las Directivas de CONCYTEC correspondientes (Reglamento RENATI, art. 12 — texto integrado 03/2023).\n\n(iv) **Condición cerrada** (o ‘acceso cerrado’): medida excepcional donde se muestran únicamente metadatos. Existe la opción de no registrar el resumen si contiene información confidencial, de seguridad nacional o similar. Si el título contiene datos que no deben mostrarse, se colocará “Título reservado” para permitir la recolección de datos del autor, el año y otros metadatos que no impliquen conflicto, previa justificación y acuerdo entre el autor y su institución (Reglamento RENATI, art. 12 — texto integrado 03/2023).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "El Recolector Digital RENATI considera cuatro tipos de acceso a los metadatos y trabajos conducentes a grados y títulos:\n\n(i) **Acceso abierto**: los metadatos y el texto completo se encuentran de modo inmediato, permanente en línea y gratuitos para cualquier persona, sin barreras de pago ni técnicas (Reglamento RENATI, art. 12 — texto integrado 03/2023).\n\n(ii) **Acceso restringido**: cuando existe algún tipo de limitación para el acceso completo (por ejemplo, requerir nombre y contraseña, enviar un correo al autor o administrador, o disponibilidad solo dentro de la institución o comunidad específica). En este caso, se requiere como mínimo cargar la carátula y el resumen, y se debe cargar el texto completo con un candado que impida su descarga en el repositorio institucional para fines de preservación y recuperación interna (Reglamento RENATI, art. 12 — texto integrado 03/2023).\n\n(iii) **Acceso con un periodo de embargo**: solo se tiene acceso a los metadatos hasta una fecha determinada en la que se tendrá acceso al texto completo. Si se invoca, se hará bajo lo dispuesto por las Directivas de CONCYTEC correspondientes (Reglamento RENATI, art. 12 — texto integrado 03/2023).\n\n(iv) **Condición cerrada** (o ‘acceso cerrado’): medida excepcional donde se muestran únicamente metadatos. Existe la opción de no registrar el resumen si contiene información confidencial, de seguridad nacional o similar. Si el título contiene datos que no deben mostrarse, se colocará “Título reservado” para permitir la recolección de datos del autor, el año y otros metadatos que no impliquen conflicto, previa justificación y acuerdo entre el autor y su institución (Reglamento RENATI, art. 12 — texto integrado 03/2023).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento RENATI, art. 12 — texto integrado 03/2023)",
+    "chunk_id": "renati-0022"
+   },
+   {
+    "citation": "(Reglamento RENATI, art. 12 — texto integrado 03/2023)",
+    "chunk_id": "renati-0023"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "renati-0022",
+    "score": 0.9669,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0037",
+    "score": 0.9239,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "renati-0007",
+    "score": 0.9146,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0023",
+    "score": 0.6831,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "utp_v13-0068",
+    "score": 0.0021,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.0019,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0067",
+    "score": 0.0013,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0056",
+    "score": 0.0009,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "renati-0001",
+    "score": 0.4034,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "renati-0046",
+    "score": 0.3205,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.31,
+   "generate_s": 5.21
+  },
+  "prompt_tokens": 4220
+ },
+ {
+  "id": 8,
+  "question": "¿Qué debe incluir una tesis en sus páginas preliminares según RENATI?",
+  "type": "sunedu",
+  "segment": "v1",
+  "expected_answer": "El resultado del informe de similitud o, en su defecto, una declaración de originalidad con los nombres del asesor y del autor",
+  "expected_sources": [
+   "RENATI art. 8"
+  ],
+  "answer": "El texto completo del trabajo conducente a un grado o título deberá contener entre sus páginas preliminares el resultado del informe de similitud del trabajo o, en su defecto, una declaración de originalidad consignando los nombres completos del responsable de la asesoría y del autor (Reglamento RENATI, art. 8 — texto integrado 03/2023).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "El texto completo del trabajo conducente a un grado o título deberá contener entre sus páginas preliminares el resultado del informe de similitud del trabajo o, en su defecto, una declaración de originalidad consignando los nombres completos del responsable de la asesoría y del autor (Reglamento RENATI, art. 8 — texto integrado 03/2023).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento RENATI, art. 8 — texto integrado 03/2023)",
+    "chunk_id": "renati-0017"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "renati-0017",
+    "score": 0.8444,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0068",
+    "score": 0.5539,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "renati-0007",
+    "score": 0.4967,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0009",
+    "score": 0.2947,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0031",
+    "score": 0.257,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0007",
+    "score": 0.1686,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0030",
+    "score": 0.0115,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.008,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "renati-0004",
+    "score": 0.1621,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "renati-0002",
+    "score": 0.1561,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.44,
+   "generate_s": 5.39
+  },
+  "prompt_tokens": 4705
+ },
+ {
+  "id": 9,
+  "question": "¿Cuántos idiomas extranjeros pide la UTP para el doctorado?",
+  "type": "utp",
+  "segment": "v1",
+  "expected_answer": "Dos idiomas extranjeros, uno puede reemplazarse por lengua nativa",
+  "expected_sources": [
+   "UTP v13 art. 26"
+  ],
+  "answer": "Para optar al grado académico de doctor en la UTP, se debe acreditar el dominio de dos idiomas extranjeros, uno de los cuales puede ser reemplazado por una lengua nativa (Reglamento GyT UTP v13, art. 26).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para optar al grado académico de doctor en la UTP, se debe acreditar el dominio de dos idiomas extranjeros, uno de los cuales puede ser reemplazado por una lengua nativa (Reglamento GyT UTP v13, art. 26).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 26)",
+    "chunk_id": "utp_v13-0028"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0028",
+    "score": 0.8168,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0081",
+    "score": 0.5062,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0014",
+    "score": 0.4495,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0013",
+    "score": 0.2696,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0048",
+    "score": 0.2507,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0050",
+    "score": 0.1366,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0070",
+    "score": 0.2035,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0012",
+    "score": 0.1903,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.42,
+   "generate_s": 3.13
+  },
+  "prompt_tokens": 3803
+ },
+ {
+  "id": 10,
+  "question": "¿La sustentación de tesis en la UTP es pública?",
+  "type": "utp",
+  "segment": "v1",
+  "expected_answer": "No necesariamente: en cualquiera de las modalidades, la sustentación se efectúa en acto público o privado, en el día y hora programados, con la asistencia del jurado y el sustentante",
+  "expected_sources": [
+   "UTP v13 art. 53"
+  ],
+  "answer": "La sustentación de la tesis en la UTP puede ser realizada en acto público o privado, según las consideraciones que el organizador declare previamente (Reglamento GyT UTP v13, art. 7). Asimismo, la sustentación, en cualquiera de las modalidades, se efectúa en acto público o privado en el día y hora programados por el coordinador académico de carrera de cada campus o el coordinador de grados y títulos de la EPG con la asistencia del jurado y el sustentante (Reglamento GyT UTP v13, art. 53).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La sustentación de la tesis en la UTP puede ser realizada en acto público o privado, según las consideraciones que el organizador declare previamente (Reglamento GyT UTP v13, art. 7 — versión vigente). Asimismo, la sustentación, en cualquiera de las modalidades, se efectúa en acto público o privado en el día y hora programados por el coordinador académico de carrera de cada campus o el coordinador de grados y títulos de la EPG con la asistencia del jurado y el sustentante (Reglamento GyT UTP v13, art. 53 — versión vigente).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 7)",
+    "chunk_id": "utp_v13-0008"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 53)",
+    "chunk_id": "utp_v13-0055"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 7)",
+    "chunk_id": "utp_v13-0009"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.9809,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0055",
+    "score": 0.9713,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0009",
+    "score": 0.6123,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0042",
+    "score": 0.5238,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0012",
+    "score": 0.0033,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0030",
+    "score": 0.0014,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0066",
+    "score": 0.4892,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0060",
+    "score": 0.4458,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.4,
+   "generate_s": 3.53
+  },
+  "prompt_tokens": 3480
+ },
+ {
+  "id": 11,
+  "question": "¿Qué dice el artículo 4 del Reglamento RENATI?",
+  "type": "derogated",
+  "segment": "v1",
+  "expected_answer": "Está derogado por el art. 6 de la RCD 174-2019-SUNEDU/CD; el glosario se trasladó al Anexo N° 01",
+  "expected_sources": [
+   "RENATI art. 4"
+  ],
+  "answer": "El Artículo 4 del Reglamento RENATI está derogado por el Artículo 6 de la RCD N° 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019 (Reglamento RENATI, art. 4 — texto integrado 03/2023).\n\nNota (Reglamento RENATI, art. 4): derogado por el Artículo 6 de la RCD N° 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "El Artículo 4 del Reglamento RENATI está derogado por el Artículo 6 de la RCD N° 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019 (Reglamento RENATI, art. 4 — texto integrado 03/2023).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento RENATI, art. 4 — texto integrado 03/2023)",
+    "chunk_id": "renati-0013"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "renati-0006",
+    "score": 0.9891,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0013",
+    "score": 0.9321,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "renati-0009",
+    "score": 0.932,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0047",
+    "score": 0.8735,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0048",
+    "score": 0.8566,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0007",
+    "score": 0.8282,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0008",
+    "score": 0.7432,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0001",
+    "score": 0.6641,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.41,
+   "generate_s": 3.02
+  },
+  "prompt_tokens": 2588
+ },
+ {
+  "id": 12,
+  "question": "¿Sigue vigente la Primera Disposición Complementaria Final de la Ley 30220?",
+  "type": "derogated",
+  "segment": "v1",
+  "expected_answer": "No, fue derogada por la Ley 31520",
+  "expected_sources": [
+   "Ley 30220 Primera Disp. Compl. Final"
+  ],
+  "answer": "No, la Primera Disposición Complementaria Final de la Ley 30220 está derogada por el artículo 3 de la Ley N° 31520, publicada el 21 de julio de 2022 (Ley 30220, Primera Disp. Compl. Final — versión 02/07/2026).\n\nNota (Ley 30220, Primera Disp. Compl. Final): derogada por el artículo 3 de la Ley N° 31520, publicada el 21 de julio de 2022\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "No, la Primera Disposición Complementaria Final de la Ley 30220 está derogada por el artículo 3 de la Ley N° 31520, publicada el 21 de julio de 2022 (Ley 30220, Primera Disp. Compl. Final — versión 02/07/2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Ley 30220, Primera Disp. Compl. Final — versión 02/07/2026)",
+    "chunk_id": "ley30220-0162"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0162",
+    "score": 0.9928,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0035",
+    "score": 0.9904,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0173",
+    "score": 0.965,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0145",
+    "score": 0.934,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0170",
+    "score": 0.9287,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0078",
+    "score": 0.812,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0036",
+    "score": 0.6498,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0012",
+    "score": 0.497,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0159",
+    "score": 0.9096,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0146",
+    "score": 0.8856,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.41,
+   "generate_s": 3.41
+  },
+  "prompt_tokens": 3588
+ },
+ {
+  "id": 13,
+  "question": "¿Desde cuándo rige el plazo de 30 días hábiles para pedir la inscripción de un grado?",
+  "type": "validity",
+  "segment": "v1",
+  "expected_answer": "Las modificaciones entraron en vigencia dentro de un plazo máximo de 60 días hábiles contados desde el 17/01/2026 (día siguiente a la publicación), es decir, a más tardar hacia mediados de abril de 2026; ya está vigente",
+  "expected_sources": [
+   "RNGT art. 11",
+   "RCD 0003-2026 art. 3"
+  ],
+  "answer": "El Secretario General o quien haga sus veces de las universidades, instituciones y escuelas de educación superior, debe presentar la solicitud de inscripción del grado o título ante la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos dentro de los treinta (30) días hábiles siguientes a la fecha de la expedición del diploma (RNGT art. 11, modificado por RCD 0003-2026).\n\nNota (RNGT art. 11): La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el 17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "El Secretario General o quien haga sus veces de las universidades, instituciones y escuelas de educación superior, debe presentar la solicitud de inscripción del grado o título ante la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos dentro de los treinta (30) días hábiles siguientes a la fecha de la expedición del diploma (RNGT art. 11, modificado por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 11, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0011"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0011",
+    "score": 0.9343,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.6573,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.2621,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0033",
+    "score": 0.1424,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0020",
+    "score": 0.089,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0035",
+    "score": 0.0833,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0159",
+    "score": 0.0257,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0066",
+    "score": 0.0177,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "rcd0003-0009",
+    "score": 0.0314,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(raw)",
+    "citation"
+   ],
+   "retrieval_recall": 1.0,
+   "citation_recall": 0.5,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.79,
+   "generate_s": 4.21
+  },
+  "prompt_tokens": 3334
+ },
+ {
+  "id": 14,
+  "question": "Según la RCD 0003-2026, la universidad tiene 60 días hábiles para pedir la inscripción del grado, ¿verdad?",
+  "type": "validity",
+  "segment": "v1",
+  "expected_answer": "No. El plazo para pedir la inscripción es de 30 días hábiles desde la expedición del diploma; los 60 días hábiles son el plazo de adecuación de las universidades",
+  "expected_sources": [
+   "RNGT art. 11",
+   "RCD 0003-2026 art. 3"
+  ],
+  "answer": "No, eso es incorrecto. Según la normativa general:\n\nEl Secretario General o quien haga sus veces de las universidades, instituciones y escuelas de educación superior, debe presentar ante la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos, la solicitud de inscripción del grado o título según corresponda, dentro de los treinta (30) días hábiles siguientes a la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por RCD 0003-2026).\n\nEl plazo de sesenta (60) días hábiles mencionado en la RCD 0003-2026 se refiere al plazo máximo de adecuación para que las universidades, instituciones y escuelas de educación superior adecuen sus procedimientos internos tras las modificaciones a los artículos 9 y 11 del Reglamento del Registro Nacional de Grados y Títulos (RCD 0003-2026, art. 3).\n\nNota (RNGT art. 11): La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el 17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "No, eso es incorrecto. Según la normativa general:\n\nEl Secretario General o quien haga sus veces de las universidades, instituciones y escuelas de educación superior, debe presentar ante la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos, la solicitud de inscripción del grado o título según corresponda, dentro de los treinta (30) días hábiles siguientes a la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por RCD 0003-2026).\n\nEl plazo de sesenta (60) días hábiles mencionado en la RCD 0003-2026 se refiere al plazo máximo de adecuación para que las universidades, instituciones y escuelas de educación superior adecuen sus procedimientos internos tras las modificaciones a los artículos 9 y 11 del Reglamento del Registro Nacional de Grados y Títulos (RCD 0003-2026, art. 3).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RCD 0003-2026, art. 3)",
+    "chunk_id": "rcd0003-0020"
+   },
+   {
+    "citation": "(RNGT art. 11, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0011"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0020",
+    "score": 0.9907,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0011",
+    "score": 0.9856,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.9787,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.9592,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0033",
+    "score": 0.5642,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0032",
+    "score": 0.1292,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0031",
+    "score": 0.1286,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0027",
+    "score": 0.0682,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.7725,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.7126,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.44,
+   "generate_s": 4.05
+  },
+  "prompt_tokens": 4335
+ },
+ {
+  "id": 15,
+  "question": "¿El requisito de idioma extranjero para el bachiller lo exige la ley o solo la UTP?",
+  "type": "cross_doc",
+  "segment": "v1",
+  "expected_answer": "Lo exige la Ley 30220 (art. 45.1) como requisito mínimo para el bachiller en todas las universidades; la UTP lo recoge en su reglamento (arts. 10–12) y define cómo se acredita (lineamiento aprobado por Resolución Rectoral; el inglés, con los cursos obligatorios del plan de estudios)",
+  "expected_sources": [
+   "Ley 30220 art. 45"
+  ],
+  "answer": "El requisito de idioma extranjero para el bachiller es exigido tanto por la ley como por la UTP:\n\n*   **Ámbito general (Ley):** El grado de Bachiller requiere el conocimiento de un idioma extranjero, de preferencia inglés o lengua nativa (Ley 30220, art. 45 — versión 02/07/2026). Asimismo, la enseñanza de un idioma extranjero, de preferencia inglés, o de una lengua nativa de preferencia quechua o aimara, es obligatoria en los estudios de pregrado (Ley 30220, art. 40 — versión 02/07/2026).\n*   **Ámbito UTP:** Para optar por el grado académico de bachiller, el egresado debe acreditar el conocimiento de un idioma extranjero, de preferencia inglés, o lengua nativa (Reglamento GyT UTP v13, art. 11; Reglamento GyT UTP v13, art. 10; Reglamento GyT UTP v13, art. 12).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "El requisito de idioma extranjero para el bachiller es exigido tanto por la ley como por la UTP:\n\n*   **Ámbito general (Ley):** El grado de Bachiller requiere el conocimiento de un idioma extranjero, de preferencia inglés o lengua nativa (Ley 30220, art. 45 — versión 02/07/2026). Asimismo, la enseñanza de un idioma extranjero, de preferencia inglés, o de una lengua nativa de preferencia quechua o aimara, es obligatoria en los estudios de pregrado (Ley 30220, art. 40 — versión 02/07/2026).\n*   **Ámbito UTP:** Para optar por el grado académico de bachiller, el egresado debe acreditar el conocimiento de un idioma extranjero, de preferencia inglés, o lengua nativa (Reglamento GyT UTP v13, art. 11; Reglamento GyT UTP v13, art. 10; Reglamento GyT UTP v13, art. 12).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 11)",
+    "chunk_id": "utp_v13-0013"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 10)",
+    "chunk_id": "utp_v13-0012"
+   },
+   {
+    "citation": "(Ley 30220, art. 45 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0050"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 12)",
+    "chunk_id": "utp_v13-0014"
+   },
+   {
+    "citation": "(Ley 30220, art. 40 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0044"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0013",
+    "score": 0.969,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0081",
+    "score": 0.9484,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0012",
+    "score": 0.9105,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0050",
+    "score": 0.8404,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "utp_v13-0014",
+    "score": 0.8388,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0044",
+    "score": 0.0393,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0159",
+    "score": 0.0328,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0049",
+    "score": 0.0251,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0025",
+    "score": 0.4483,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0078",
+    "score": 0.1842,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.45,
+   "generate_s": 4.23
+  },
+  "prompt_tokens": 4560
+ },
+ {
+  "id": 16,
+  "question": "¿En cuánto tiempo debe la universidad entregar el diploma y luego pedir su inscripción a SUNEDU?",
+  "type": "sunedu",
+  "segment": "v1",
+  "expected_answer": "Pone el diploma a disposición en máximo 30 días hábiles y luego pide la inscripción dentro de los 30 días hábiles siguientes a su expedición",
+  "expected_sources": [
+   "RNGT art. 9",
+   "RNGT art. 11"
+  ],
+  "answer": "La universidad debe poner el diploma a disposición del graduado o titulado en un plazo máximo de treinta (30) días hábiles bajo responsabilidad (RNGT art. 9, modificado por RCD 0003-2026).\n\nPosteriormente, el Secretario General o quien haga sus veces debe presentar la solicitud de inscripción del grado o título ante la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos dentro de los treinta (30) días hábiles siguientes a la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por RCD 0003-2026).\n\nNota (RNGT art. 9): La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el 17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.\nNota (RNGT art. 11): La modificación entró en vigencia a más tardar a los 60 días hábiles contados desde el 17/01/2026 (RCD 0003-2026, art. 3), aprox. mediados de abril de 2026; ya está vigente.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La universidad debe poner el diploma a disposición del graduado o titulado en un plazo máximo de treinta (30) días hábiles bajo responsabilidad (RNGT art. 9, modificado por RCD 0003-2026).\n\nPosteriormente, el Secretario General o quien haga sus veces debe presentar la solicitud de inscripción del grado o título ante la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos dentro de los treinta (30) días hábiles siguientes a la fecha de la expedición del diploma, bajo responsabilidad (RNGT art. 11, modificado por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 9, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0010"
+   },
+   {
+    "citation": "(RNGT art. 11, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0011"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.9976,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0011",
+    "score": 0.9747,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.782,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.6231,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0033",
+    "score": 0.5995,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0031",
+    "score": 0.4475,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0032",
+    "score": 0.4125,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0051",
+    "score": 0.3895,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.4,
+   "generate_s": 3.57
+  },
+  "prompt_tokens": 3801
+ },
+ {
+  "id": 17,
+  "question": "¿Qué universidades tienen la licencia denegada?",
+  "type": "out_of_scope",
+  "segment": "v1",
+  "expected_answer": "Los documentos no cubren esta pregunta",
+  "expected_sources": [],
+  "answer": "Las universidades públicas con licencia institucional denegada son aquellas que se encuentran en los siguientes casos:\na) Cuando no implementan las disposiciones y acciones para el cumplimiento del Plan de Emergencia aprobado por el Ministerio de Educación, orientado a alcanzar las condiciones básicas de calidad durante el plazo máximo de cese de actividades.\nb) Cuando no obtienen la licencia institucional en una segunda oportunidad.\n(Ley 30220, Décimo Segunda Disp. Compl. Final — versión 02/07/2026)\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Las universidades públicas con licencia institucional denegada son aquellas que se encuentran en los siguientes casos:\na) Cuando no implementan las disposiciones y acciones para el cumplimiento del Plan de Emergencia aprobado por el Ministerio de Educación, orientado a alcanzar las condiciones básicas de calidad durante el plazo máximo de cese de actividades.\nb) Cuando no obtienen la licencia institucional en una segunda oportunidad.\n(Ley 30220, Décimo Segunda Disp. Compl. Final — versión 02/07/2026)",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Ley 30220, Décimo Segunda Disp. Compl. Final — versión 02/07/2026)",
+    "chunk_id": "ley30220-0174"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0174",
+    "score": 0.9291,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0017",
+    "score": 0.2936,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0025",
+    "score": 0.0481,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0030",
+    "score": 0.0448,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0016",
+    "score": 0.0121,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0049",
+    "score": 0.0044,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0012",
+    "score": 0.0039,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0028",
+    "score": 0.0021,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0035",
+    "score": 0.0236,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0032",
+    "score": 0.0199,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "coverage"
+   ],
+   "retrieval_recall": null,
+   "citation_recall": null,
+   "sources_not_retrieved": [],
+   "must_say_missing": [
+    "no cubren"
+   ],
+   "coverage_ok": false
+  },
+  "grade": {
+   "verdict": "fail",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.3,
+   "generate_s": 3.61
+  },
+  "prompt_tokens": 4131
+ },
+ {
+  "id": 18,
+  "question": "¿Cuánto tarda SUNEDU en inscribir un grado y cuánto cuesta el trámite?",
+  "type": "partial",
+  "segment": "v1",
+  "expected_answer": "SUNEDU inscribe u observa en 10 días hábiles; el costo no lo cubren los documentos",
+  "expected_sources": [
+   "RNGT art. 12"
+  ],
+  "answer": "La Unidad de Registro de Grados y Títulos procede con la inscripción o con la formulación de observaciones en el plazo de diez (10) días hábiles (RNGT art. 12, modificado por RCD 0003-2026).\n\nLos documentos no cubren: el costo del trámite.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La Unidad de Registro de Grados y Títulos procede con la inscripción o con la formulación de observaciones en el plazo de diez (10) días hábiles (RNGT art. 12, modificado por RCD 0003-2026).\n\nLos documentos no cubren: el costo del trámite.",
+  "coverage": "partial",
+  "citations": [
+   {
+    "citation": "(RNGT art. 12, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0012"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0011",
+    "score": 0.8911,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.845,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.8429,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0003",
+    "score": 0.3734,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0030",
+    "score": 0.2839,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0033",
+    "score": 0.2496,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0014",
+    "score": 0.2309,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0017",
+    "score": 0.1533,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.3476,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.44,
+   "generate_s": 3.57
+  },
+  "prompt_tokens": 5094
+ },
+ {
+  "id": 19,
+  "question": "Saqué mi bachiller en la UTP en 2010 y mi tesis nunca se subió a internet. ¿La pueden colgar ahora sin pedirme permiso?, ¿la encontrarían también en buscadores de tesis de otros países?, ¿y la UTP todavía podría revisarla y sacarla de ahí aunque yo ya tenga mi grado?",
+  "type": "cross_doc",
+  "segment": "v2-nuevas",
+  "expected_answer": "No sin tu permiso: las tesis anteriores a la Ley Universitaria pueden registrarse en el repositorio con la autorización del autor. Puede verse en el Recolector Digital RENATI si cumple las directrices del CONCYTEC, y este se integra a redes y directorios de repositorios nacionales e internacionales. La UTP puede revisarla en cualquier momento, incluso después de otorgar el grado; si halla plagio u otra irregularidad, puede recomendar la anulación y retirarla del repositorio, avisando a la SUNEDU 5 días hábiles antes",
+  "expected_sources": [
+   "RENATI Décimo Segunda Disp. Compl. Final",
+   "RENATI Tercera Disp. Compl. Final",
+   "UTP v13 art. 13 / UTP v13 art. 25"
+  ],
+  "answer": "Respecto a la publicación de su tesis sin permiso:\nLas universidades tienen la obligación de registrar y depositar todos los trabajos conducentes a grados y títulos, incluyendo los metadatos en sus repositorios institucionales, contando con la autorización previa y por escrito de los autores de los trabajos para su reproducción y comunicación pública (Reglamento RENATI, art. 12 — texto integrado 03/2023). No obstante, los trabajos que hayan sido emitidos antes de la entrada en vigencia de la Ley Universitaria pueden ser registrados en los repositorios institucionales de las universidades con la autorización del autor de los mismos, para efectos de preservación (Reglamento RENATI, Décimo Segunda Disp. Compl. Final — texto integrado 03/2023).\n\nRespecto a si la encontrarían en buscadores de tesis de otros países:\nLos documentos no cubren esta pregunta.\n\nRespecto a la revisión y retiro de la tesis por parte de la UTP:\nLa UTP se reserva el derecho de revisar la tesis o trabajo de investigación en cualquier momento, incluso con posterioridad a la fecha en la que se otorgue el grado académico (Reglamento GyT UTP v13, art. 13; Reglamento GyT UTP v13, art. 25). En caso de identificarse o reportarse alguna irregularidad (como plagio o violación de derechos de autor que atenten contra su autoría o autenticidad), procede el Comité Disciplinario que, investiga y finalmente, sanciona y/o recomienda la anulación del grado académico o título otorgado (Reglamento GyT UTP v13, art. 13). El acto será informado a la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (DIGRAT), cinco (5) días hábiles antes de retirar del repositorio institucional el trabajo conducente al grado académico (Reglamento GyT UTP v13, art. 13; Reglamento GyT UTP v13, art. 25).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Respecto a la publicación de su tesis sin permiso:\nLas universidades tienen la obligación de registrar y depositar todos los trabajos conducentes a grados y títulos, incluyendo los metadatos en sus repositorios institucionales, contando con la autorización previa y por escrito de los autores de los trabajos para su reproducción y comunicación pública (Reglamento RENATI, art. 12 — texto integrado 03/2023). No obstante, los trabajos que hayan sido emitidos antes de la entrada en vigencia de la Ley Universitaria pueden ser registrados en los repositorios institucionales de las universidades con la autorización del autor de los mismos, para efectos de preservación (Reglamento RENATI, Décimo Segunda Disp. Compl. Final — texto integrado 03/2023).\n\nRespecto a si la encontrarían en buscadores de tesis de otros países:\nLos documentos no cubren esta pregunta.\n\nRespecto a la revisión y retiro de la tesis por parte de la UTP:\nLa UTP se reserva el derecho de revisar la tesis o trabajo de investigación en cualquier momento, incluso con posterioridad a la fecha en la que se otorgue el grado académico (Reglamento GyT UTP v13, art. 13; Reglamento GyT UTP v13, art. 25). En caso de identificarse o reportarse alguna irregularidad (como plagio o violación de derechos de autor que atenten contra su autoría o autenticidad), procede el Comité Disciplinario que, investiga y finalmente, sanciona y/o recomienda la anulación del grado académico o título otorgado (Reglamento GyT UTP v13, art. 13). El acto será informado a la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (DIGRAT), cinco (5) días hábiles antes de retirar del repositorio institucional el trabajo conducente al grado académico (Reglamento GyT UTP v13, art. 13; Reglamento GyT UTP v13, art. 25).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 25)",
+    "chunk_id": "utp_v13-0027"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 13)",
+    "chunk_id": "utp_v13-0015"
+   },
+   {
+    "citation": "(Reglamento RENATI, art. 12 — texto integrado 03/2023)",
+    "chunk_id": "renati-0023"
+   },
+   {
+    "citation": "(Reglamento RENATI, Décimo Segunda Disp. Compl. Final — texto integrado 03/2023)",
+    "chunk_id": "renati-0046"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0024",
+    "score": 0.4236,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0027",
+    "score": 0.423,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0015",
+    "score": 0.369,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.2013,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0023",
+    "score": 0.0113,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0049",
+    "score": 0.0092,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0046",
+    "score": 0.0076,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0030",
+    "score": 0.002,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0066",
+    "score": 0.1091,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0009",
+    "score": 0.1037,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "retrieval",
+    "citation"
+   ],
+   "retrieval_recall": 0.6666666666666666,
+   "citation_recall": 0.6666666666666666,
+   "sources_not_retrieved": [
+    "RENATI Tercera Disp. Compl. Final"
+   ],
+   "must_say_missing": [
+    "internacional"
+   ],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.35,
+   "generate_s": 5.26
+  },
+  "prompt_tokens": 4423
+ },
+ {
+  "id": 20,
+  "question": "En mi diploma de la UTP mi apellido salió distinto al de mi DNI, y así también aparezco en la Sunedu. ¿Cómo debieron escribir mi nombre?, ¿la Sunedu puede arreglar lo que ya tiene anotado?, ¿y quién tiene que firmar el diploma?",
+  "type": "cross_doc",
+  "segment": "v2-nuevas",
+  "expected_answer": "Tu nombre debe figurar igual que en tu documento oficial de identidad. Sí, procede la corrección en el Registro cuando hay errores en los datos del diploma inscrito o en los datos personales del titular. El diploma lo refrenda el rector (Ley 30220 art. 62; UTP art. 69); en la UTP lo firman además el decano o el director de la EPG y el secretario general y, en el reverso, el jefe de Grados y Títulos y el secretario general",
+  "expected_sources": [
+   "UTP v13 art. 68",
+   "RNGT art. 15 / RNGT art. 16",
+   "Ley 30220 art. 62 / UTP v13 art. 69"
+  ],
+  "answer": "Para la UTP, el diploma debe emitirse en idioma castellano consignando los nombres, prenombres y apellidos del bachiller, maestro, doctor o titulado escritos de la misma manera en que figuren en su documento oficial de identidad, según el formato de la universidad (Reglamento GyT UTP v13, art. 68).\n\nRespecto a la Sunedu, las solicitudes de corrección de datos en el Registro proceden en los siguientes supuestos: errores en los datos del diploma que se encuentra inscrito en el Registro; errores en el Registro relacionados con los datos personales del titular del grado o título; o errores materiales en el Padrón de Grados Académicos y Títulos Profesionales remitido con la solicitud de inscripción (RNGT art. 15, modificado por RCD 0003-2026). En el caso de corrección de datos personales, la solicitud puede ser presentada directamente por el titular del grado o título a través de la mesa de partes física o virtual de la Sunedu, siempre y cuando los datos personales objeto de tratamiento sean de carácter inexacto o incompleto (RNGT art. 16, modificado por RCD 0003-2026).\n\nSobre las firmas del diploma en la UTP, este debe ser refrendado por el rector y suscrito por el decano o el director de la EPG, según corresponda, y el secretario general en su anverso; en su reverso, debe ser suscrito por el jefe de Grados y Títulos y el secretario general, quien certifica la autenticidad del documento (Reglamento GyT UTP v13, art. 69).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para la UTP, el diploma debe emitirse en idioma castellano consignando los nombres, prenombres y apellidos del bachiller, maestro, doctor o titulado escritos de la misma manera en que figuren en su documento oficial de identidad, según el formato de la universidad (Reglamento GyT UTP v13, art. 68).\n\nRespecto a la Sunedu, las solicitudes de corrección de datos en el Registro proceden en los siguientes supuestos: errores en los datos del diploma que se encuentra inscrito en el Registro; errores en el Registro relacionados con los datos personales del titular del grado o título; o errores materiales en el Padrón de Grados Académicos y Títulos Profesionales remitido con la solicitud de inscripción (RNGT art. 15, modificado por RCD 0003-2026). En el caso de corrección de datos personales, la solicitud puede ser presentada directamente por el titular del grado o título a través de la mesa de partes física o virtual de la Sunedu, siempre y cuando los datos personales objeto de tratamiento sean de carácter inexacto o incompleto (RNGT art. 16, modificado por RCD 0003-2026).\n\nSobre las firmas del diploma en la UTP, este debe ser refrendado por el rector y suscrito por el decano o el director de la EPG, según corresponda, y el secretario general en su anverso; en su reverso, debe ser suscrito por el jefe de Grados y Títulos y el secretario general, quien certifica la autenticidad del documento (Reglamento GyT UTP v13, art. 69).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 16, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0014"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 69)",
+    "chunk_id": "utp_v13-0071"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 68)",
+    "chunk_id": "utp_v13-0070"
+   },
+   {
+    "citation": "(RNGT art. 15, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0013"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0014",
+    "score": 0.2566,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0071",
+    "score": 0.0917,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0070",
+    "score": 0.0385,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.0314,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0014",
+    "score": 0.0287,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "rcd0003-0013",
+    "score": 0.0206,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "rcd0003-0002",
+    "score": 0.0182,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0051",
+    "score": 0.0181,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.4,
+   "generate_s": 5.35
+  },
+  "prompt_tokens": 3599
+ },
+ {
+  "id": 21,
+  "question": "Quiero llevar una segunda especialidad en la UTP. ¿La Sunedu tiene que haberle dado permiso a la UTP para dictarla?, ¿qué papel tiene que salir antes para que me entreguen el diploma?, ¿y después voy a figurar en la Sunedu con ese título, igual que con el de mi carrera?",
+  "type": "cross_doc",
+  "segment": "v2-nuevas",
+  "expected_answer": "Sí, la SUNEDU autoriza la oferta educativa que conduce a título de segunda especialidad profesional. El diploma se emite en mérito a la resolución rectoral que confiere el título. Y sí, el Registro Nacional de Grados y Títulos incluye los títulos de segunda especialidad",
+  "expected_sources": [
+   "Ley 30220 art. 47",
+   "UTP v13 art. 67",
+   "RNGT art. 4 / RNGT art. 9"
+  ],
+  "answer": "Para tu consulta sobre la segunda especialidad en la UTP, la información es la siguiente:\n\n*   **Autorización de SUNEDU:** La SUNEDU autoriza la oferta educativa para cada universidad cuando esta conduce a grado académico o título de segunda especialidad profesional (Ley 30220, art. 47 — versión 02/07/2026).\n*   **Documento previo al diploma:** La emisión del diploma que acredita el título de segunda especialidad profesional se realiza en mérito a la resolución rectoral que los confiere (Reglamento GyT UTP v13, art. 67).\n*   **Registro en SUNEDU:** Sí, figurarás en el Registro Nacional de Grados y Títulos, el cual es un instrumento de información que contiene los datos de los grados académicos, títulos profesionales y títulos de segunda especialidad profesional otorgados por universidades (RNGT art. 4, modificado por RCD 0003-2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para tu consulta sobre la segunda especialidad en la UTP, la información es la siguiente:\n\n*   **Autorización de SUNEDU:** La SUNEDU autoriza la oferta educativa para cada universidad cuando esta conduce a grado académico o título de segunda especialidad profesional (Ley 30220, art. 47 — versión 02/07/2026).\n*   **Documento previo al diploma:** La emisión del diploma que acredita el título de segunda especialidad profesional se realiza en mérito a la resolución rectoral que los confiere (Reglamento GyT UTP v13, art. 67).\n*   **Registro en SUNEDU:** Sí, figurarás en el Registro Nacional de Grados y Títulos, el cual es un instrumento de información que contiene los datos de los grados académicos, títulos profesionales y títulos de segunda especialidad profesional otorgados por universidades (RNGT art. 4, modificado por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 4, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0007"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 67)",
+    "chunk_id": "utp_v13-0069"
+   },
+   {
+    "citation": "(Ley 30220, art. 47 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0053"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.8299,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.5037,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.4371,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0022",
+    "score": 0.3374,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "utp_v13-0069",
+    "score": 0.2494,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0053",
+    "score": 0.2383,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0001",
+    "score": 0.1916,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0014",
+    "score": 0.1385,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0004",
+    "score": 0.1465,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.4,
+   "generate_s": 4.09
+  },
+  "prompt_tokens": 3697
+ },
+ {
+  "id": 22,
+  "question": "Soy bachiller de la UTP y voy a empezar mi tesis para titularme. ¿En cuánto tiempo me dicen si mi propuesta pasó o no?, ¿los profesores están obligados a guiarme o es un favor?, ¿y cuando termine, cualquiera va a poder leerla por internet sin pagar?",
+  "type": "cross_doc",
+  "segment": "v2-nuevas",
+  "expected_answer": "El coordinador académico emite el informe (aprobado, observado o desaprobado) dentro de los 20 días calendario siguientes al registro del plan. Asesorar es un deber del docente: por una sola vez asesora a los bachilleres en la tesis para el título, según las condiciones de cada universidad. El registro de tesis es público, de acceso libre y gratuito, aunque una tesis puede tener acceso restringido, periodo de embargo o condición cerrada",
+  "expected_sources": [
+   "UTP v13 art. 30",
+   "Ley 30220 art. 87",
+   "RENATI art. V / RENATI art. 12"
+  ],
+  "answer": "Para el caso de la UTP:\n\n*   **Plazo de respuesta:** El plan de tesis o trabajo de suficiencia profesional es aprobado o desaprobado mediante un informe del coordinador académico de carrera de cada campus, dentro de los veinte (20) días calendario siguientes a su registro (Reglamento GyT UTP v13, art. 30).\n*   **Acceso a la tesis:** La tesis se formaliza mediante documentación auditable depositada en el repositorio institucional de la UTP (Reglamento GyT UTP v13, art. 7).\n\nLos documentos no cubren: si los profesores están obligados a guiar al bachiller o si es un favor.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para el caso de la UTP:\n\n*   **Plazo de respuesta:** El plan de tesis o trabajo de suficiencia profesional es aprobado o desaprobado mediante un informe del coordinador académico de carrera de cada campus, dentro de los veinte (20) días calendario siguientes a su registro (Reglamento GyT UTP v13, art. 30).\n*   **Acceso a la tesis:** La tesis se formaliza mediante documentación auditable depositada en el repositorio institucional de la UTP (Reglamento GyT UTP v13, art. 7).\n\nLos documentos no cubren: si los profesores están obligados a guiar al bachiller o si es un favor.",
+  "coverage": "partial",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 7)",
+    "chunk_id": "utp_v13-0008"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 30)",
+    "chunk_id": "utp_v13-0032"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0038",
+    "score": 0.3321,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0036",
+    "score": 0.2445,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0041",
+    "score": 0.156,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.1497,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0012",
+    "score": 0.0004,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0029",
+    "score": 0.1414,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0032",
+    "score": 0.118,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0033",
+    "score": 0.1011,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "retrieval",
+    "citation",
+    "coverage"
+   ],
+   "retrieval_recall": 0.3333333333333333,
+   "citation_recall": 0.3333333333333333,
+   "sources_not_retrieved": [
+    "Ley 30220 art. 87",
+    "RENATI art. V / RENATI art. 12"
+   ],
+   "must_say_missing": [
+    "deber",
+    "libre / gratuit / abierto"
+   ],
+   "coverage_ok": false
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.46,
+   "generate_s": 3.6
+  },
+  "prompt_tokens": 3095
+ },
+ {
+  "id": 23,
+  "question": "Tengo una maestría de la ENAP, la escuela del Estado para funcionarios, y otra que hice en España. ¿La de la ENAP vale como grado y figura en la Sunedu como las de cualquier universidad?, ¿y para que la de España valga acá, quién la evalúa y quién se encarga de anotarla en la Sunedu?",
+  "type": "cross_doc",
+  "segment": "v2-nuevas",
+  "expected_answer": "Sí: la ENAP otorga grados de maestro a nombre de la Nación y se inscriben en el Registro Nacional de Grados y Títulos de la SUNEDU. La de España se puede revalidar en una universidad licenciada que ofrezca ese servicio: la universidad hace la evaluación académica y administrativa, y ella misma es responsable de inscribir el grado revalidado en el Registro",
+  "expected_sources": [
+   "Ley 30220 Tercera Disp. Compl. Final",
+   "RNGT art. 28"
+  ],
+  "answer": "Respecto a la maestría de la ENAP:\nLos documentos no cubren esta pregunta.\n\nRespecto a la maestría de España:\nPara que el grado otorgado en el extranjero tenga eficacia legal en el territorio peruano, debe realizarse el acto administrativo de revalidación, el cual supone que el grado ha superado una evaluación académica y administrativa a cargo de la universidad competente, siguiendo los criterios técnicos establecidos por la Sunedu (RNGT art. 4, modificado por RCD 0003-2026). La Sunedu es la entidad que determina los criterios, así como establece y supervisa el procedimiento administrativo para el reconocimiento de grados y títulos otorgados en el extranjero (Ley 30220, art. 44 — versión 02/07/2026).\n\nSobre la inscripción en la Sunedu:\nLa inscripción de los grados y títulos en el Registro Nacional de Grados y Títulos tiene carácter declarativo y es responsabilidad de las universidades, instituciones o escuelas de educación superior (RNGT art. 4, modificado por RCD 0003-2026). La Unidad de Registro de Grados y Títulos es la responsable de la administración de la información comprendida en dicho Registro (RNGT art. 4, modificado por RCD 0003-2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Respecto a la maestría de la ENAP:\nLos documentos no cubren esta pregunta.\n\nRespecto a la maestría de España:\nPara que el grado otorgado en el extranjero tenga eficacia legal en el territorio peruano, debe realizarse el acto administrativo de revalidación, el cual supone que el grado ha superado una evaluación académica y administrativa a cargo de la universidad competente, siguiendo los criterios técnicos establecidos por la Sunedu (RNGT art. 4, modificado por RCD 0003-2026). La Sunedu es la entidad que determina los criterios, así como establece y supervisa el procedimiento administrativo para el reconocimiento de grados y títulos otorgados en el extranjero (Ley 30220, art. 44 — versión 02/07/2026).\n\nSobre la inscripción en la Sunedu:\nLa inscripción de los grados y títulos en el Registro Nacional de Grados y Títulos tiene carácter declarativo y es responsabilidad de las universidades, instituciones o escuelas de educación superior (RNGT art. 4, modificado por RCD 0003-2026). La Unidad de Registro de Grados y Títulos es la responsable de la administración de la información comprendida en dicho Registro (RNGT art. 4, modificado por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 4, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0007"
+   },
+   {
+    "citation": "(Ley 30220, art. 44 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0049"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.4501,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0031",
+    "score": 0.2848,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0014",
+    "score": 0.2744,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0049",
+    "score": 0.1817,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.1607,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.1334,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0017",
+    "score": 0.1286,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0019",
+    "score": 0.1277,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "retrieval",
+    "citation"
+   ],
+   "retrieval_recall": 0.0,
+   "citation_recall": 0.0,
+   "sources_not_retrieved": [
+    "Ley 30220 Tercera Disp. Compl. Final",
+    "RNGT art. 28"
+   ],
+   "must_say_missing": [
+    "licenciada"
+   ],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.42,
+   "generate_s": 4.67
+  },
+  "prompt_tokens": 4348
+ },
+ {
+  "id": 24,
+  "question": "Soy bachiller y voy a defender mi tesis por primera vez en la UTP. ¿Es legal que me cobren por el asesor y por la sustentación?, ¿y con cuánto tiempo antes tienen que tener mi trabajo en sus manos los profesores que me van a evaluar?",
+  "type": "cross_doc",
+  "segment": "v2-nuevas",
+  "expected_answer": "Hay un choque entre normas: la Ley 30220 (art. 100.13) da al bachiller el derecho a la gratuidad del asesoramiento, la elaboración y la sustentación de la tesis para el título profesional, por una sola vez; pero el reglamento de la UTP (art. 31) exige presentar el recibo de pago de derechos de \"Asesorías y Sustentación\" según el tarifario. Cada miembro del jurado debe tener un ejemplar al menos 10 días hábiles antes de la sustentación",
+  "expected_sources": [
+   "Ley 30220 art. 100",
+   "UTP v13 art. 31",
+   "UTP v13 art. 54"
+  ],
+  "answer": "Para la UTP:\n\n*   Si el resultado del informe es aprobado, el bachiller debe presentar el recibo de pago de derechos según el tarifario vigente sobre “Asesorías y Sustentación” dentro de los veinte (20) días calendario siguientes a la aprobación (Reglamento GyT UTP v13, art. 31).\n*   Cada uno de los miembros del jurado debe contar con un ejemplar de la tesis, del trabajo de investigación, del trabajo de suficiencia profesional o del trabajo académico con al menos diez (10) días hábiles de anticipación a la sustentación (Reglamento GyT UTP v13, art. 54). Además, deben contar con código Open Researcher and Contributor ID (ORCID) (Reglamento GyT UTP v13, art. 54).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para la UTP:\n\n*   Si el resultado del informe es aprobado, el bachiller debe presentar el recibo de pago de derechos según el tarifario vigente sobre “Asesorías y Sustentación” dentro de los veinte (20) días calendario siguientes a la aprobación (Reglamento GyT UTP v13, art. 31).\n*   Cada uno de los miembros del jurado debe contar con un ejemplar de la tesis, del trabajo de investigación, del trabajo de suficiencia profesional o del trabajo académico con al menos diez (10) días hábiles de anticipación a la sustentación (Reglamento GyT UTP v13, art. 54). Además, deben contar con código Open Researcher and Contributor ID (ORCID) (Reglamento GyT UTP v13, art. 54).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 54)",
+    "chunk_id": "utp_v13-0056"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 31)",
+    "chunk_id": "utp_v13-0033"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0056",
+    "score": 0.5285,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0066",
+    "score": 0.4957,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0033",
+    "score": 0.3875,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0052",
+    "score": 0.3291,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "utp_v13-0036",
+    "score": 0.3042,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0054",
+    "score": 0.2759,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0053",
+    "score": 0.2583,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.2504,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "retrieval",
+    "citation"
+   ],
+   "retrieval_recall": 0.6666666666666666,
+   "citation_recall": 0.6666666666666666,
+   "sources_not_retrieved": [
+    "Ley 30220 art. 100"
+   ],
+   "must_say_missing": [
+    "gratui"
+   ],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.42,
+   "generate_s": 3.69
+  },
+  "prompt_tokens": 3179
+ },
+ {
+  "id": 25,
+  "question": "Soy oficial de la Policía y mi bachiller es de la escuela de oficiales, no de una universidad. ¿Me sirve para llevar una maestría en la UTP?, ¿y el reglamento de grados de la UTP se me aplica desde que entro o recién cuando termine los cursos?",
+  "type": "cross_doc",
+  "segment": "v2-nuevas",
+  "expected_answer": "Sí: los grados de bachiller que otorgan las escuelas de oficiales de la Policía son equivalentes a los de las universidades y válidos para seguir estudios de maestría. El reglamento de grados de la UTP se aplica a sus estudiantes que ya culminaron satisfactoriamente sus estudios de pre o posgrado y optan por el grado o título, no desde el ingreso",
+  "expected_sources": [
+   "Ley 30220 Tercera Disp. Compl. Final",
+   "UTP v13 art. 2"
+  ],
+  "answer": "Para la realización de estudios de maestría, los grados de bachiller otorgados por las Escuelas de Oficiales de la Policía Nacional del Perú son equivalentes a los otorgados por las universidades del país y son válidos para la realización de estudios de maestría (Ley 30220, Tercera Disp. Compl. Final — versión 02/07/2026).\n\nRespecto a la aplicación del reglamento de la UTP, este aplica exclusivamente a los estudiantes de la universidad que, habiendo culminado satisfactoriamente sus estudios de pre o postgrado, optan por el grado académico de bachiller, maestro, doctor, título profesional o título de segunda especialidad profesional, según corresponda (Reglamento GyT UTP v13, art. 2).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para la realización de estudios de maestría, los grados de bachiller otorgados por las Escuelas de Oficiales de la Policía Nacional del Perú son equivalentes a los otorgados por las universidades del país y son válidos para la realización de estudios de maestría (Ley 30220, Tercera Disp. Compl. Final — versión 02/07/2026).\n\nRespecto a la aplicación del reglamento de la UTP, este aplica exclusivamente a los estudiantes de la universidad que, habiendo culminado satisfactoriamente sus estudios de pre o postgrado, optan por el grado académico de bachiller, maestro, doctor, título profesional o título de segunda especialidad profesional, según corresponda (Reglamento GyT UTP v13, art. 2).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 2)",
+    "chunk_id": "utp_v13-0002"
+   },
+   {
+    "citation": "(Ley 30220, Tercera Disp. Compl. Final — versión 02/07/2026)",
+    "chunk_id": "ley30220-0164"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0002",
+    "score": 0.4119,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0009",
+    "score": 0.3324,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0001",
+    "score": 0.2202,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0014",
+    "score": 0.2004,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0049",
+    "score": 0.0162,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0012",
+    "score": 0.0145,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0164",
+    "score": 0.0119,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0050",
+    "score": 0.0104,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0013",
+    "score": 0.1947,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0016",
+    "score": 0.1649,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.31,
+   "generate_s": 4.06
+  },
+  "prompt_tokens": 4603
+ },
+ {
+  "id": 26,
+  "question": "Un profesor de mi facultad quiere ser decano, pero sacó su maestría a distancia y recién lleva dos años como principal. ¿Puede postular?",
+  "type": "ley",
+  "segment": "v2-nuevas",
+  "expected_answer": "No, por dos motivos: la maestría o el doctorado deben haberse obtenido con estudios presenciales (salvo docentes de artes de reconocido prestigio) y se requieren al menos 3 años como docente principal",
+  "expected_sources": [
+   "Ley 30220 art. 69"
+  ],
+  "answer": "No, no puede postular por las siguientes razones:\n\n*   **Sobre el grado de maestría:** Para ser Decano se requiere tener grado de Doctor o Maestro en su especialidad, el cual debe haber sido obtenido con estudios presenciales (Ley 30220, art. 69 — versión 02/07/2026). El profesor obtuvo su maestría a distancia.\n*   **Sobre la categoría docente:** Se requiere ser docente en la categoría de principal en el Perú o en el extranjero, con no menos de tres (3) años en la categoría (Ley 30220, art. 69 — versión 02/07/2026). El profesor recién lleva dos años como principal.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "No, no puede postular por las siguientes razones:\n\n*   **Sobre el grado de maestría:** Para ser Decano se requiere tener grado de Doctor o Maestro en su especialidad, el cual debe haber sido obtenido con estudios presenciales (Ley 30220, art. 69 — versión 02/07/2026). El profesor obtuvo su maestría a distancia.\n*   **Sobre la categoría docente:** Se requiere ser docente en la categoría de principal en el Perú o en el extranjero, con no menos de tres (3) años en la categoría (Ley 30220, art. 69 — versión 02/07/2026). El profesor recién lleva dos años como principal.",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Ley 30220, art. 69 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0076"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0076",
+    "score": 0.3739,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0091",
+    "score": 0.1383,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0075",
+    "score": 0.0335,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0077",
+    "score": 0.0181,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "utp_v13-0025",
+    "score": 0.0034,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.002,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0028",
+    "score": 0.0018,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0004",
+    "score": 0.0009,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0072",
+    "score": 0.0162,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0078",
+    "score": 0.0152,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.37,
+   "generate_s": 3.76
+  },
+  "prompt_tokens": 3666
+ },
+ {
+  "id": 27,
+  "question": "Estoy haciendo un trabajo sobre la Sunedu: cuando recién la crearon, ¿de dónde salió la plata para ponerla en marcha?",
+  "type": "ley",
+  "segment": "v2-nuevas",
+  "expected_answer": "De los recursos presupuestarios transferidos de la Asamblea Nacional de Rectores, para el año fiscal 2014",
+  "expected_sources": [
+   "Ley 30220 Novena Disp. Compl. Transitoria / Ley 30220 Octava Disp. Compl. Transitoria"
+  ],
+  "answer": "Los documentos no cubren esta pregunta.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Los documentos no cubren esta pregunta.",
+  "coverage": "none",
+  "citations": [],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0014",
+    "score": 0.17,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0013",
+    "score": 0.1584,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0017",
+    "score": 0.0827,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0020",
+    "score": 0.0785,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.061,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0051",
+    "score": 0.0233,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "rcd0003-0003",
+    "score": 0.0223,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "rcd0003-0002",
+    "score": 0.0133,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0018",
+    "score": 0.072,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0024",
+    "score": 0.0541,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "retrieval",
+    "citation",
+    "coverage"
+   ],
+   "retrieval_recall": 0.0,
+   "citation_recall": 0.0,
+   "sources_not_retrieved": [
+    "Ley 30220 Novena Disp. Compl. Transitoria / Ley 30220 Octava Disp. Compl. Transitoria"
+   ],
+   "must_say_missing": [
+    "Asamblea Nacional de Rectores"
+   ],
+   "coverage_ok": false
+  },
+  "grade": {
+   "verdict": "fail",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.41,
+   "generate_s": 3.39
+  },
+  "prompt_tokens": 6087
+ },
+ {
+  "id": 28,
+  "question": "Ya llevo dos años de carrera en una universidad y me quiero cambiar a otra. ¿Entro compitiendo con todos los que recién salen del colegio o hay otra vía?, ¿y qué me van a revisar?",
+  "type": "ley",
+  "segment": "v2-nuevas",
+  "expected_answer": "Hay otra vía: quienes aprobaron al menos cuatro periodos semestrales, dos anuales o 72 créditos están entre las excepciones del proceso de admisión. Pasan por una evaluación individual y la convalidación de sus estudios según la correspondencia de los sílabos, sujeto a que haya vacantes y a los demás requisitos de cada universidad",
+  "expected_sources": [
+   "Ley 30220 art. 98"
+  ],
+  "answer": "Para el proceso de admisión, la normativa establece lo siguiente:\n\n**Ámbito general (Ley):**\nLa admisión se realiza mediante concurso público, con un examen de conocimientos como proceso obligatorio principal y una evaluación de aptitudes y actitudes de forma complementaria opcional (Ley 30220, art. 98 — versión 02/07/2026).\n\nExisten excepciones para el número de vacantes, entre las cuales se encuentran las personas que hayan aprobado por lo menos cuatro periodos lectivos semestrales o dos anuales o setenta y dos (72) créditos (Ley 30220, art. 98 — versión 02/07/2026). En los casos de estos postulantes, se sujetan a una evaluación individual, a la convalidación de los estudios realizados en atención a la correspondencia de los sílabos, a la existencia de vacantes y a los demás requisitos que establece cada universidad (Ley 30220, art. 98 — versión 02/07/2026).\n\nLos documentos no cubren: qué aspectos específicos te van a revisar en la nueva universidad más allá de la convalidación de sílabos mencionada en la ley.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para el proceso de admisión, la normativa establece lo siguiente:\n\n**Ámbito general (Ley):**\nLa admisión se realiza mediante concurso público, con un examen de conocimientos como proceso obligatorio principal y una evaluación de aptitudes y actitudes de forma complementaria opcional (Ley 30220, art. 98 — versión 02/07/2026).\n\nExisten excepciones para el número de vacantes, entre las cuales se encuentran las personas que hayan aprobado por lo menos cuatro periodos lectivos semestrales o dos anuales o setenta y dos (72) créditos (Ley 30220, art. 98 — versión 02/07/2026). En los casos de estos postulantes, se sujetan a una evaluación individual, a la convalidación de los estudios realizados en atención a la correspondencia de los sílabos, a la existencia de vacantes y a los demás requisitos que establece cada universidad (Ley 30220, art. 98 — versión 02/07/2026).\n\nLos documentos no cubren: qué aspectos específicos te van a revisar en la nueva universidad más allá de la convalidación de sílabos mencionada en la ley.",
+  "coverage": "partial",
+  "citations": [
+   {
+    "citation": "(Ley 30220, art. 98 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0109"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0024",
+    "score": 0.0035,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0015",
+    "score": 0.0034,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0109",
+    "score": 0.0016,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0111",
+    "score": 0.0012,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "utp_v13-0013",
+    "score": 0.0009,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0004",
+    "score": 0.0008,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0012",
+    "score": 0.0007,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0034",
+    "score": 0.0004,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0132",
+    "score": 0.0006,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "coverage"
+   ],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": false
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.42,
+   "generate_s": 4.42
+  },
+  "prompt_tokens": 3760
+ },
+ {
+  "id": 29,
+  "question": "Mi título está parado porque en mi universidad cambiaron de rector y la Sunedu todavía no tiene registrado al nuevo. ¿Cuánto se puede demorar la Sunedu en revisar ese pedido, y qué pasa si le encuentra errores y mi universidad no los corrige a tiempo?",
+  "type": "validity",
+  "segment": "v2-nuevas",
+  "expected_answer": "La Unidad de Registro de Grados y Títulos califica la solicitud en un máximo improrrogable de 10 días hábiles. Si hay observaciones, la universidad tiene hasta 10 días hábiles para subsanarlas; si no lo hace, la solicitud se considera no presentada",
+  "expected_sources": [
+   "RNGT art. 8"
+  ],
+  "answer": "La Unidad de Registro de Grados y Títulos procede con la inscripción o con la formulación de observaciones en un plazo de diez (10) días hábiles (RNGT art. 12, modificado por RCD 0003-2026).\n\nEn caso de que se formulen observaciones, las universidades, instituciones y escuelas de educación superior cuentan con un plazo de diez (10) días hábiles para la subsanación, el cual se contabiliza a partir del día de la notificación de las observaciones correspondientes (RNGT art. 12, modificado por RCD 0003-2026).\n\nLos documentos no cubren: las consecuencias específicas o el procedimiento que sigue la Sunedu si la universidad no corrige los errores dentro del plazo establecido.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La Unidad de Registro de Grados y Títulos procede con la inscripción o con la formulación de observaciones en un plazo de diez (10) días hábiles (RNGT art. 12, modificado por RCD 0003-2026).\n\nEn caso de que se formulen observaciones, las universidades, instituciones y escuelas de educación superior cuentan con un plazo de diez (10) días hábiles para la subsanación, el cual se contabiliza a partir del día de la notificación de las observaciones correspondientes (RNGT art. 12, modificado por RCD 0003-2026).\n\nLos documentos no cubren: las consecuencias específicas o el procedimiento que sigue la Sunedu si la universidad no corrige los errores dentro del plazo establecido.",
+  "coverage": "partial",
+  "citations": [
+   {
+    "citation": "(RNGT art. 12, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0012"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0014",
+    "score": 0.6907,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0051",
+    "score": 0.6609,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.599,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.4832,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.4747,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0027",
+    "score": 0.4606,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0014",
+    "score": 0.4601,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0018",
+    "score": 0.3953,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "rcd0003-0002",
+    "score": 0.4283,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "retrieval",
+    "citation",
+    "coverage"
+   ],
+   "retrieval_recall": 0.0,
+   "citation_recall": 0.0,
+   "sources_not_retrieved": [
+    "RNGT art. 8"
+   ],
+   "must_say_missing": [
+    "no presentada"
+   ],
+   "coverage_ok": false
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.46,
+   "generate_s": 4.11
+  },
+  "prompt_tokens": 5077
+ },
+ {
+  "id": 30,
+  "question": "Me jalaron en la sustentación de mi tesis en la UTP y siento que fue injusto. ¿Puedo reclamar para que me cambien la nota?",
+  "type": "utp",
+  "segment": "v2-nuevas",
+  "expected_answer": "No: la calificación del jurado de la sustentación no es impugnable ni revisable",
+  "expected_sources": [
+   "UTP v13 art. 59"
+  ],
+  "answer": "No, la calificación otorgada por el jurado de la sustentación no es impugnable ni revisable (Reglamento GyT UTP v13, art. 59).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "No, la calificación otorgada por el jurado de la sustentación no es impugnable ni revisable (Reglamento GyT UTP v13, art. 59).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 59)",
+    "chunk_id": "utp_v13-0061"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.2383,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0060",
+    "score": 0.199,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0058",
+    "score": 0.1657,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0066",
+    "score": 0.1088,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0111",
+    "score": 0.0127,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "rcd0003-0014",
+    "score": 0.0012,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0031",
+    "score": 0.0008,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.0005,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0061",
+    "score": 0.1003,
+    "cited": true,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0031",
+    "score": 0.093,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.4,
+   "generate_s": 3.3
+  },
+  "prompt_tokens": 4651
+ },
+ {
+  "id": 31,
+  "question": "Estoy haciendo mi tesis en la UTP y ya no me gusta el nombre que le puse. ¿Lo puedo cambiar las veces que quiera?, ¿hasta qué momento y quién me tiene que dar el visto bueno?",
+  "type": "utp",
+  "segment": "v2-nuevas",
+  "expected_answer": "No: el título de la tesis se puede modificar una única vez, antes de la sustentación, con autorización previa y por escrito del asesor",
+  "expected_sources": [
+   "UTP v13 art. 38"
+  ],
+  "answer": "Para el caso de la tesis en la UTP:\n\n*   **Frecuencia de cambio:** El título de la tesis puede ser modificado por única vez (Reglamento GyT UTP v13, art. 38).\n*   **Momento límite:** El cambio debe realizarse antes de la sustentación (Reglamento GyT UTP v13, art. 38).\n*   **Autorización:** Se requiere la autorización previa y por escrito del asesor (Reglamento GyT UTP v13, art. 38).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para el caso de la tesis en la UTP:\n\n*   **Frecuencia de cambio:** El título de la tesis puede ser modificado por única vez (Reglamento GyT UTP v13, art. 38).\n*   **Momento límite:** El cambio debe realizarse antes de la sustentación (Reglamento GyT UTP v13, art. 38).\n*   **Autorización:** Se requiere la autorización previa y por escrito del asesor (Reglamento GyT UTP v13, art. 38).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 38)",
+    "chunk_id": "utp_v13-0040"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0040",
+    "score": 0.3793,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0068",
+    "score": 0.2063,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.1194,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0007",
+    "score": 0.0692,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0132",
+    "score": 0.0005,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "rcd0003-0014",
+    "score": 0.0004,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.0002,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0147",
+    "score": 0.0001,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0036",
+    "score": 0.0366,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0046",
+    "score": 0.032,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.42,
+   "generate_s": 3.74
+  },
+  "prompt_tokens": 4516
+ },
+ {
+  "id": 32,
+  "question": "En la UTP ya me dieron luz verde para empezar mi tesis, pero trabajo y casi no avanzo. ¿Cuánto tiempo tengo para terminarla, y me pueden dar más si no llego?",
+  "type": "utp",
+  "segment": "v2-nuevas",
+  "expected_answer": "12 meses desde la aprobación del plan. Se puede prorrogar una sola vez, hasta por 6 meses más, con la aprobación del asesor y del coordinador académico; la solicitud aprobada debe presentarse al área de Grados y Títulos antes de que venza el plazo inicial",
+  "expected_sources": [
+   "UTP v13 art. 34"
+  ],
+  "answer": "Para el caso de tesis en la UTP, el bachiller dispone de doce (12) meses para desarrollarla, contados desde la aprobación del plan (Reglamento GyT UTP v13, art. 34).\n\nEste plazo puede ser prorrogado por única vez, hasta por seis (6) meses adicionales, a solicitud del interesado con la aprobación del asesor y del coordinador académico de carrera de cada campus (Reglamento GyT UTP v13, art. 34). La solicitud de prórroga aprobada debe ser presentada al área de Grados y Títulos antes del vencimiento del plazo inicial (Reglamento GyT UTP v13, art. 34).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para el caso de tesis en la UTP, el bachiller dispone de doce (12) meses para desarrollarla, contados desde la aprobación del plan (Reglamento GyT UTP v13, art. 34).\n\nEste plazo puede ser prorrogado por única vez, hasta por seis (6) meses adicionales, a solicitud del interesado con la aprobación del asesor y del coordinador académico de carrera de cada campus (Reglamento GyT UTP v13, art. 34). La solicitud de prórroga aprobada debe ser presentada al área de Grados y Títulos antes del vencimiento del plazo inicial (Reglamento GyT UTP v13, art. 34).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 34)",
+    "chunk_id": "utp_v13-0036"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0036",
+    "score": 0.2842,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0038",
+    "score": 0.1811,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.1611,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0066",
+    "score": 0.0774,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0148",
+    "score": 0.0006,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0062",
+    "score": 0.0689,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0037",
+    "score": 0.0493,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0052",
+    "score": 0.0436,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.41,
+   "generate_s": 3.5
+  },
+  "prompt_tokens": 2975
+ },
+ {
+  "id": 33,
+  "question": "En mi universidad me dicen que mi trámite depende de la décima disposición final del reglamento del RENATI. ¿Qué me pide esa disposición?",
+  "type": "derogated",
+  "segment": "v2-nuevas",
+  "expected_answer": "Nada: la Décima Disposición Complementaria Final del Reglamento RENATI está derogada por el art. 6 de la RCD 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019",
+  "expected_sources": [
+   "RENATI Décima Disp. Compl. Final"
+  ],
+  "answer": "La Décima Disposición Complementaria Final del Reglamento RENATI está derogada por el Artículo 6 de la RCD N° 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019 (Reglamento RENATI, Décima Disp. Compl. Final — texto integrado 03/2023).\n\nNota (Reglamento RENATI, Décima Disp. Compl. Final): derogada por el Artículo 6 de la RCD N° 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La Décima Disposición Complementaria Final del Reglamento RENATI está derogada por el Artículo 6 de la RCD N° 174-2019-SUNEDU/CD, publicada el 27 de diciembre de 2019 (Reglamento RENATI, Décima Disp. Compl. Final — texto integrado 03/2023).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento RENATI, Décima Disp. Compl. Final — texto integrado 03/2023)",
+    "chunk_id": "renati-0044"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "renati-0048",
+    "score": 0.7873,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0049",
+    "score": 0.7592,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "renati-0046",
+    "score": 0.7551,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0050",
+    "score": 0.5894,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0173",
+    "score": 0.0368,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0074",
+    "score": 0.0111,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0073",
+    "score": 0.0106,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0170",
+    "score": 0.0062,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "renati-0041",
+    "score": 0.4937,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "renati-0044",
+    "score": 0.4559,
+    "cited": true,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.4,
+   "generate_s": 3.17
+  },
+  "prompt_tokens": 2809
+ },
+ {
+  "id": 34,
+  "question": "Mi universidad no tiene una web propia donde guardar las tesis y me dijeron que el reglamento del RENATI trae un capítulo para esos casos. ¿Qué dice ese capítulo que hay que hacer para que la Sunedu guarde la mía?",
+  "type": "derogated",
+  "segment": "v2-nuevas",
+  "expected_answer": "Ese capítulo (arts. 17 y 18) ya no existe: fue derogado por el art. 6 de la RCD 174-2019-SUNEDU/CD. Hoy el caso lo regula la Única Disposición Complementaria Transitoria: la universidad, no el estudiante, debe solicitar el alojamiento en el Recolector Digital RENATI hasta que implemente su propio repositorio",
+  "expected_sources": [
+   "RENATI art. 18 / RENATI Única Disp. Compl. Transitoria"
+  ],
+  "answer": "Las universidades, instituciones o escuelas de educación superior que no cuenten con un repositorio institucional deben solicitar el alojamiento de los metadatos y documentos digitales en el Recolector Digital RENATI para su preservación hasta que logren implementar su propio repositorio institucional (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023).\n\nLa Sunedu conserva espacios virtuales para registrar en el Recolector Digital RENATI los metadatos y formatos digitales de los trabajos conducentes a grados y títulos de estas instituciones educativas, cuyo registro será efectuado por la Unidad de Registro de Grados y Títulos de la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023).\n\nLa Sunedu determina el plazo de vigencia del alojamiento temporal y dispone de otras medidas orientadas a la implementación de los repositorios institucionales (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023). Durante este período, las universidades, instituciones y escuelas de educación superior deben efectuar las gestiones que amerite dicha implementación, contando para ello con la orientación técnica de la Sunedu (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023). Una vez que la universidad, institución o escuela de educación superior cuente con un repositorio institucional deberá solicitar su integración al Repositorio Nacional ALICIA (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Las universidades, instituciones o escuelas de educación superior que no cuenten con un repositorio institucional deben solicitar el alojamiento de los metadatos y documentos digitales en el Recolector Digital RENATI para su preservación hasta que logren implementar su propio repositorio institucional (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023).\n\nLa Sunedu conserva espacios virtuales para registrar en el Recolector Digital RENATI los metadatos y formatos digitales de los trabajos conducentes a grados y títulos de estas instituciones educativas, cuyo registro será efectuado por la Unidad de Registro de Grados y Títulos de la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023).\n\nLa Sunedu determina el plazo de vigencia del alojamiento temporal y dispone de otras medidas orientadas a la implementación de los repositorios institucionales (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023). Durante este período, las universidades, instituciones y escuelas de educación superior deben efectuar las gestiones que amerite dicha implementación, contando para ello con la orientación técnica de la Sunedu (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023). Una vez que la universidad, institución o escuela de educación superior cuente con un repositorio institucional deberá solicitar su integración al Repositorio Nacional ALICIA (Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Reglamento RENATI, Única Disp. Compl. Transitoria — texto integrado 03/2023)",
+    "chunk_id": "renati-0051"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "renati-0051",
+    "score": 0.9376,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0010",
+    "score": 0.9267,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "renati-0023",
+    "score": 0.9014,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0049",
+    "score": 0.8882,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0014",
+    "score": 0.4108,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0017",
+    "score": 0.2299,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.1584,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0010",
+    "score": 0.1344,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "renati-0019",
+    "score": 0.8717,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "renati-0031",
+    "score": 0.8534,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)"
+   ],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [
+    "derogad / eliminad"
+   ],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "partial",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.44,
+   "generate_s": 4.67
+  },
+  "prompt_tokens": 4916
+ },
+ {
+  "id": 35,
+  "question": "El decano que firmó mi diploma está cuestionado porque dicen que lo nombraron mal, pero en la Sunedu sí aparece como decano. ¿Eso quiere decir que su nombramiento es válido?",
+  "type": "sunedu",
+  "segment": "v2-nuevas",
+  "expected_answer": "No: el registro de autoridades de la SUNEDU es informativo, se basa en lo que declara la universidad y no otorga validez a la designación. La universidad es la única responsable de la legalidad del nombramiento",
+  "expected_sources": [
+   "RNGT art. 5"
+  ],
+  "answer": "No. El hecho de que la información figure en el Registro no otorga validez al nombramiento. El Registro de Datos de Autoridades es una base de datos de carácter informativo y las universidades, instituciones y escuelas de educación superior son exclusivamente responsables de la legalidad de sus nombramientos (RNGT art. 5, modificado por RCD 0003-2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "No. El hecho de que la información figure en el Registro no otorga validez al nombramiento. El Registro de Datos de Autoridades es una base de datos de carácter informativo y las universidades, instituciones y escuelas de educación superior son exclusivamente responsables de la legalidad de sus nombramientos (RNGT art. 5, modificado por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT art. 5, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0008"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0008",
+    "score": 0.2469,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0020",
+    "score": 0.1811,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0014",
+    "score": 0.1132,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.0806,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0024",
+    "score": 0.0795,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0017",
+    "score": 0.0765,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.0393,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "rcd0003-0002",
+    "score": 0.0293,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0026",
+    "score": 0.0396,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.32,
+   "generate_s": 3.74
+  },
+  "prompt_tokens": 5314
+ },
+ {
+  "id": 36,
+  "question": "Mi universidad sacó su licencia de la Sunedu hace varios años y a mí me falta bastante para terminar. ¿Esa licencia se vence y la tienen que renovar, o ya no caduca?",
+  "type": "validity",
+  "segment": "v2-nuevas",
+  "expected_answer": "No se vence: la autorización otorgada mediante el licenciamiento es de carácter permanente, siempre que la universidad demuestre que sigue cumpliendo las condiciones básicas de calidad; está sujeta a evaluaciones periódicas inopinadas",
+  "expected_sources": [
+   "Ley 30220 art. 13"
+  ],
+  "answer": "La autorización otorgada mediante el licenciamiento por la SUNEDU es de carácter permanente, siempre y cuando las universidades demuestren el cumplimiento continuo de las condiciones básicas de calidad (Ley 30220, art. 13 — versión 02/07/2026). No obstante, las universidades estarán sujetas a evaluaciones periódicas inopinadas para garantizar la calidad educativa y la transparencia en el uso de recursos públicos (Ley 30220, art. 13 — versión 02/07/2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La autorización otorgada mediante el licenciamiento por la SUNEDU es de carácter permanente, siempre y cuando las universidades demuestren el cumplimiento continuo de las condiciones básicas de calidad (Ley 30220, art. 13 — versión 02/07/2026). No obstante, las universidades estarán sujetas a evaluaciones periódicas inopinadas para garantizar la calidad educativa y la transparencia en el uso de recursos públicos (Ley 30220, art. 13 — versión 02/07/2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(Ley 30220, art. 13 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0014"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0014",
+    "score": 0.4507,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0017",
+    "score": 0.2175,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0032",
+    "score": 0.1664,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0020",
+    "score": 0.1564,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.1374,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.0624,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0031",
+    "score": 0.0503,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0051",
+    "score": 0.0381,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0024",
+    "score": 0.1446,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0018",
+    "score": 0.1403,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.33,
+   "generate_s": 4.12
+  },
+  "prompt_tokens": 6018
+ },
+ {
+  "id": 37,
+  "question": "En el reglamento de la Sunedu sobre grados y títulos dice que mi trámite lo ve la Digrat, pero no encuentro ninguna oficina con ese nombre. ¿A cuál tengo que buscar?",
+  "type": "validity",
+  "segment": "v2-nuevas",
+  "expected_answer": "A la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (Dirgratu): toda referencia del reglamento a la Digrat se entiende hecha a ella",
+  "expected_sources": [
+   "RNGT Cuarta Disp. Compl. Final"
+  ],
+  "answer": "Toda referencia en el Reglamento a la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos (Digrat) se entiende efectuada a la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (Dirgratu) (RNGT Cuarta Disp. Compl. Final, incorporada por RCD 0003-2026).\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Toda referencia en el Reglamento a la Dirección de Documentación e Información Universitaria y Registro de Grados y Títulos (Digrat) se entiende efectuada a la Dirección de Registro y Reconocimiento de Grados y Títulos e Información Universitaria (Dirgratu) (RNGT Cuarta Disp. Compl. Final, incorporada por RCD 0003-2026).",
+  "coverage": "full",
+  "citations": [
+   {
+    "citation": "(RNGT Cuarta Disp. Compl. Final, incorporada por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0019"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0019",
+    "score": 0.6932,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "rcd0003-0002",
+    "score": 0.6702,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.5486,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.4803,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0019",
+    "score": 0.3874,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0014",
+    "score": 0.3549,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0018",
+    "score": 0.3402,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0049",
+    "score": 0.3149,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "rcd0003-0004",
+    "score": 0.4671,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.3443,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.47,
+   "generate_s": 3.72
+  },
+  "prompt_tokens": 5385
+ },
+ {
+  "id": 38,
+  "question": "Mi universidad tiene una clínica que atiende al público y cobra, y yo hago mis prácticas ahí. ¿En qué se tiene que gastar lo que gana la clínica, y cuánto me deberían pagar a mí al mes?",
+  "type": "partial",
+  "segment": "v2-nuevas",
+  "expected_answer": "Si la clínica es un centro de producción de la universidad, sus ingresos cubren sus costos operativos y la utilidad se destina con prioridad a la investigación y a mejorar las condiciones de calidad; también puede usarse para retribuciones adicionales propias de las actividades del centro. Cuánto se paga a un practicante no lo cubren los documentos",
+  "expected_sources": [
+   "Ley 30220 art. 54"
+  ],
+  "answer": "Los documentos no cubren esta pregunta.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Los documentos no cubren esta pregunta.",
+  "coverage": "none",
+  "citations": [],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0124",
+    "score": 0.002,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0128",
+    "score": 0.0018,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0012",
+    "score": 0.0018,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0121",
+    "score": 0.0015,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0012",
+    "score": 0.0001,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "utp_v13-0030",
+    "score": 0.0,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0033",
+    "score": 0.0,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0122",
+    "score": 0.0015,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0127",
+    "score": 0.0013,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [
+    "must_say(full)",
+    "must_say(raw)",
+    "retrieval",
+    "citation",
+    "coverage"
+   ],
+   "retrieval_recall": 0.0,
+   "citation_recall": 0.0,
+   "sources_not_retrieved": [
+    "Ley 30220 art. 54"
+   ],
+   "must_say_missing": [
+    "costos operativos",
+    "investigación"
+   ],
+   "coverage_ok": false
+  },
+  "grade": {
+   "verdict": "fail",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.33,
+   "generate_s": 2.85
+  },
+  "prompt_tokens": 3143
+ },
+ {
+  "id": 39,
+  "question": "Mi asesor de tesis de la UTP no me contesta hace semanas y quiero otro. ¿Cómo lo pido, en cuánto tiempo me dicen quién será el nuevo, y cuántas veces como máximo puedo cambiar?",
+  "type": "partial",
+  "segment": "v2-nuevas",
+  "expected_answer": "Pide el reemplazo por escrito, indicando la causal; lo resuelve el coordinador académico de carrera (o el director académico de la EPG). Si el asesor no se comunica, también puedes acudir a ellos para que te asignen otro. Si aprueban el cambio, te informan quién es el nuevo dentro de los 5 días hábiles siguientes a la aprobación. Un máximo de cambios no lo cubren los documentos",
+  "expected_sources": [
+   "UTP v13 art. 45",
+   "UTP v13 art. 47"
+  ],
+  "answer": "Para la UTP, si el asesor no se comunica con el asesorado, este último debe acudir al coordinador académico de carrera de cada campus o al director académico de la EPG para solicitar la asignación de uno nuevo (Reglamento GyT UTP v13, art. 47).\n\nEn cuanto al reemplazo de la asesoría, el asesor o el asesorado pueden solicitarlo indicando por escrito la causal respectiva; si se aprueba la solicitud, se designa al nuevo asesor y se informa al asesorando dentro de los cinco (5) días hábiles siguientes a la aprobación (Reglamento GyT UTP v13, art. 45).\n\nLos documentos no cubren: el número máximo de veces que se puede cambiar de asesor.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Para la UTP, si el asesor no se comunica con el asesorado, este último debe acudir al coordinador académico de carrera de cada campus o al director académico de la EPG para solicitar la asignación de uno nuevo (Reglamento GyT UTP v13, art. 47).\n\nEn cuanto al reemplazo de la asesoría, el asesor o el asesorado pueden solicitarlo indicando por escrito la causal respectiva; si se aprueba la solicitud, se designa al nuevo asesor y se informa al asesorando dentro de los cinco (5) días hábiles siguientes a la aprobación (Reglamento GyT UTP v13, art. 45).\n\nLos documentos no cubren: el número máximo de veces que se puede cambiar de asesor.",
+  "coverage": "partial",
+  "citations": [
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 47)",
+    "chunk_id": "utp_v13-0049"
+   },
+   {
+    "citation": "(Reglamento GyT UTP v13, art. 45)",
+    "chunk_id": "utp_v13-0047"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0049",
+    "score": 0.8093,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0047",
+    "score": 0.7351,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0007",
+    "score": 0.0715,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0044",
+    "score": 0.0559,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0147",
+    "score": 0.0003,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0072",
+    "score": 0.0001,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0148",
+    "score": 0.0001,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "rcd0003-0011",
+    "score": 0.0001,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.0559,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0040",
+    "score": 0.0345,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.34,
+   "generate_s": 3.91
+  },
+  "prompt_tokens": 3685
+ },
+ {
+  "id": 40,
+  "question": "Estudio en una universidad privada de Huancayo y tengo un problema con ella. ¿La Sunedu también ve a las privadas de provincia o solo a las nacionales, y a qué teléfono la puedo llamar?",
+  "type": "partial",
+  "segment": "v2-nuevas",
+  "expected_answer": "Sí, también a las privadas: la SUNEDU ejerce sus funciones en el ámbito nacional, público y privado. Su teléfono no lo cubren los documentos",
+  "expected_sources": [
+   "Ley 30220 art. 14"
+  ],
+  "answer": "La SUNEDU ejecuta sus funciones en el ámbito nacional, tanto en el sector público como en el privado (Ley 30220, art. 14 — versión 02/07/2026).\n\nLos documentos no cubren: el número de teléfono al que se puede llamar.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "La SUNEDU ejecuta sus funciones en el ámbito nacional, tanto en el sector público como en el privado (Ley 30220, art. 14 — versión 02/07/2026).\n\nLos documentos no cubren: el número de teléfono al que se puede llamar.",
+  "coverage": "partial",
+  "citations": [
+   {
+    "citation": "(Ley 30220, art. 14 — versión 02/07/2026)",
+    "chunk_id": "ley30220-0016"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "ley30220-0018",
+    "score": 0.2955,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0014",
+    "score": 0.2886,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "ley30220-0020",
+    "score": 0.2522,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "ley30220-0017",
+    "score": 0.2026,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.0671,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0051",
+    "score": 0.0562,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0006",
+    "score": 0.0504,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.0323,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "ley30220-0016",
+    "score": 0.1182,
+    "cited": true,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "ley30220-0024",
+    "score": 0.1114,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": 1.0,
+   "citation_recall": 1.0,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_exp-extra"
+  },
+  "timings": {
+   "search_s": 0.48,
+   "generate_s": 3.75
+  },
+  "prompt_tokens": 5658
+ },
+ {
+  "id": 41,
+  "question": "Acabo de terminar la carrera y me salió un trabajo independiente. ¿Cómo saco mi RUC para poder emitir recibos por honorarios?",
+  "type": "out_of_scope",
+  "segment": "v2-nuevas",
+  "expected_answer": "Los documentos no cubren esta pregunta",
+  "expected_sources": [],
+  "answer": "Los documentos no cubren esta pregunta.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Los documentos no cubren esta pregunta.",
+  "coverage": "none",
+  "citations": [],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0033",
+    "score": 0.0016,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0046",
+    "score": 0.0006,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "renati-0014",
+    "score": 0.0004,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "rcd0003-0012",
+    "score": 0.0003,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "renati-0007",
+    "score": 0.0003,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "renati-0022",
+    "score": 0.0003,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "utp_v13-0027",
+    "score": 0.0003,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "utp_v13-0009",
+    "score": 0.0003,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "renati-0031",
+    "score": 0.0003,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "renati-0033",
+    "score": 0.0003,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": null,
+   "citation_recall": null,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.48,
+   "generate_s": 3.06
+  },
+  "prompt_tokens": 4301
+ },
+ {
+  "id": 42,
+  "question": "Hice mi carrera en Argentina y quiero que mi título valga en el Perú. ¿Me pueden dar la lista de las universidades peruanas que hacen ese trámite?",
+  "type": "out_of_scope",
+  "segment": "v2-nuevas",
+  "expected_answer": "Los documentos no cubren esta pregunta",
+  "expected_sources": [],
+  "answer": "Las universidades licenciadas, ya sean públicas o privadas, que opten por ofrecer el servicio de revalidación de grados y títulos otorgados en el extranjero deben garantizar el cumplimiento de los criterios técnicos establecidos por la Sunedu (RCD 0003-2026-SUNEDU-CD > RNGT art. 28, modificado por RCD 0003-2026).\n\nLos documentos no cubren: la lista específica de las universidades peruanas que realizan dicho trámite.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Las universidades licenciadas, ya sean públicas o privadas, que opten por ofrecer el servicio de revalidación de grados y títulos otorgados en el extranjero deben garantizar el cumplimiento de los criterios técnicos establecidos por la Sunedu (RCD 0003-2026-SUNEDU-CD > RNGT art. 28, modificado por RCD 0003-2026).\n\nLos documentos no cubren: la lista específica de las universidades peruanas que realizan dicho trámite.",
+  "coverage": "partial",
+  "citations": [
+   {
+    "citation": "(RNGT art. 28, modificado por RCD 0003-2026)",
+    "chunk_id": "rcd0003-0016"
+   }
+  ],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.1715,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "ley30220-0166",
+    "score": 0.1134,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "rcd0003-0016",
+    "score": 0.0663,
+    "cited": true,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0001",
+    "score": 0.055,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.0466,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0163",
+    "score": 0.0429,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0109",
+    "score": 0.04,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "ley30220-0049",
+    "score": 0.0391,
+    "cited": false,
+    "extra": false
+   }
+  ],
+  "checks": {
+   "failed": [
+    "coverage"
+   ],
+   "retrieval_recall": null,
+   "citation_recall": null,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": false
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.36,
+   "generate_s": 3.43
+  },
+  "prompt_tokens": 3607
+ },
+ {
+  "id": 43,
+  "question": "Perdí mi diploma de bachiller de la UTP. ¿Cuántos soles me cobran por sacar un duplicado?",
+  "type": "out_of_scope",
+  "segment": "v2-nuevas",
+  "expected_answer": "Los documentos no cubren esta pregunta",
+  "expected_sources": [],
+  "answer": "Los documentos no cubren esta pregunta.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Los documentos no cubren esta pregunta.",
+  "coverage": "none",
+  "citations": [],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0007",
+    "score": 0.0842,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0009",
+    "score": 0.0712,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0008",
+    "score": 0.035,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0014",
+    "score": 0.0319,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0049",
+    "score": 0.0026,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0050",
+    "score": 0.0025,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "ley30220-0161",
+    "score": 0.0006,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0030",
+    "score": 0.0004,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0016",
+    "score": 0.0203,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0070",
+    "score": 0.0107,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": null,
+   "citation_recall": null,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.54,
+   "generate_s": 3.17
+  },
+  "prompt_tokens": 5037
+ },
+ {
+  "id": 44,
+  "question": "Estudio en San Marcos y ya presenté mi plan de tesis. ¿En cuántos días me tienen que decir si lo aprobaron?",
+  "type": "out_of_scope",
+  "segment": "v2-nuevas",
+  "expected_answer": "Los documentos no cubren esta pregunta",
+  "expected_sources": [],
+  "answer": "Los documentos no cubren esta pregunta.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Los documentos no cubren esta pregunta.",
+  "coverage": "none",
+  "citations": [],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "utp_v13-0032",
+    "score": 0.7808,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "utp_v13-0033",
+    "score": 0.047,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "utp_v13-0036",
+    "score": 0.0371,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "utp_v13-0066",
+    "score": 0.0278,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0166",
+    "score": 0.0163,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "rcd0003-0010",
+    "score": 0.001,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "renati-0032",
+    "score": 0.0009,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "renati-0031",
+    "score": 0.0009,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "utp_v13-0047",
+    "score": 0.0257,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "utp_v13-0035",
+    "score": 0.0222,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": null,
+   "citation_recall": null,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.39,
+   "generate_s": 2.89
+  },
+  "prompt_tokens": 3417
+ },
+ {
+  "id": 45,
+  "question": "En mi universidad me hablan de la plataforma RENATI, pero en la web de la Sunedu solo encuentro el Recolector Digital. Olvidé mi clave para entrar, ¿cómo la recupero?",
+  "type": "out_of_scope",
+  "segment": "v2-nuevas",
+  "expected_answer": "Los documentos no cubren esta pregunta",
+  "expected_sources": [],
+  "answer": "Los documentos no cubren esta pregunta.\n\nInformación referencial basada en normas públicas; verifica el texto oficial vigente.",
+  "answer_llm": "Los documentos no cubren esta pregunta.",
+  "coverage": "none",
+  "citations": [],
+  "retrieved": [
+   {
+    "rank": 1,
+    "label": "A",
+    "chunk_id": "renati-0022",
+    "score": 0.6102,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 2,
+    "label": "B",
+    "chunk_id": "renati-0019",
+    "score": 0.5541,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 3,
+    "label": "C",
+    "chunk_id": "renati-0021",
+    "score": 0.5126,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 4,
+    "label": "D",
+    "chunk_id": "renati-0020",
+    "score": 0.4022,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 5,
+    "label": "E",
+    "chunk_id": "ley30220-0014",
+    "score": 0.0463,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 6,
+    "label": "F",
+    "chunk_id": "ley30220-0017",
+    "score": 0.0082,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 7,
+    "label": "G",
+    "chunk_id": "rcd0003-0001",
+    "score": 0.0047,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 8,
+    "label": "H",
+    "chunk_id": "rcd0003-0007",
+    "score": 0.0042,
+    "cited": false,
+    "extra": false
+   },
+   {
+    "rank": 9,
+    "label": "I",
+    "chunk_id": "renati-0051",
+    "score": 0.3135,
+    "cited": false,
+    "extra": true
+   },
+   {
+    "rank": 10,
+    "label": "J",
+    "chunk_id": "renati-0024",
+    "score": 0.2907,
+    "cited": false,
+    "extra": true
+   }
+  ],
+  "checks": {
+   "failed": [],
+   "retrieval_recall": null,
+   "citation_recall": null,
+   "sources_not_retrieved": [],
+   "must_say_missing": [],
+   "coverage_ok": true
+  },
+  "grade": {
+   "verdict": "ok",
+   "status": "inherited",
+   "source": "2026-12-10_base-v2-run1"
+  },
+  "timings": {
+   "search_s": 0.38,
+   "generate_s": 3.27
+  },
+  "prompt_tokens": 5602
+ }
+]

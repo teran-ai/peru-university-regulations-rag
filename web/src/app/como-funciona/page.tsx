@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+
+import { Pipeline } from "@/features/pipeline";
+import { getDemoData } from "@/shared/data";
+import { PageHeader } from "@/shared/ui";
+
+export const metadata: Metadata = {
+  title: "Cómo funciona",
+  description: "El pipeline del RAG: ingesta, embeddings, top-8, reranker, tope por documento, LLM y citas.",
+};
+
+export default function HowItWorksPage() {
+  return (
+    <>
+      <PageHeader
+        title="Cómo funciona"
+        lead="De los PDF oficiales a una respuesta con citas exactas, todo en una computadora local."
+      />
+      <Pipeline meta={getDemoData().meta} />
+    </>
+  );
+}

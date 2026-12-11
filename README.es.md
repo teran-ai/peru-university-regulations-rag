@@ -14,6 +14,21 @@ esperar resultados algo peores. En un set ciego congelado de 15 preguntas nuevas
 1 parcial y 1 incorrecta.
 Enriquecimiento contextual probado en 4 modos (solo recuperación, 45 preguntas): ninguno superó la línea base; apagado por defecto.
 
+## Demo en vivo
+
+**<https://rag-normativa-universitaria.vercel.app>**
+
+Un sitio estático en [`web/`](web/) muestra las 45 preguntas de evaluación con la respuesta, las citas, los
+fragmentos recuperados y la calificación manual, además de la evaluación y todos los experimentos (adoptados y
+descartados). **Las respuestas están pregeneradas con este sistema corriendo en local**: el sitio no consulta ningún
+modelo ni tiene backend.
+
+- **Datos:** `.venv/Scripts/python -m scripts.export_demo` (necesita Ollama; un solo proceso, en secuencia) escribe
+  `web/data/*.json`; `--check` solo los valida. Solo se exporta `eval/questions.csv`, nunca los sets ciegos.
+- **Sitio:** Next.js con `output: 'export'`; `cd web && pnpm install && pnpm build` deja el sitio estático en
+  `web/out/`. Se despliega en Vercel con Root Directory = `web`.
+- **Por qué estático:** [`docs/adr/0001-static-demo-with-pregenerated-answers.md`](docs/adr/0001-static-demo-with-pregenerated-answers.md).
+
 ## Cómo funciona
 
 ```
