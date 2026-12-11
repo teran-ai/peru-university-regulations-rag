@@ -66,9 +66,11 @@ COLLECTION = "pe_regs"
 # Experiment exp-enrich-v2 (Contextual Retrieval; off by default): the LLM writes 1-2 sentences of context per chunk
 # (ingest/enrich.py, cached in CONTEXTS_V2_PATH) and context + "\n\n" + text is embedded in COLLECTION_V2. The LLM that
 # answers always gets the original text. Modes: "off" = pe_regs, as before · "embed" = COLLECTION_V2, the reranker
-# reads the original text · "embed_rerank" = COLLECTION_V2, the reranker reads context + text.
+# reads the original text · "embed_rerank" = COLLECTION_V2, the reranker reads context + text ·
+# "embed_rerank_fit" = like embed_rerank, but only when (question, context + text) fits in RERANKER_MAX_LENGTH tokens;
+# otherwise the reranker reads the original text.
 ENRICH_V2 = "off"
-ENRICH_V2_MODES = ("off", "embed", "embed_rerank")
+ENRICH_V2_MODES = ("off", "embed", "embed_rerank", "embed_rerank_fit")
 COLLECTION_V2 = "pe_regs_ctx_v2"
 CONTEXTS_V2_PATH = PROCESSED_DIR / "contexts_v2.jsonl"
 CONTEXT_PROMPT = ROOT / "prompts" / "context_es.txt"

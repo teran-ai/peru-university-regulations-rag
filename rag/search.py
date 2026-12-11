@@ -58,9 +58,21 @@ def collection_name(mode: str) -> str:
     return COLLECTION if mode == "off" else COLLECTION_V2
 
 
-def rerank_text(hit: dict, mode: str) -> str:
-    """What the reranker reads: the original chunk, or context + text in mode embed_rerank."""
-    return enriched_text(hit["context"], hit["text"]) if mode == "embed_rerank" else hit["text"]
+def fits_reranker(question: str, text: str) -> bool:
+    """True when the (question, text) pair fits in RERANKER_MAX_LENGTH tokens of the reranker's tokenizer, special
+    tokens included, so the reranker would not truncate it."""
+    return len(_reranker().tokenizer(question, text)["input_ids"]) <= RERANKER_MAX_LENGTH
+
+
+def rerank_text(hit: dict, mode: str, question: str = "") -> str:
+    """What the reranker reads: context + text in mode embed_rerank, and in mode embed_rerank_fit only when the pair
+    with the question fits (fits_reranker); otherwise the original chunk."""
+    if mode == "embed_rerank":
+        return enriched_text(hit["context"], hit["text"])
+    if mode == "embed_rerank_fit":
+        enriched = enriched_text(hit["context"], hit["text"])
+        return enriched if fits_reranker(question, enriched) else hit["text"]
+    return hit["text"]
 
 
 def warmup(rerank: bool = True) -> None:
@@ -127,7 +139,7 @@ def _ranked(question: str, n: int, rerank: bool) -> list[dict]:
         for cid, doc, dist, meta in zip(res["ids"][0], res["documents"][0], res["distances"][0], res["metadatas"][0])
     ]
     if rerank:
-        scores = _reranker().predict([(question, rerank_text(h, mode)) for h in hits])
+        scores = _reranker().predict([(question, rerank_text(h, mode, question)) for h in hits])
         for h, s in zip(hits, scores):
             h["score"] = float(s)
         hits.sort(key=lambda h: h["score"], reverse=True)

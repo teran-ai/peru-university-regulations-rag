@@ -179,3 +179,26 @@ def test_unknown_enrich_mode_fails(monkeypatch):
         assert "ENRICH_V2" in str(e)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_enrich_embed_rerank_fit_uses_context_only_when_the_pair_fits(monkeypatch):
+    seen = _fake_models(monkeypatch, "embed_rerank_fit")
+    monkeypatch.setattr(search_mod, "fits_reranker", lambda q, text: text.startswith("ctx a"))
+    hits_ = search_mod._ranked("q", 2, True)
+    assert seen["collection"] == "pe_regs_ctx_v2"
+    assert seen["pairs"] == [("q", "ctx a\n\ntexto a"), ("q", "texto b")]   # b does not fit: original
+    assert sorted(h["text"] for h in hits_) == ["texto a", "texto b"]
+
+
+def test_fits_reranker_counts_the_question_and_the_text(monkeypatch):
+    class Tok:
+        def __call__(self, q, t):
+            return {"input_ids": [0] * (len(q.split()) + len(t.split()) + 4)}
+
+    class R:
+        tokenizer = Tok()
+
+    monkeypatch.setattr(search_mod, "_reranker", lambda: R())
+    monkeypatch.setattr(search_mod, "RERANKER_MAX_LENGTH", 10)
+    assert search_mod.fits_reranker("a b", "c d e f")          # 2 + 4 + 4 = 10
+    assert not search_mod.fits_reranker("a b c", "c d e f")    # 11
