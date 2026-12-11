@@ -1,0 +1,108 @@
+{
+ "development": {
+  "questions": 45,
+  "ok": 34,
+  "partial": 8,
+  "fail": 3,
+  "to_grade": 0,
+  "by_segment": {
+   "v1": {
+    "questions": 18,
+    "ok": 15,
+    "partial": 2,
+    "fail": 1,
+    "to_grade": 0
+   },
+   "v2-nuevas": {
+    "questions": 27,
+    "ok": 19,
+    "partial": 6,
+    "fail": 2,
+    "to_grade": 0
+   }
+  },
+  "by_type": {
+   "cross_doc": {
+    "questions": 9,
+    "ok": 4,
+    "partial": 5,
+    "fail": 0,
+    "to_grade": 0
+   },
+   "derogated": {
+    "questions": 4,
+    "ok": 3,
+    "partial": 1,
+    "fail": 0,
+    "to_grade": 0
+   },
+   "ley": {
+    "questions": 5,
+    "ok": 3,
+    "partial": 1,
+    "fail": 1,
+    "to_grade": 0
+   },
+   "out_of_scope": {
+    "questions": 6,
+    "ok": 5,
+    "partial": 0,
+    "fail": 1,
+    "to_grade": 0
+   },
+   "partial": {
+    "questions": 4,
+    "ok": 3,
+    "partial": 0,
+    "fail": 1,
+    "to_grade": 0
+   },
+   "sunedu": {
+    "questions": 7,
+    "ok": 7,
+    "partial": 0,
+    "fail": 0,
+    "to_grade": 0
+   },
+   "utp": {
+    "questions": 5,
+    "ok": 5,
+    "partial": 0,
+    "fail": 0,
+    "to_grade": 0
+   },
+   "validity": {
+    "questions": 5,
+    "ok": 4,
+    "partial": 1,
+    "fail": 0,
+    "to_grade": 0
+   }
+  }
+ },
+ "blind": {
+  "questions": 15,
+  "ok": 13,
+  "partial": 1,
+  "fail": 1,
+  "no_overlap": {
+   "questions": 9,
+   "ok": 7,
+   "partial": 1,
+   "fail": 1
+  }
+ },
+ "export": {
+  "questions": 45,
+  "ok": 34,
+  "partial": 8,
+  "fail": 3,
+  "to_grade": 0
+ },
+ "automatic": {
+  "all_checks_ok": 30,
+  "questions": 45,
+  "sources_retrieved": 48,
+  "sources_expected": 59
+ }
+}
