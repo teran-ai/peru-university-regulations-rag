@@ -21,9 +21,12 @@ const sans = Sora({ variable: "--font-sans-face", subsets: ["latin"], display: "
 const mono = IBM_Plex_Mono({ variable: "--font-mono-face", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.shortName}` },
   description: site.description,
-  openGraph: { title: site.name, description: site.description, locale: "es_PE", type: "website" },
+  // No title or description here: each page shares its own. The image is app/opengraph-image.png.
+  openGraph: { siteName: site.name, locale: "es_PE", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
