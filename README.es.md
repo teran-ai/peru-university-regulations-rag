@@ -11,6 +11,7 @@ como si fuera general. Funciona 100 % en local con Ollama: no usa APIs externas.
 preguntas verificadas (`eval/questions.csv`). Configuración actual, calificada a mano: 35 correctas, 8 parciales y
 2 incorrectas. Algunos valores se eligieron mirando estas mismas preguntas, así que con preguntas nuevas cabe
 esperar resultados algo peores.
+Enriquecimiento contextual probado en 4 modos (solo recuperación, 45 preguntas): ninguno superó la línea base; apagado por defecto.
 
 ## Cómo funciona
 

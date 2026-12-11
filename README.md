@@ -10,6 +10,7 @@ no external APIs.
 **Status:** ingestion, index and CLI answers with citations, measured on a frozen set of 45 verified questions
 (`eval/questions.csv`). Current defaults, graded by hand: 35 correct, 8 partial, 2 wrong. Some settings were chosen
 by looking at these same questions, so expect somewhat worse results on new ones.
+Contextual enrichment tested in 4 modes (retrieval-only, 45 q): none beat baseline; disabled by default.
 
 ## How it works
 
