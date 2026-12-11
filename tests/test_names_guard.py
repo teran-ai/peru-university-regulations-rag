@@ -65,13 +65,14 @@ def test_two_names_joined_by_y_are_two_names():
     assert len(names_in_answer(DENIED, "San Marcos y Trujillo", [{"text": both}])) == 2
 
 
-def test_the_guard_is_on_by_default_and_replaces_the_answer(monkeypatch):
+def test_the_guard_is_off_by_default_and_replaces_the_answer_when_on(monkeypatch):
     chunk = {"chunk_id": "ley30220-0174", "file": "ley-30220_actualizada_2026-07-02.pdf", "kind": "disposition",
              "article": "Disposiciones Complementarias Finales – Décimo Segunda", "in_force": True, "note": "",
              "text": LAW[0]["text"]}
     monkeypatch.setattr(answer_mod.search_mod, "search", lambda *a, **k: [dict(chunk)])
     monkeypatch.setattr(answer_mod, "call_llm", lambda prompt: (DESCRIPTION, 9))
-    off, on = answer_mod.answer(DENIED, names_guard=False), answer_mod.answer(DENIED)
+    # off by default since the blind run (docs/log.md, 2026-12-11)
+    off, on = answer_mod.answer(DENIED), answer_mod.answer(DENIED, names_guard=True)
     assert (off.guarded, off.coverage, off.raw) == (False, "full", DESCRIPTION)
     assert (on.guarded, on.coverage, on.raw) == (True, "none", DESCRIPTION)
     assert on.text.startswith(answer_mod.NOT_COVERED) and not any(c["cited"] for c in on.retrieved)

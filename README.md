@@ -8,8 +8,9 @@ derogated provisions and never presents a single university's rule as a general 
 no external APIs.
 
 **Status:** ingestion, index and CLI answers with citations, measured on a frozen set of 45 verified questions
-(`eval/questions.csv`). Current defaults, graded by hand: 35 correct, 8 partial, 2 wrong. Some settings were chosen
-by looking at these same questions, so expect somewhat worse results on new ones.
+(`eval/questions.csv`). Current defaults, graded by hand: 34 correct, 8 partial, 3 wrong. Some settings were chosen
+by looking at these same questions, so expect somewhat worse results on new ones. On a frozen blind set of 15 new
+questions, run once: 13 correct, 1 partial, 1 wrong.
 Contextual enrichment tested in 4 modes (retrieval-only, 45 q): none beat baseline; disabled by default.
 
 ## How it works
@@ -35,7 +36,8 @@ question ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-8 ◄──┘
   (law/SUNEDU vs university-only), its validity and its note.
 - **After generation:** code rewrites any citation the model altered into the exact one, appends the notes of
   the cited chunks and the disclaimer, so these parts never depend on the model. If the question asks for names
-  ("which universities…?") and the answer gives none, code answers "not covered" (`NAMES_GUARD`).
+  ("which universities…?") and the answer gives none, code can answer "not covered" (`NAMES_GUARD`, off by default
+  since the blind run: it deleted a correct answer).
 
 ## Example
 
@@ -123,9 +125,7 @@ If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (`ingest.chunker
 
 - **Small corpus:** 4 documents (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD and the UTP Reglamento
   de Grados y Títulos v13). Other universities' rules are not covered.
-- **Pending:** the UTP v05 regulation (the official link now serves v13), and the single run of the
-  frozen blind set (15 questions, `eval/questions-blind.csv`) that must confirm the latest defaults (see
-  `docs/log.md`).
+- **Pending:** the UTP v05 regulation (the official link now serves v13).
 - **Known weak spot:** a general question can retrieve only university-specific chunks (see `docs/log.md`).
 - **Not legal advice:** answers are for reference only; always check the official text in force.
 

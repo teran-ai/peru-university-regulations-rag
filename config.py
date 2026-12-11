@@ -57,8 +57,9 @@ REWRITE_PROMPT = ROOT / "prompts" / "rewrite_es.txt"
 ANSWER_RULES: tuple[int, ...] = ()
 ANSWER_RULES_PROMPT = ROOT / "prompts" / "answer_rules_es.txt"
 # When the question asks for names ("¿qué universidades…?") and the answer gives none of the context, the code answers
-# "not covered" (rag/names_guard.py). Adopted with EXTRA_CAP (docs/log.md, 2026-12-10).
-NAMES_GUARD = True
+# "not covered" (rag/names_guard.py). Adopted with EXTRA_CAP on 2026-12-10; switched off on 2026-12-11 by the frozen
+# criterion of the blind run: it deleted one correct answer (#214). eval.run --names-guard turns it on.
+NAMES_GUARD = False
 
 # Chroma
 COLLECTION = "pe_regs"

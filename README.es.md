@@ -8,9 +8,10 @@ de su versión, avisa cuando una disposición está derogada y nunca presenta un
 como si fuera general. Funciona 100 % en local con Ollama: no usa APIs externas.
 
 **Estado:** ingesta, índice y respuestas con citas por línea de comandos, medidas con un set congelado de 45
-preguntas verificadas (`eval/questions.csv`). Configuración actual, calificada a mano: 35 correctas, 8 parciales y
-2 incorrectas. Algunos valores se eligieron mirando estas mismas preguntas, así que con preguntas nuevas cabe
-esperar resultados algo peores.
+preguntas verificadas (`eval/questions.csv`). Configuración actual, calificada a mano: 34 correctas, 8 parciales y
+3 incorrectas. Algunos valores se eligieron mirando estas mismas preguntas, así que con preguntas nuevas cabe
+esperar resultados algo peores. En un set ciego congelado de 15 preguntas nuevas, corrido una sola vez: 13 correctas,
+1 parcial y 1 incorrecta.
 Enriquecimiento contextual probado en 4 modos (solo recuperación, 45 preguntas): ninguno superó la línea base; apagado por defecto.
 
 ## Cómo funciona
@@ -37,8 +38,8 @@ pregunta ──► bge-m3 top-50 ──► bge-reranker-v2-m3 top-8 ◄───
   o solo de la universidad), su vigencia y su nota.
 - **Después de generar:** el código reemplaza cualquier cita que el modelo haya alterado por la exacta, agrega
   las notas de los fragmentos citados y el aviso final, así que esas partes nunca dependen del modelo. Si la
-  pregunta pide nombres ("¿qué universidades…?") y la respuesta no da ninguno, el código responde "no cubren"
-  (`NAMES_GUARD`).
+  pregunta pide nombres ("¿qué universidades…?") y la respuesta no da ninguno, el código puede responder "no cubren"
+  (`NAMES_GUARD`, apagado por defecto desde la corrida ciega: borró una respuesta correcta).
 
 ## Ejemplo
 
@@ -129,9 +130,7 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
 
 - **Corpus pequeño:** 4 documentos (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD y el Reglamento de
   Grados y Títulos v13 de la UTP). No cubre los reglamentos de otras universidades.
-- **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13) y la corrida única del
-  set ciego congelado (15 preguntas, `eval/questions-blind.csv`) que debe confirmar los últimos valores por defecto
-  (ver `docs/log.md`).
+- **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13).
 - **Punto débil conocido:** una pregunta general puede recuperar solo fragmentos de la universidad (ver
   `docs/log.md`).
 - **No es asesoría legal:** las respuestas son referenciales; verifica siempre el texto oficial vigente.
