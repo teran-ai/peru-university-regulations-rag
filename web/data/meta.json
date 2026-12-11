@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "generated_on": "2026-12-11",
- "commit": "e91057e",
+ "commit": "f6e1316",
  "llm": "gemma4:26b",
  "embedding_model": "BAAI/bge-m3",
  "reranker_model": "BAAI/bge-reranker-v2-m3",
@@ -22,7 +22,7 @@
   "2026-12-10_exp-extra",
   "2026-12-10_base-v2-run1"
  ],
- "wall_time_s": 216.1,
+ "wall_time_s": 216.7,
  "corpus": [
   {
    "doc_id": "ley30220",
