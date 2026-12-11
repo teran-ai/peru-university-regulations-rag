@@ -122,7 +122,8 @@ export function Evaluation({ data }: { data: DemoData }) {
           <p className="text-sm text-muted">
             Controles automáticos en el desarrollo: {automatic.all_checks_ok} de {automatic.questions} respuestas pasan
             todos; {automatic.sources_retrieved} de {automatic.sources_expected} fuentes esperadas (
-            {percent(automatic.sources_retrieved, automatic.sources_expected)}) llegan al top-{data.meta.config.top_k}.
+            {percent(automatic.sources_retrieved, automatic.sources_expected)}) llegan a los fragmentos que recibe el modelo (top-{data.meta.config.top_k} + hasta{" "}
+            {data.meta.config.max_extra_chunks} extras).
           </p>
           <details className="rounded-lg border border-line bg-surface p-4">
             <summary className="cursor-pointer font-medium">Desarrollo por tipo de pregunta</summary>

@@ -76,7 +76,7 @@ export function Overview({ data }: { data: DemoData }) {
           <Stat
             value={percent(automatic.sources_retrieved, automatic.sources_expected)}
             label="Fuentes esperadas recuperadas"
-            hint={`${automatic.sources_retrieved} de ${automatic.sources_expected} en el top-${data.meta.config.top_k}`}
+            hint={`${automatic.sources_retrieved} de ${automatic.sources_expected} en lo que recibe el modelo (top-${data.meta.config.top_k} + extras)`}
           />
           <Stat value={data.experiments.length} label="Experimentos registrados" hint="adoptados y descartados" />
         </dl>
