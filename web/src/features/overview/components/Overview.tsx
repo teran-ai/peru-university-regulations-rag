@@ -69,9 +69,9 @@ export function Overview({ data }: { data: DemoData }) {
             hint={`${dev.partial} parciales · ${dev.fail} fallos, calificación manual`}
           />
           <Stat
-            value={`${blind.ok} / ${blind.questions}`}
-            label="Aciertos (set ciego)"
-            hint={`${blind.no_overlap.ok} / ${blind.no_overlap.questions} sin solapes con el desarrollo`}
+            value={`${blind.no_overlap.ok} / ${blind.no_overlap.questions}`}
+            label="Aciertos en preguntas ciegas nuevas"
+            hint={`en las preguntas ciegas que no se parecen a ninguna del set de desarrollo (${blind.ok} / ${blind.questions} con todas las ciegas)`}
           />
           <Stat
             value={percent(automatic.sources_retrieved, automatic.sources_expected)}
@@ -96,8 +96,10 @@ export function Overview({ data }: { data: DemoData }) {
                 <p className="mt-1">“{ex.student}”</p>
                 <p className="mt-4 text-xs font-medium tracking-wide text-muted uppercase">Texto de la norma</p>
                 <blockquote className="mt-1 border-l-2 border-accent pl-3 text-muted">“{ex.norm}”</blockquote>
-                <p className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                <p className="mt-3 text-sm">
                   <Tag>{ex.source}</Tag>
+                </p>
+                <p className="mt-4 border-t border-line pt-3 text-sm">
                   <Link href={`/explorador/${ex.id}/`} className="text-accent underline underline-offset-2">
                     Ver la respuesta #{ex.id}
                   </Link>
