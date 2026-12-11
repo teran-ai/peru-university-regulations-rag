@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+/* Design tokens. Components use only these (bg-surface, text-muted, border-line…), never raw colors.
+   Pairs checked for WCAG AA contrast in both schemes. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --c-bg: #fbfaf8;
+  --c-surface: #ffffff;
+  --c-sunken: #f2f0ec;
+  --c-fg: #1c1b19;
+  --c-muted: #5c5850;
+  --c-line: #dcd8d0;
+  --c-accent: #1f4f8a;
+  --c-accent-fg: #ffffff;
+  --c-accent-soft: #e6eef8;
+  --c-ok: #1e6b3a;
+  --c-ok-soft: #e3f2e8;
+  --c-partial: #7a5300;
+  --c-partial-soft: #fbf0d6;
+  --c-fail: #a3271f;
+  --c-fail-soft: #fbe5e3;
+  --c-focus: #1f4f8a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --c-bg: #141413;
+    --c-surface: #1c1c1a;
+    --c-sunken: #23231f;
+    --c-fg: #ecebe6;
+    --c-muted: #aba79d;
+    --c-line: #3a3934;
+    --c-accent: #8fb6e8;
+    --c-accent-fg: #0f1a2a;
+    --c-accent-soft: #1c2a3d;
+    --c-ok: #7fd09a;
+    --c-ok-soft: #173023;
+    --c-partial: #e8c06a;
+    --c-partial-soft: #352a12;
+    --c-fail: #f19a92;
+    --c-fail-soft: #3a1c19;
+    --c-focus: #8fb6e8;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-partial: var(--c-partial);
+  --color-partial-soft: var(--c-partial-soft);
+  --color-fail: var(--c-fail);
+  --color-fail-soft: var(--c-fail-soft);
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--c-bg);
+    color: var(--c-fg);
+    -webkit-text-size-adjust: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
