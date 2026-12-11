@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { QuestionDetail } from "@/features/questions";
 import { getDemoData, getQuestion } from "@/shared/data";
+import { Page } from "@/shared/ui/PageTransition";
 
 export const dynamicParams = false; // static export: only the exported questions exist
 
@@ -22,13 +23,15 @@ export default async function QuestionPage(props: PageProps<"/explorador/[id]">)
   const index = data.questions.findIndex((q) => q.id === Number(id));
   if (index < 0) notFound();
   return (
-    <QuestionDetail
+    <Page>
+      <QuestionDetail
       question={data.questions[index]}
       chunks={data.chunks}
       corpus={data.meta.corpus}
       generatedOn={data.meta.generated_on}
       prevId={data.questions[index - 1]?.id}
       nextId={data.questions[index + 1]?.id}
-    />
+      />
+    </Page>
   );
 }
