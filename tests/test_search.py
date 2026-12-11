@@ -111,3 +111,71 @@ def test_fuse_caps_each_list_then_the_fused_list():
 def test_fuse_with_a_single_list_is_the_capped_search():
     h = hits("u", "u", "u", "u", "u", "r", "r")
     assert ids(fuse([h], k=5, max_per_doc=4)) == ids(cap_per_document(h, 5, 4))
+
+
+class _FakeCollection:
+    def query(self, query_embeddings, n_results):
+        return {"ids": [["a", "b"]], "documents": [["texto a", "texto b"]], "distances": [[0.1, 0.2]],
+                "metadatas": [[{"file": "x", "context": "ctx a"}, {"file": "y", "context": "ctx b"}]]}
+
+
+class _FakeVectors(list):
+    def tolist(self):
+        return list(self)
+
+
+def _fake_models(monkeypatch, mode):
+    seen = {"pairs": None, "collection": None}
+
+    class Embedder:
+        def encode(self, texts, normalize_embeddings):
+            return _FakeVectors([[0.0]])
+
+    class Reranker:
+        def predict(self, pairs):
+            seen["pairs"] = pairs
+            return [0.1, 0.9]   # b first
+
+    def collection(name):
+        seen["collection"] = name
+        return _FakeCollection()
+
+    monkeypatch.setattr(search_mod, "ENRICH_V2", mode)
+    monkeypatch.setattr(search_mod, "_embedder", lambda: Embedder())
+    monkeypatch.setattr(search_mod, "_reranker", lambda: Reranker())
+    monkeypatch.setattr(search_mod, "_collection", collection)
+    monkeypatch.setattr(search_mod, "_release_gpu_cache", lambda: None)
+    return seen
+
+
+def test_enrich_off_uses_the_base_collection_and_original_text(monkeypatch):
+    seen = _fake_models(monkeypatch, "off")
+    hits_ = search_mod._ranked("q", 2, True)
+    assert seen["collection"] == "pe_regs"
+    assert seen["pairs"] == [("q", "texto a"), ("q", "texto b")]
+    assert [h["text"] for h in hits_] == ["texto b", "texto a"]
+
+
+def test_enrich_embed_reranks_the_original_text(monkeypatch):
+    seen = _fake_models(monkeypatch, "embed")
+    search_mod._ranked("q", 2, True)
+    assert seen["collection"] == "pe_regs_ctx_v2"
+    assert seen["pairs"] == [("q", "texto a"), ("q", "texto b")]
+
+
+def test_enrich_embed_rerank_reranks_context_and_text_but_returns_the_original(monkeypatch):
+    seen = _fake_models(monkeypatch, "embed_rerank")
+    hits_ = search_mod._ranked("q", 2, True)
+    assert seen["collection"] == "pe_regs_ctx_v2"
+    assert seen["pairs"] == [("q", "ctx a\n\ntexto a"), ("q", "ctx b\n\ntexto b")]
+    assert [h["text"] for h in hits_] == ["texto b", "texto a"]   # the answering LLM gets the original
+
+
+def test_unknown_enrich_mode_fails(monkeypatch):
+    _fake_models(monkeypatch, True)
+    try:
+        search_mod._ranked("q", 2, True)
+    except ValueError as e:
+        assert "ENRICH_V2" in str(e)
+    else:
+        raise AssertionError("expected ValueError")

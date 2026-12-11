@@ -2,6 +2,8 @@
 
 score = reranker score with rerank (higher is better), cosine similarity (1 - distance) without it, and the RRF
 score when the question is searched together with rewritten variants (see fuse).
+ENRICH_V2 (exp-enrich-v2, see config.py) picks the collection and what the reranker reads; "text" in every hit is
+always the original chunk, which is what the answering LLM gets.
 """
 
 from functools import lru_cache
@@ -9,8 +11,10 @@ import os
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
-from config import (EMBEDDING_MODEL, EXTRA_CAP, MAX_EXTRA_CHUNKS, MAX_PER_DOC, RERANK_CANDIDATES,
-                    RERANKER_MAX_LENGTH, RERANKER_MODEL, RRF_K, TOP_K, embedding_device)
+from config import (COLLECTION, COLLECTION_V2, EMBEDDING_MODEL, ENRICH_V2, ENRICH_V2_MODES, EXTRA_CAP,
+                    MAX_EXTRA_CHUNKS, MAX_PER_DOC, RERANK_CANDIDATES, RERANKER_MAX_LENGTH, RERANKER_MODEL, RRF_K,
+                    TOP_K, embedding_device)
+from ingest.enrich import enriched_text
 from ingest.index import open_collection
 
 
@@ -39,14 +43,29 @@ def _reranker():
                         **_model_kwargs())
 
 
-@lru_cache(maxsize=1)
-def _collection():
-    return open_collection()
+@lru_cache(maxsize=2)
+def _collection(name: str = COLLECTION):
+    return open_collection(name)
+
+
+def enrich_mode() -> str:
+    if ENRICH_V2 not in ENRICH_V2_MODES:
+        raise ValueError(f"ENRICH_V2={ENRICH_V2!r}, expected one of {ENRICH_V2_MODES}")
+    return ENRICH_V2
+
+
+def collection_name(mode: str) -> str:
+    return COLLECTION if mode == "off" else COLLECTION_V2
+
+
+def rerank_text(hit: dict, mode: str) -> str:
+    """What the reranker reads: the original chunk, or context + text in mode embed_rerank."""
+    return enriched_text(hit["context"], hit["text"]) if mode == "embed_rerank" else hit["text"]
 
 
 def warmup(rerank: bool = True) -> None:
     """Load models and index outside any timer."""
-    _collection()
+    _collection(collection_name(enrich_mode()))
     _embedder().encode(["warmup"], normalize_embeddings=True)
     if rerank:
         _reranker().predict([("warmup", "warmup")])
@@ -100,14 +119,15 @@ def fuse(ranked_lists: list[list[dict]], k: int, max_per_doc: int | None, rrf_k:
 
 def _ranked(question: str, n: int, rerank: bool) -> list[dict]:
     """The n nearest chunks, best first (reranked if rerank)."""
+    mode = enrich_mode()
     vector = _embedder().encode([question], normalize_embeddings=True).tolist()
-    res = _collection().query(query_embeddings=vector, n_results=n)
+    res = _collection(collection_name(mode)).query(query_embeddings=vector, n_results=n)
     hits = [
         {"chunk_id": cid, "text": doc, "score": 1 - dist, **meta}
         for cid, doc, dist, meta in zip(res["ids"][0], res["documents"][0], res["distances"][0], res["metadatas"][0])
     ]
     if rerank:
-        scores = _reranker().predict([(question, h["text"]) for h in hits])
+        scores = _reranker().predict([(question, rerank_text(h, mode)) for h in hits])
         for h, s in zip(hits, scores):
             h["score"] = float(s)
         hits.sort(key=lambda h: h["score"], reverse=True)
@@ -123,5 +143,14 @@ def search(question: str, k: int = TOP_K, rerank: bool = True, max_per_doc: int 
     n = max(k, RERANK_CANDIDATES) if (rerank or max_per_doc or variants or extra_cap) else k
     if variants:
         return fuse([_ranked(q, n, rerank) for q in [question, *variants]], k, max_per_doc)
-    ranked = _ranked(question, n, rerank)
+    return select(_ranked(question, n, rerank), k, max_per_doc, extra_cap)
+
+
+def select(ranked: list[dict], k: int, max_per_doc: int | None, extra_cap: int | None) -> list[dict]:
+    """From the ranked candidates to the chunks given to the LLM: capped top-k, plus extras when extra_cap."""
     return add_extra(ranked, k, max_per_doc, extra_cap) if extra_cap else cap_per_document(ranked, k, max_per_doc)
+
+
+def candidates(question: str, rerank: bool = True) -> list[dict]:
+    """The RERANK_CANDIDATES ranked candidates of a question (for retrieval-only measurements)."""
+    return _ranked(question, RERANK_CANDIDATES, rerank)
