@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import type { Verdict } from "@/shared/data/schema";
 import { VERDICT_LABELS } from "@/shared/lib/labels";
@@ -11,12 +11,70 @@ export function Container({ children, className }: { children: ReactNode; classN
   return <div className={cx("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
 }
 
-export function PageHeader({ title, lead }: { title: string; lead?: ReactNode }) {
+export function PageHeader({ title, lead, eyebrow }: { title: ReactNode; lead?: ReactNode; eyebrow?: string }) {
   return (
-    <header className="mb-10 border-b border-line pb-8">
-      <h1 className="display text-4xl text-balance sm:text-5xl">{title}</h1>
-      {lead && <p className="measure mt-4 text-lg text-muted">{lead}</p>}
+    <header className="mb-10 border-b border-line pb-10">
+      {eyebrow && (
+        <p className="eyebrow rise mb-4 flex items-center gap-2">
+          <span aria-hidden="true" className="h-px w-6 bg-accent" />
+          {eyebrow}
+        </p>
+      )}
+      <h1 className="display rise text-4xl text-balance sm:text-5xl lg:text-6xl" style={{ "--i": 1 } as CSSProperties}>
+        {title}
+      </h1>
+      {lead && (
+        <p className="measure rise mt-5 text-lg leading-relaxed text-muted" style={{ "--i": 2 } as CSSProperties}>
+          {lead}
+        </p>
+      )}
     </header>
+  );
+}
+
+const TALLY_PARTS = [
+  { key: "ok", label: "aciertos", one: "acierto", cls: "bg-ok", text: "text-ok" },
+  { key: "partial", label: "parciales", one: "parcial", cls: "bg-partial", text: "text-partial" },
+  { key: "fail", label: "fallos", one: "fallo", cls: "bg-fail", text: "text-fail" },
+] as const;
+
+/**
+ * Manual grades as one stacked bar. The bar is decorative; the same numbers are always written next to it, so color
+ * is never the only carrier of the information.
+ */
+export function VerdictBar({
+  label,
+  tally,
+  emphasis = false,
+}: {
+  label: ReactNode;
+  tally: { questions: number; ok: number; partial: number; fail: number };
+  emphasis?: boolean;
+}) {
+  return (
+    <div className="grid gap-2 sm:grid-cols-[13rem_minmax(8rem,1fr)_auto] sm:items-center sm:gap-5">
+      <p className={cx("text-sm", emphasis ? "font-semibold" : "text-muted")}>{label}</p>
+      <div aria-hidden="true" className={cx("flex overflow-hidden rounded-full bg-sunken", emphasis ? "h-4" : "h-3")}>
+        {TALLY_PARTS.map((p) =>
+          tally[p.key] ? (
+            <span
+              key={p.key}
+              className={cx(p.cls, "bar-grow h-full first:rounded-l-full last:rounded-r-full")}
+              style={{ width: `${(tally[p.key] / tally.questions) * 100}%` }}
+            />
+          ) : null,
+        )}
+      </div>
+      <p className="font-mono text-xs whitespace-nowrap text-muted sm:text-right">
+        {TALLY_PARTS.map((p, i) => (
+          <span key={p.key}>
+            {i > 0 && " · "}
+            <span className={p.text}>{tally[p.key]}</span> {tally[p.key] === 1 ? p.one : p.label}
+          </span>
+        ))}{" "}
+        <span className="text-muted">/ {tally.questions}</span>
+      </p>
+    </div>
   );
 }
 

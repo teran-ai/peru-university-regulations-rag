@@ -14,7 +14,12 @@ export default function HowItWorksPage() {
   return (
     <Page>
       <PageHeader
-        title="Cómo funciona"
+        eyebrow="Pipeline · 100 % local"
+        title={
+          <>
+            Cómo <em>funciona</em>
+          </>
+        }
         lead="De los PDF oficiales a una respuesta con citas exactas, todo en una computadora local."
       />
       <Pipeline meta={getDemoData().meta} />

@@ -44,3 +44,23 @@ export function answerBlocks(answer: string): AnswerBlock[] {
 export function percent(part: number, total: number): string {
   return total ? `${Math.round((part / total) * 100)} %` : "—";
 }
+
+export type CitedSpan = { text: string; chunkId?: string };
+
+/**
+ * Splits an answer paragraph around its citations ("(Ley 30220, art. 13)"), so each citation can link to its
+ * fragment. The citations come from the export (built by code), so an exact string match is enough.
+ */
+export function splitCitations(text: string, citations: { citation: string; chunk_id: string }[]): CitedSpan[] {
+  const known = citations.filter((c) => c.citation && text.includes(c.citation));
+  if (!known.length) return [{ text }];
+  const escaped = known
+    .map((c) => c.citation)
+    .sort((a, b) => b.length - a.length)
+    .map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const byText = new Map(known.map((c) => [c.citation, c.chunk_id]));
+  return text
+    .split(new RegExp(`(${escaped.join("|")})`))
+    .filter(Boolean)
+    .map((part) => (byText.has(part) ? { text: part, chunkId: byText.get(part) } : { text: part }));
+}

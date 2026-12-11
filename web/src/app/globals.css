@@ -243,6 +243,17 @@ body::after {
   animation-delay: calc(var(--base, 600ms) + 1200ms + var(--i, 0) * 350ms);
 }
 
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Bars grow from the left the first time they are drawn. */
+.bar-grow {
+  transform-origin: left;
+  animation: grow-x 900ms var(--ease-out-soft) 200ms both;
+}
+
 /* Scroll reveals with CSS scroll timelines, no JavaScript. Without support, everything is simply visible. */
 @supports (animation-timeline: view()) {
   .reveal {
@@ -250,6 +261,47 @@ body::after {
     animation-timeline: view();
     animation-range: entry 0% entry 55%;
   }
+}
+
+/* Pipeline flow: the rail fills and each node lights up as the flow scrolls through the viewport. */
+@keyframes rail-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes node-on {
+  from {
+    background: var(--c-surface);
+    color: var(--c-muted);
+    border-color: var(--c-line-strong);
+    transform: scale(0.85);
+  }
+}
+@supports (animation-timeline: view()) {
+  .flow {
+    view-timeline-name: --flow;
+  }
+  .flow-rail {
+    animation: rail-fill linear both;
+    animation-timeline: --flow;
+    animation-range: entry 30% exit 40%;
+  }
+  .flow-node {
+    animation: node-on linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 45%;
+  }
+}
+
+/* A fragment reached from a citation link glows for a moment. */
+@keyframes target-glow {
+  0%,
+  60% {
+    box-shadow: 0 0 0 3px var(--c-accent);
+  }
+}
+.chunk:target {
+  animation: target-glow 1.6s var(--ease-out-soft);
 }
 
 /* Page transitions (React <ViewTransition>, see shared/ui/PageTransition). A short fade with a lift. */
@@ -285,7 +337,9 @@ body::after {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .flow-rail,
+  .flow-node {
     animation: none !important;
   }
   .dot-ping {

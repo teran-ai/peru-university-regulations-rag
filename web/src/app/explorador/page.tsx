@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { QuestionExplorer, toSummaries } from "@/features/questions";
 import { getDemoData } from "@/shared/data";
-import { PageHeader, PregeneratedNotice } from "@/shared/ui";
+import { PageHeader, PregeneratedNotice, VerdictBar } from "@/shared/ui";
 import { Page } from "@/shared/ui/PageTransition";
 
 export const metadata: Metadata = {
@@ -17,10 +17,16 @@ export default function ExplorerPage() {
   return (
     <Page>
       <PageHeader
-        title="Explorador de preguntas"
-        lead="Las 45 preguntas del set de desarrollo, escritas como las haría un estudiante. Abre una para ver la respuesta, las citas y los fragmentos que recuperó el sistema."
+        eyebrow="Set de desarrollo · 45 preguntas"
+        title={
+          <>
+            Explorador de <em>preguntas</em>
+          </>
+        }
+        lead="Escritas como las haría un estudiante. Abre una para ver la respuesta, sus citas resaltadas y el ranking de fragmentos que recuperó el sistema."
       />
-      <div className="mb-6">
+      <div className="mb-8 grid gap-6">
+        <VerdictBar label="Calificación manual de las 45" tally={data.evaluation.development} emphasis />
         <PregeneratedNotice date={data.meta.generated_on} />
       </div>
       <QuestionExplorer items={items} docs={docs} />
