@@ -89,7 +89,7 @@
   --color-dot: var(--c-dot);
   --color-brand: var(--c-brand);
 
-  /* Three voices: Instrument Serif speaks (titles, big figures), Archivo informs, Plex Mono quotes data. */
+  /* Three voices: Syne speaks (titles), Sora informs (text, UI, big figures), Plex Mono quotes data. */
   --font-display: var(--font-display-face), ui-serif, Georgia, serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
@@ -104,14 +104,23 @@
 /* ── Type roles ─────────────────────────────────────────────────────────────── */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
 }
-/* The italic of the display face is the accent: <em> inside any .display title. */
+/* Accent words of a title: <em> inside any .display, in vermilion (Syne has no italic). */
 .display em {
-  font-style: italic;
+  font-style: normal;
   color: var(--c-accent);
+}
+
+/* Big figures (metrics, scores): Sora, tight, tabular. */
+@utility figure {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 @utility eyebrow {

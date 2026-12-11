@@ -126,7 +126,7 @@ function Metric({ children, label, hint, i }: { children: ReactNode; label: stri
         className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
       />
       <dt className="eyebrow order-2 mt-4 text-[0.68rem]">{label}</dt>
-      <dd className="display order-1 text-6xl sm:text-7xl">{children}</dd>
+      <dd className="figure order-1 text-5xl sm:text-6xl">{children}</dd>
       <dd className="order-3 mt-2 text-sm leading-snug text-muted">{hint}</dd>
     </div>
   );
@@ -162,7 +162,7 @@ export function Overview({ data }: { data: DemoData }) {
               RAG · evaluado a mano · 100 % local
             </p>
             <h1
-              className="display rise mt-6 text-[2.9rem] text-balance sm:text-7xl lg:text-[5.2rem]"
+              className="display rise mt-6 text-[2.35rem] text-balance sm:text-6xl lg:text-[4.1rem]"
               style={{ "--i": 1 } as CSSProperties}
             >
               Preguntas de estudiantes, respondidas con la <em>norma exacta</em>
@@ -295,7 +295,7 @@ export function Overview({ data }: { data: DemoData }) {
                 {/* After: what the norm says */}
                 <div className="flex flex-col bg-sunken/40 p-6 sm:p-8">
                   <p className="eyebrow">Texto de la norma</p>
-                  <blockquote className="display mt-4 text-2xl leading-snug sm:text-[1.7rem]">
+                  <blockquote className="mt-4 text-xl leading-snug font-medium sm:text-2xl">
                     “<Highlight spans={ex.norm} tone="norm" />”
                   </blockquote>
                   <p className="mt-4 font-mono text-xs text-muted">{ex.source}</p>
@@ -351,7 +351,7 @@ export function Overview({ data }: { data: DemoData }) {
               <div key={term} className="reveal bg-surface p-6 transition-colors hover:bg-raised">
                 <dt className="flex items-baseline gap-3">
                   <span className="font-mono text-xs text-bronze">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="display text-2xl">{term}</span>
+                  <span className="display text-lg">{term}</span>
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted">{desc}</dd>
               </div>
@@ -405,7 +405,7 @@ export function Overview({ data }: { data: DemoData }) {
         >
           <div aria-hidden="true" className="andean-lattice-ink absolute inset-0 -z-10" />
           <p className="eyebrow">Pruébalo</p>
-          <p className="display mt-3 max-w-2xl text-4xl text-balance sm:text-5xl">
+          <p className="display mt-3 max-w-2xl text-3xl text-balance sm:text-4xl">
             Abre una pregunta y sigue cada cita hasta <em>el artículo</em> que la respalda.
           </p>
           <Link

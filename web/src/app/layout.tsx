@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { IBM_Plex_Mono, Sora, Syne } from "next/font/google";
 import Link from "next/link";
 
 import { site } from "@/shared/config/site";
@@ -13,16 +13,10 @@ import { THEME_INIT_SCRIPT, ThemeToggle } from "@/shared/ui/ThemeToggle";
 
 import "./globals.css";
 
-// Display: Instrument Serif, an editorial serif (with its italic for the accents) for titles and big figures.
-// Reading: Archivo, the TERÁN brand's text face. Data and citations: IBM Plex Mono.
-const display = Instrument_Serif({
-  variable: "--font-display-face",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-const sans = Archivo({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
+// Display: Syne, the TERÁN brand's title face. Reading, UI and figures: Sora (geometric, tech tone).
+// Data and citations: IBM Plex Mono.
+const display = Syne({ variable: "--font-display-face", subsets: ["latin"], weight: ["600", "700"], display: "swap" });
+const sans = Sora({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
 const mono = IBM_Plex_Mono({ variable: "--font-mono-face", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
