@@ -9,7 +9,8 @@ import { BrandMark } from "@/shared/ui/BrandMark";
 import { Logo } from "@/shared/ui/Logo";
 import { SiteFooter } from "@/shared/ui/SiteFooter";
 import { SiteNav } from "@/shared/ui/SiteNav";
-import { THEME_INIT_SCRIPT, ThemeToggle } from "@/shared/ui/ThemeToggle";
+import { ThemeScript } from "@/shared/ui/ThemeScript";
+import { ThemeToggle } from "@/shared/ui/ThemeToggle";
 
 import "./globals.css";
 
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <ThemeScript />
       </head>
       <body className="flex min-h-dvh flex-col bg-bg font-sans text-fg">
         <a

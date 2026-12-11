@@ -2,14 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 
-type Theme = "light" | "dark";
-const STORAGE_KEY = "theme";
+import { THEME_STORAGE_KEY } from "@/shared/config/theme";
 
-/**
- * Runs inline in <head> before the first paint, so a saved choice never flashes the other scheme.
- * Dark is the default (no attribute); only a saved "light" sets data-theme.
- */
-export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem("${STORAGE_KEY}");if(t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
+type Theme = "light" | "dark";
 
 function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -32,7 +27,7 @@ export function ThemeToggle() {
     if (next === "light") document.documentElement.dataset.theme = "light";
     else delete document.documentElement.dataset.theme;
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
       // private mode: the choice lasts for this page only
     }
