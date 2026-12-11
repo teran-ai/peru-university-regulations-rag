@@ -139,3 +139,7 @@ Es de **confirmación**: comprueba que los valores por defecto no empeoran. No s
   la actual antes de la regla.
 - **Solapes:** se reporta el total y también el resultado sin las 6 filas de solape alto o medio.
 - Después de correr no se cambian ni las preguntas ni el criterio.
+
+**Resultado (2026-12-11, commit `579688b`, una corrida de cada configuración):** anterior 13 ✅ / 1 ⚠️ / 1 ❌; actual
+12 / 1 / 2 (13 / 1 / 1 antes de la regla). Fragmentos extra: 0 filas ganan y 0 pierden → se quedan. Regla de nombres:
+borra la #214 (✅ antes de la regla) → se apaga. Detalle en `docs/log.md` ("blind run - única").

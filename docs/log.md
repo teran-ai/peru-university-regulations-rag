@@ -302,3 +302,14 @@
 - **#8:** intacta (RENATI art. 8 en el 1.º). Gana #23 (Tercera Disp. Compl. Final, del 27.º candidato al 1.º) y #27 (entra como extra). Pierde #1 (RENATI art. 21), #21 (Ley 30220 art. 47) y #22 (UTP v13 art. 30). Respecto a `embed_rerank`, pierde la mejora de #40.
 - **Decisión:** no cumple (−2). `ENRICH_V2 = "off"`; los cuatro modos quedan como opción apagada (`eval.run --enrich`), con `pe_regs_ctx_v2` y la caché de contextos sin versionar. Experimento cerrado; no se generaron respuestas.
 - **Comparador:** `scripts/compare_retrieval.py` compara corridas `--retrieval-only` (resumen y fuentes que cambian).
+
+## 2026-12-11 · blind run - única
+
+- **Qué:** `eval/questions-blind.csv` (15), commit `579688b` limpio, una corrida de cada configuración en secuencia (un solo proceso, `--repeats 0`): anterior (`--extra-cap 0 --no-names-guard`) y actual (`EXTRA_CAP` 6 + `NAMES_GUARD`). gemma4:26b, temp 0, seed 42, top-8, tope 4, reranker, `ENRICH_V2` off.
+- **Notas a mano:** anterior 13 ✅ / 1 ⚠️ / 1 ❌; actual 12 / 1 / 2; actual antes de la regla 13 / 1 / 1. 10 respuestas idénticas (nota copiada con `eval.pair_verdicts`).
+- **Sin las 6 filas de solape** (#202, #205, #207, #211, #213, #215): anterior 7 / 1 / 1; actual 6 / 1 / 2; actual antes de la regla 7 / 1 / 1.
+- **Recuperación (top-8):** ciego 13/14 fuentes (93 %), 10/11 filas completas; desarrollo 45/59 (76 %), 28/39. Falta Ley 30220 art. 100 (#204, ❌ en ambas). Los extra no traen ninguna fuente esperada.
+- **Fragmentos extra:** cambian el texto de #201, #206, #207, #208 y #214, sin cambiar ninguna nota antes de la regla (0 ganan, 0 pierden) → se quedan (`EXTRA_CAP = 6`).
+- **Regla de nombres:** reemplaza #214 por "no cubren"; el texto previo era ✅ (cita Ley 30220 art. 45, universidades acreditadas) → se apaga (`NAMES_GUARD = False`), según el criterio fijado.
+- **Configuración por defecto resultante:** la de `exp-extra` (en el set v2: 34 ✅ / 8 ⚠️ / 3 ❌). No se cambian preguntas ni criterio; el set ciego queda consumido.
+
