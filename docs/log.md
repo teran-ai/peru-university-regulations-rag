@@ -313,3 +313,13 @@
 - **Regla de nombres:** reemplaza #214 por "no cubren"; el texto previo era ✅ (cita Ley 30220 art. 45, universidades acreditadas) → se apaga (`NAMES_GUARD = False`), según el criterio fijado.
 - **Configuración por defecto resultante:** la de `exp-extra` (en el set v2: 34 ✅ / 8 ⚠️ / 3 ❌). No se cambian preguntas ni criterio; el set ciego queda consumido.
 
+
+## 2026-12-11 · Demo pública estática (`web/`, Next.js `output: 'export'`)
+
+- **Qué:** `scripts/export_demo.py` responde las 45 de `eval/questions.csv` con la configuración adoptada (falla si `config.py` difiere: top-8, tope 4, extras 6, sin regla de nombres, `ENRICH_V2` off, temp 0, seed 42), en un solo proceso y en secuencia, y escribe `web/data/*.json` (versionados). Decisión en `docs/adr/0001-static-demo-with-pregenerated-answers.md`.
+- **Notas:** se heredan solo si la respuesta es idéntica a la calificada (`exp-extra` para 22 filas, `base-v2-run1` para las 23 sin cambios: 34/8/3). Si difiere, queda "sin calificar" y el export la lista.
+- **Nunca se publican** el set ciego ni el de nombres: un test busca sus textos en `web/data`. De la UTP solo se muestran extractos de 300 caracteres (su reglamento prohíbe la reproducción), con el enlace oficial (`DocSpec.url`).
+- **Experimentos:** `eval/experiments.csv`, curado a mano; cada fila apunta a una entrada de este log y el exportador lo comprueba.
+- **Set ciego:** quedó consumido el 2026-12-11. **El próximo vivirá fuera de git** (ni en el repo ni en su historial), para que hacer público el repo no lo contamine.
+- **Estructura:** el `.gitignore` de Python ignoraba `lib/`, `build/`, `dist/`… en cualquier nivel (ocultaba `web/src/shared/lib/`); ahora están anclados a la raíz.
+- **Pendiente en el kit (`mi-kit`, no tocado aquí):** (1) `cwd` opcional por regla en `kit.json` (onEdit / beforeDone): hoy los hooks solo miran la raíz y en `web/` se saltan prettier, eslint y typecheck sin avisar; (2) variante "static export" en la plantilla Next.js (sin server actions, i18n ni DB; `generateStaticParams` + `dynamicParams = false`).
