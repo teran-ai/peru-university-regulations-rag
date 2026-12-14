@@ -2,7 +2,9 @@
 
 Corpus del RAG: normativa peruana sobre grados académicos y títulos profesionales.
 Los PDF van en `data/` y **no se versionan** (`data/*.pdf` está en `.gitignore`); descárgalos de los enlaces
-oficiales de abajo.
+oficiales de abajo con `.venv/Scripts/python -m scripts.fetch_sources`, que verifica el sha256 de cada PDF
+(enlace directo y hash en `ingest/sources.py`). La RCD 0003-2026 se imprime a PDF desde el navegador: el PDF de
+El Peruano es una página de diario a 4 columnas que el chunker no procesa.
 
 | # | Archivo | Documento | Emisor | Fecha / versión | ¿Vigente? | Notas | Enlace oficial |
 |---|---|---|---|---|---|---|---|

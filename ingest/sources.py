@@ -27,6 +27,10 @@ class DocSpec:
     cite_version: str = ""
     scope: str = "general"   # general = law / SUNEDU, applies to every university · utp = only UTP
     url: str = ""            # official source, the same link as in docs/sources.md (tests/test_sources.py checks it)
+    # direct link to the official PDF and its sha256, for scripts/fetch_sources.py; empty = no PDF to download
+    # (the file is made by hand, see the docs/sources.md notes)
+    download_url: str = ""
+    sha256: str = ""
 
 
 def _rx(*patterns: str) -> tuple[re.Pattern, ...]:
@@ -36,6 +40,8 @@ def _rx(*patterns: str) -> tuple[re.Pattern, ...]:
 LEY_30220 = DocSpec(
     file="ley-30220_actualizada_2026-07-02.pdf",
     url="https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=50",
+    download_url="https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=50",
+    sha256="f1f8ea03fc47c00acff86f70a22df2ecb60af64750b4ceb6cf3f389f11ba39b3",
     doc_id="ley30220",
     document="Ley 30220, Ley Universitaria",
     short="Ley 30220",
@@ -55,6 +61,8 @@ LEY_30220 = DocSpec(
 RENATI = DocSpec(
     file="sunedu_renati_texto-integrado_2023.pdf",
     url="https://www.gob.pe/institucion/sunedu/informes-publicaciones/991491-reglamento-del-registro-nacional-de-trabajos-conducentes-a-grados-y-titulos-renati",
+    download_url="https://cdn.www.gob.pe/uploads/document/file/4494607/Texto%20integrado%20del%20Reglamento%20Renati.pdf?v=1683039635",
+    sha256="db6873cfbcdc9128eeeb5c98e910c57381d373322eeba18f7a2534184054e6ef",
     doc_id="renati",
     document="Reglamento RENATI (texto integrado)",
     short="Reglamento RENATI",
@@ -129,6 +137,8 @@ _UTP_DROP = _rx(
 UTP_V13 = DocSpec(
     file="utp_ggtt_v13_2026.pdf",
     url="https://www.utp.edu.pe/web/sites/default/files/transparencia/REC%20-%20RG002%20Reglamento%20de%20Grados%20y%20Ti%CC%81tulos%20v13%20-%20PT-01.pdf",
+    download_url="https://www.utp.edu.pe/web/sites/default/files/transparencia/REC%20-%20RG002%20Reglamento%20de%20Grados%20y%20Ti%CC%81tulos%20v13%20-%20PT-01.pdf",
+    sha256="602aa721ee8322c6aa439e8634f69d5addd9d4a13252eada05d62a7ff5c9eb52",
     doc_id="utp_v13",
     document="Reglamento de Grados y Títulos UTP v13",
     short="Reglamento GyT UTP v13",

@@ -140,7 +140,13 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
 ## Uso
 
 1. **Corpus.** [`docs/sources.md`](docs/sources.md) lista los documentos, sus enlaces oficiales y si cada uno
-   está vigente. Los PDF no se versionan: descárgalos en `data/` con los nombres que aparecen ahí.
+   está vigente. Los PDF no se versionan: descárgalos en `data/` y verifica su sha256 con
+
+   ```bash
+   .venv/Scripts/python -m scripts.fetch_sources   # PDF oficiales → data/, con sha256 verificado
+   ```
+
+   La RCD 0003-2026 es la única que se hace a mano (El Peruano la publica como página web): el script indica cómo.
 2. **Construir el índice:**
 
    ```bash

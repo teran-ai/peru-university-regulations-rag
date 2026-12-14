@@ -134,7 +134,13 @@ If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (`ingest.chunker
 ## Usage
 
 1. **Corpus.** [`docs/sources.md`](docs/sources.md) lists the documents, their official links and whether each
-   one is in force. The PDFs are not versioned: download them into `data/` with the file names listed there.
+   one is in force. The PDFs are not versioned: download them into `data/` and check their sha256 with
+
+   ```bash
+   .venv/Scripts/python -m scripts.fetch_sources   # official PDFs → data/, sha256 checked
+   ```
+
+   The RCD 0003-2026 is the only one made by hand (El Peruano serves it as a web page): the script says how.
 2. **Build the index:**
 
    ```bash

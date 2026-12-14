@@ -330,3 +330,4 @@
 - **Revisión previa:** sin secretos ni PDF/índices en todo el historial; el reglamento de la UTP no trae datos personales (solo cargos), pero cada página dice "Prohibida la reproducción total o parcial".
 - **Limpieza:** `.claude/` va al `.gitignore`; las rutas `D:\tmp\...` de los playbooks pasan a `<tmp>/preguntas-ciegas/`.
 - **Licencia:** `LICENSE` y los README aclaran que los textos normativos son de sus emisores, no los cubre la MIT y se citan fragmentos con fines de evaluación, con su fuente.
+- **Descarga del corpus:** `scripts/fetch_sources.py` baja los PDF oficiales a `data/` y verifica su sha256 (`DocSpec.download_url` y `sha256`). Con los PDF oficiales de la Ley 30220, el RENATI (enlace directo del CDN de gob.pe) y la UTP v13, el chunker da los mismos 177 + 52 + 81 chunks que las copias locales, que son re-guardados de Chrome (mismo texto, otro sha256). La RCD 0003-2026 sigue siendo manual.
