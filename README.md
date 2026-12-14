@@ -8,7 +8,8 @@ derogated provisions and never presents a single university's rule as a general 
 no external APIs.
 
 **[Live demo](https://rag-normativa-universitaria.vercel.app)** · [How it works](#how-it-works) ·
-[Evaluation](#evaluation) · [Installation](#installation) · [Usage](#usage) · [Website](#website) · [Limits](#limits)
+[Evaluation](#evaluation) · [Installation](#installation) · [Usage](#usage) · [Website](#website) · [Limits](#limits) ·
+[Next steps](#known-limitations--next-steps)
 
 [![Home page of the demo site](docs/img/web-home.png)](https://rag-normativa-universitaria.vercel.app)
 
@@ -213,10 +214,31 @@ docs/         sources, log, playbook, decisions (ADR)
 
 - **Small corpus:** 4 documents (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD and the UTP Reglamento
   de Grados y Títulos v13). Other universities' rules are not covered.
-- **Pending:** the UTP v05 regulation (the official link now serves v13).
 - **Known weak spot:** questions that need several documents: 4 of 9 correct in the development set, the other 5
   partial.
 - **Not legal advice:** answers are for reference only; always check the official text in force.
+
+## Known limitations / next steps
+
+The project is closed at the figures above. These are the known gaps and what would come next:
+
+- **Vocabulary mismatch (blind #204, wrong):** "¿Cuántos años puedo parar por chamba?" never reaches Ley 30220
+  art. 100, which speaks of "reserva de matrícula" for work reasons: that article is not among the 10 chunks the
+  model sees, and it answers "not covered". Query rewriting did not help on the development set; a glossary of colloquial terms or hybrid search (BM25 +
+  embeddings) are the next things to try.
+- **Incomplete answer (blind #208, partial):** it gives the 24-month embargo but omits that only the metadata is
+  visible meanwhile, which is in RENATI art. 12. Same weak spot as the multi-document questions.
+- **English headings in the RNGT chunks:** the header embedded in the text of the RCD 0003-2026 chunks reads
+  "RNGT art. 11 (amended by RCD 0003-2026 art. 1)". It should be in Spanish like the rest; the fix needs a reindex and
+  a new evaluation run, so it was not made after the blind run.
+- **UTP v05 not included:** the official link now serves v13 and the real v05 was not found, so the corpus has no
+  derogated university version to test against.
+- **A new blind set before any further tuning:** the current one is used up. The next one should be written by an
+  isolated session and kept outside git, so the public repo cannot leak it.
+- **RCD 0003-2026 is downloaded by hand:** El Peruano's PDF is a 4-page newspaper layout that the chunker does not
+  parse, so the document is the web page printed to PDF from Chrome; `scripts.fetch_sources` explains how.
+- **`scripts.export_demo` needs the `.xlsx` of the graded runs:** it inherits grades by comparing the answer text,
+  which `verdicts.csv` does not keep. The `.xlsx` are versioned, but the export fails if they are missing.
 
 ## Documentation
 
