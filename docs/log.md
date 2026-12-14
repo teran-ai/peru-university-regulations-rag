@@ -334,3 +334,11 @@
 - **Notas sin texto de las normas:** los `eval/results/*.xlsx` (hasta ~9.700 caracteres literales de la UTP cada uno) dejan de versionarse; siguen en el disco local. `eval/export_verdicts.py` genera `eval/results/verdicts.csv` (id, run, verdict, comment, checks_failed): 419 filas de las 17 corridas con hoja `results`; las 4 `--retrieval-only` no tienen notas. `scripts/export_demo.py` sigue leyendo los xlsx locales para heredar notas. Sacarlos también del historial (git filter-repo) queda pendiente de aprobación.
 - **Cambio de decisión (mismo día):** los xlsx **vuelven a versionarse**, porque son la evidencia de la calificación manual; `verdicts.csv` se queda como resumen sin respuestas. No se reescribe el historial ni se toca GitHub (se descarta git filter-repo). `export_demo.py` sigue heredando las notas de los xlsx.
 - **NOTICE:** la nota de textos de terceros pasa de `LICENSE` a `NOTICE`; `LICENSE` vuelve al texto MIT exacto para que GitHub lo detecte como MIT. Los README enlazan a `NOTICE`.
+
+## 2026-12-14 · Cierre del proyecto
+
+- **Estado final:** desarrollo 34 ✅ / 8 ⚠️ / 3 ❌ de 45 (v1 15/2/1, v2 19/6/2); set ciego 13 / 1 / 1 de 15, una corrida, sin la regla de nombres (7 / 1 / 1 sin las 6 de solape); 48 de 59 fuentes llegan al modelo.
+- **Configuración por defecto:** la de `exp-extra` (top-8, tope 4, `EXTRA_CAP` 6, reranker, `NAMES_GUARD` y `ENRICH_V2` apagados, gemma4:26b, temp 0, seed 42).
+- **Público:** repo `teran-ai/peru-university-regulations-rag` y demo en <https://rag-normativa-universitaria.vercel.app>, con el enlace a GitHub del pie activo (`repoPublic: true`, `bc818cc`).
+- **Decisiones de hoy:** los `.xlsx` de las corridas siguen versionados como evidencia; no se reescribe el historial; `NOTICE` separa los textos de terceros de la `LICENSE` MIT.
+- **Pasan a "next steps" (README):** #204 (vocabulario: "parar por chamba" vs "reserva de matrícula"), #208 (omite los metadatos), encabezados en inglés en los fragmentos del RNGT (requiere reindexar), UTP v05 no incluida, set ciego nuevo y fuera de git antes de cualquier ajuste, RCD 0003-2026 descargada a mano, `export_demo` depende de los `.xlsx` para heredar notas.

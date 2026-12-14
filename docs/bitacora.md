@@ -49,3 +49,18 @@ lo de abajo se hizo el jueves 10/12, de 07:42 a 07:57. No hay commits del 9/12.
 - **Criterio fijado antes de correr:** es de confirmación (no empeorar), no de adopción. Detalle en `eval/README.md`.
 - **Pendiente:** la corrida única del set ciego con la configuración anterior y la actual, prevista para el viernes
   11/12, y su calificación a mano.
+
+## Lunes 14/12 · Publicación y cierre
+
+- **Repo público:** antes se revisó el historial (sin secretos ni PDF) y los textos de terceros: el reglamento de la UTP
+  prohíbe la reproducción y los `.xlsx` de las corridas lo citan.
+- **Decisiones:** los `.xlsx` siguen versionados como evidencia de las notas (`verdicts.csv` queda como resumen sin
+  texto); no se reescribe el historial; `LICENSE` queda con el texto MIT exacto y la nota de terceros pasa a `NOTICE`.
+- **Corpus reproducible:** `scripts/fetch_sources.py` baja los PDF oficiales y verifica su sha256; la RCD 0003-2026
+  sigue siendo manual.
+- **Demo:** el enlace a GitHub del pie ya está activo; desplegada en Vercel y comprobada (el enlace responde 200).
+- **Estado final:** desarrollo 34 ✅ / 8 ⚠️ / 3 ❌ de 45; set ciego 13 / 1 / 1 de 15 (una corrida, ya consumido).
+- **Pasa a "next steps"** (sección nueva de los README): #204 (vocabulario), #208 (metadatos), encabezados en inglés del
+  RNGT, UTP v05, set ciego nuevo fuera de git, descarga manual de la RCD y la dependencia de `export_demo` de los
+  `.xlsx`.
+- **Base para el próximo proyecto:** fase 16 agregada a [`base-proyectos-rag.md`](base-proyectos-rag.md).

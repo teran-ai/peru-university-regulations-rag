@@ -8,7 +8,8 @@ de su versión, avisa cuando una disposición está derogada y nunca presenta un
 como si fuera general. Funciona 100 % en local con Ollama: no usa APIs externas.
 
 **[Demo en vivo](https://rag-normativa-universitaria.vercel.app)** · [Cómo funciona](#cómo-funciona) ·
-[Evaluación](#evaluación) · [Instalación](#instalación) · [Uso](#uso) · [Sitio web](#sitio-web) · [Límites](#límites)
+[Evaluación](#evaluación) · [Instalación](#instalación) · [Uso](#uso) · [Sitio web](#sitio-web) · [Límites](#límites) ·
+[Próximos pasos](#limitaciones-conocidas--próximos-pasos)
 
 [![Página de inicio del sitio de la demo](docs/img/web-home.png)](https://rag-normativa-universitaria.vercel.app)
 
@@ -219,10 +220,32 @@ docs/         fuentes, bitácora, playbook, decisiones (ADR)
 
 - **Corpus pequeño:** 4 documentos (Ley 30220, Reglamento RENATI, RCD 0003-2026-SUNEDU-CD y el Reglamento de
   Grados y Títulos v13 de la UTP). No cubre los reglamentos de otras universidades.
-- **Pendiente:** el reglamento v05 de la UTP (el enlace oficial ahora entrega la v13).
 - **Punto débil conocido:** las preguntas que necesitan varios documentos: 4 de 9 correctas en el set de desarrollo;
   las otras 5, parciales.
 - **No es asesoría legal:** las respuestas son referenciales; verifica siempre el texto oficial vigente.
+
+## Limitaciones conocidas / próximos pasos
+
+El proyecto se cierra con las cifras de arriba. Estos son los huecos conocidos y lo que vendría después:
+
+- **Desajuste de vocabulario (ciego #204, incorrecta):** "¿Cuántos años puedo parar por chamba?" nunca llega a la
+  Ley 30220 art. 100, que habla de "reserva de matrícula" por razones de trabajo: ese artículo no está entre los 10
+  fragmentos que ve el modelo, y responde "no cubren". Reescribir la consulta no ayudó en el set de desarrollo; lo siguiente a probar es un glosario de
+  términos coloquiales o una búsqueda híbrida (BM25 + embeddings).
+- **Respuesta incompleta (ciego #208, parcial):** da el embargo de 24 meses, pero omite que mientras tanto solo se ven
+  los metadatos, dato que está en el RENATI art. 12. Es el mismo punto débil de las preguntas de varios documentos.
+- **Encabezados en inglés en los fragmentos del RNGT:** el encabezado incrustado en el texto de los fragmentos de la
+  RCD 0003-2026 dice "RNGT art. 11 (amended by RCD 0003-2026 art. 1)". Debería estar en español como el resto;
+  corregirlo exige reindexar y volver a evaluar, por eso no se hizo después de la corrida ciega.
+- **Reglamento v05 de la UTP no incluido:** el enlace oficial ahora entrega la v13 y no se encontró la v05 real, así
+  que el corpus no tiene una versión derogada de la universidad con la que probar.
+- **Un set ciego nuevo antes de cualquier ajuste futuro:** el actual ya está consumido. El próximo debe escribirlo una
+  sesión aislada y quedar fuera de git, para que el repo público no lo filtre.
+- **La RCD 0003-2026 se descarga a mano:** el PDF de El Peruano es una diagramación de diario de 4 páginas que el
+  chunker no procesa, así que el documento es la página web impresa a PDF desde Chrome; `scripts.fetch_sources`
+  explica cómo.
+- **`scripts.export_demo` necesita los `.xlsx` de las corridas calificadas:** hereda las notas comparando el texto de
+  la respuesta, que `verdicts.csv` no guarda. Los `.xlsx` están versionados, pero el export falla si faltan.
 
 ## Documentación
 
