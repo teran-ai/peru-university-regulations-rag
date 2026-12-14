@@ -323,3 +323,14 @@
 - **Set ciego:** quedó consumido el 2026-12-11. **El próximo vivirá fuera de git** (ni en el repo ni en su historial), para que hacer público el repo no lo contamine.
 - **Estructura:** el `.gitignore` de Python ignoraba `lib/`, `build/`, `dist/`… en cualquier nivel (ocultaba `web/src/shared/lib/`); ahora están anclados a la raíz.
 - **Pendiente en el kit (`mi-kit`, no tocado aquí):** (1) `cwd` opcional por regla en `kit.json` (onEdit / beforeDone): hoy los hooks solo miran la raíz y en `web/` se saltan prettier, eslint y typecheck sin avisar; (2) variante "static export" en la plantilla Next.js (sin server actions, i18n ni DB; `generateStaticParams` + `dynamicParams = false`).
+
+
+## 2026-12-14 · Preparación para hacer público el repo
+
+- **Revisión previa:** sin secretos ni PDF/índices en todo el historial; el reglamento de la UTP no trae datos personales (solo cargos), pero cada página dice "Prohibida la reproducción total o parcial".
+- **Limpieza:** `.claude/` va al `.gitignore`; las rutas `D:\tmp\...` de los playbooks pasan a `<tmp>/preguntas-ciegas/`.
+- **Licencia:** `LICENSE` y los README aclaran que los textos normativos son de sus emisores, no los cubre la MIT y se citan fragmentos con fines de evaluación, con su fuente.
+- **Descarga del corpus:** `scripts/fetch_sources.py` baja los PDF oficiales a `data/` y verifica su sha256 (`DocSpec.download_url` y `sha256`). Con los PDF oficiales de la Ley 30220, el RENATI (enlace directo del CDN de gob.pe) y la UTP v13, el chunker da los mismos 177 + 52 + 81 chunks que las copias locales, que son re-guardados de Chrome (mismo texto, otro sha256). La RCD 0003-2026 sigue siendo manual.
+- **Notas sin texto de las normas:** los `eval/results/*.xlsx` (hasta ~9.700 caracteres literales de la UTP cada uno) dejan de versionarse; siguen en el disco local. `eval/export_verdicts.py` genera `eval/results/verdicts.csv` (id, run, verdict, comment, checks_failed): 419 filas de las 17 corridas con hoja `results`; las 4 `--retrieval-only` no tienen notas. `scripts/export_demo.py` sigue leyendo los xlsx locales para heredar notas. Sacarlos también del historial (git filter-repo) queda pendiente de aprobación.
+- **Cambio de decisión (mismo día):** los xlsx **vuelven a versionarse**, porque son la evidencia de la calificación manual; `verdicts.csv` se queda como resumen sin respuestas. No se reescribe el historial ni se toca GitHub (se descarta git filter-repo). `export_demo.py` sigue heredando las notas de los xlsx.
+- **NOTICE:** la nota de textos de terceros pasa de `LICENSE` a `NOTICE`; `LICENSE` vuelve al texto MIT exacto para que GitHub lo detecte como MIT. Los README enlazan a `NOTICE`.

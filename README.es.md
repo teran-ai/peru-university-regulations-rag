@@ -108,6 +108,11 @@ la evaluación:
 ```
 
 Ambos escriben un `.xlsx` en `eval/results/`; el del primero trae la columna `verdict` vacía para la calificación manual.
+Los `.xlsx` se versionan: son la evidencia de la calificación manual, con las respuestas completas.
+`.venv/Scripts/python -m eval.export_verdicts` copia las notas de cada corrida (id, run, verdict, comment,
+checks_failed) a [`eval/results/verdicts.csv`](eval/results/verdicts.csv), un resumen sin respuestas ni texto de las
+normas. `scripts/export_demo.py` lee las notas de los `.xlsx` (no del CSV): una pregunta de la demo hereda una nota
+solo si su respuesta es idéntica a la calificada.
 
 ## Instalación
 
@@ -140,7 +145,13 @@ Si la descarga de `BAAI/bge-m3` se cuelga, define `HF_HUB_DISABLE_XET=1` (`inges
 ## Uso
 
 1. **Corpus.** [`docs/sources.md`](docs/sources.md) lista los documentos, sus enlaces oficiales y si cada uno
-   está vigente. Los PDF no se versionan: descárgalos en `data/` con los nombres que aparecen ahí.
+   está vigente. Los PDF no se versionan: descárgalos en `data/` y verifica su sha256 con
+
+   ```bash
+   .venv/Scripts/python -m scripts.fetch_sources   # PDF oficiales → data/, con sha256 verificado
+   ```
+
+   La RCD 0003-2026 es la única que se hace a mano (El Peruano la publica como página web): el script indica cómo.
 2. **Construir el índice:**
 
    ```bash
@@ -224,5 +235,7 @@ docs/         fuentes, bitácora, playbook, decisiones (ADR)
 
 ## Licencia
 
-Código bajo la [licencia MIT](LICENSE). Las normas son de sus emisores y no se incluyen: los PDF no se versionan y el
-sitio solo muestra extractos del reglamento de la UTP, que prohíbe su reproducción.
+Código bajo la [licencia MIT](LICENSE). Las normas pertenecen a sus emisores y no están cubiertas por la licencia MIT
+([`NOTICE`](NOTICE)).
+El repo cita fragmentos de ellas con fines de evaluación, cada uno con su fuente ([`docs/sources.md`](docs/sources.md)):
+los PDF no se versionan y el sitio solo muestra extractos del reglamento de la UTP, que prohíbe su reproducción.

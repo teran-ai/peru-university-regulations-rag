@@ -230,3 +230,6 @@ data/index/
 
 # Eval runs: full answers of every run (the xlsx in eval/results/ is versioned)
 eval/runs/
+
+# Local Claude Code settings and skills
+.claude/

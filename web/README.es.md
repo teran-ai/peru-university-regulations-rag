@@ -121,3 +121,8 @@ El enlace a GitHub del pie de página está oculto mientras el repo sea privado;
 
 Antes de publicar un cambio: `pnpm typecheck`, `pnpm lint`, `pnpm test` y `pnpm build` deben pasar, y las páginas se
 revisan a 390 px y 1280 px de ancho.
+
+## Licencia
+
+Código bajo la [licencia MIT](../LICENSE). Los textos normativos de `data/` pertenecen a sus emisores y no están
+cubiertos por la licencia MIT ([`NOTICE`](../NOTICE)): son fragmentos citados con fines de evaluación, cada uno con su fuente.

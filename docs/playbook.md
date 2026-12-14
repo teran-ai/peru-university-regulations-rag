@@ -754,7 +754,7 @@ Save it in a new file eval/blind-draft.md. Do not commit.
 16. Blind set, isolated folder. The assignment the other session read (`TAREA.md`) adapts the previous prompt:
 
 ```text
-Yes, create D:\tmp\preguntas-ciegas\ with chunks.jsonl and TAREA.md. Note the limit in the log
+Yes, create <tmp>/preguntas-ciegas/ with chunks.jsonl and TAREA.md. Note the limit in the log
 (the assignment steers towards the "descriptive answer" case).
 When you bring the draft: anti-copy, sources and verification of the "not there" ones; point out
 errors without rewriting.
@@ -763,7 +763,7 @@ errors without rewriting.
 17. Review of the draft:
 
 ```text
-It finished. Bring D:\tmp\preguntas-ciegas\blind-draft.md to eval/blind-draft.md and do your
+It finished. Bring <tmp>/preguntas-ciegas/blind-draft.md to eval/blind-draft.md and do your
 review (anti-copy, sources, "not there" verified, descriptive ones without specific names).
 Point out errors without rewriting. Mark overlaps with set v2 (e.g. duplicate of the diploma = #43).
 Note in the log the clues the writer reported: the folder name, the fields of

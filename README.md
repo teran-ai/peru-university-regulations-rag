@@ -102,6 +102,11 @@ in [`eval/experiments.csv`](eval/experiments.csv), and the graded runs in `eval/
 ```
 
 Both write an `.xlsx` to `eval/results/`; the first one has an empty `verdict` column for the manual grade.
+The `.xlsx` are versioned: they are the evidence of the manual grade, with the full answers.
+`.venv/Scripts/python -m eval.export_verdicts` copies the grades of every run (id, run, verdict, comment,
+checks_failed) to [`eval/results/verdicts.csv`](eval/results/verdicts.csv), a summary without answers or regulation
+text. `scripts/export_demo.py` reads the grades from the `.xlsx` (not from the CSV): a question of the demo inherits a
+grade only if its answer is identical to the graded one.
 
 ## Installation
 
@@ -134,7 +139,13 @@ If the `BAAI/bge-m3` download hangs, set `HF_HUB_DISABLE_XET=1` (`ingest.chunker
 ## Usage
 
 1. **Corpus.** [`docs/sources.md`](docs/sources.md) lists the documents, their official links and whether each
-   one is in force. The PDFs are not versioned: download them into `data/` with the file names listed there.
+   one is in force. The PDFs are not versioned: download them into `data/` and check their sha256 with
+
+   ```bash
+   .venv/Scripts/python -m scripts.fetch_sources   # official PDFs → data/, sha256 checked
+   ```
+
+   The RCD 0003-2026 is the only one made by hand (El Peruano serves it as a web page): the script says how.
 2. **Build the index:**
 
    ```bash
@@ -218,5 +229,7 @@ docs/         sources, log, playbook, decisions (ADR)
 
 ## License
 
-Code under the [MIT License](LICENSE). The regulations belong to their issuers and are not included: the PDFs are not
-versioned, and the site shows only excerpts of the UTP rules, which forbid reproduction.
+Code under the [MIT License](LICENSE). The regulations belong to their issuers and are not covered by the MIT License
+([`NOTICE`](NOTICE)).
+The repo quotes fragments of them for evaluation purposes, each with its source ([`docs/sources.md`](docs/sources.md)):
+the PDFs are not versioned, and the site shows only excerpts of the UTP rules, which forbid reproduction.
