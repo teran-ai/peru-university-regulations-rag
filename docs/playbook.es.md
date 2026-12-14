@@ -793,7 +793,7 @@ Guárdala en un archivo nuevo eval/blind-draft.md. No hagas commit.
 16. Set ciego, carpeta aislada. El encargo que leyó la otra sesión (`TAREA.md`) adapta el prompt anterior:
 
 ```text
-Sí, crea D:\tmp\preguntas-ciegas\ con chunks.jsonl y TAREA.md. Anota en el log el límite
+Sí, crea <tmp>/preguntas-ciegas/ con chunks.jsonl y TAREA.md. Anota en el log el límite
 (el encargo orienta hacia el caso "respuesta descriptiva").
 Cuando traigas el borrador: anti-copia, fuentes y verificación de los "no está"; señala
 errores sin reescribir.
@@ -802,7 +802,7 @@ errores sin reescribir.
 17. Revisión del borrador:
 
 ```text
-Terminó. Trae D:\tmp\preguntas-ciegas\blind-draft.md a eval/blind-draft.md y haz tu
+Terminó. Trae <tmp>/preguntas-ciegas/blind-draft.md a eval/blind-draft.md y haz tu
 revisión (anti-copia, fuentes, "no está" verificados, descriptivas sin nombres concretos).
 Señala errores sin reescribir. Marca solapes con el set v2 (ej. duplicado del diploma = #43).
 Anota en el log los indicios que reportó el redactor: nombre de la carpeta, campos de
