@@ -125,4 +125,4 @@ checked at 390 px and 1280 px wide.
 ## License
 
 Code under the [MIT License](../LICENSE). The regulation texts in `data/` belong to their issuers and are not covered by
-the MIT License: they are fragments quoted for evaluation purposes, each with its source.
+the MIT License ([`NOTICE`](../NOTICE)): they are fragments quoted for evaluation purposes, each with its source.

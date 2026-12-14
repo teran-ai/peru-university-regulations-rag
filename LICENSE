@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party texts
-
-The legal and regulatory texts quoted in this repository (Ley 30220, the SUNEDU
-regulations and resolutions, and the UTP Reglamento de Grados y Títulos) belong to
-their issuers and are not covered by the MIT License above. Fragments of them are
-quoted for evaluation purposes only, each with its source; the official documents
-are listed in docs/sources.md.

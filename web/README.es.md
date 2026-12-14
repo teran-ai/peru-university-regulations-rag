@@ -125,4 +125,4 @@ revisan a 390 px y 1280 px de ancho.
 ## Licencia
 
 Código bajo la [licencia MIT](../LICENSE). Los textos normativos de `data/` pertenecen a sus emisores y no están
-cubiertos por la licencia MIT: son fragmentos citados con fines de evaluación, cada uno con su fuente.
+cubiertos por la licencia MIT ([`NOTICE`](../NOTICE)): son fragmentos citados con fines de evaluación, cada uno con su fuente.
