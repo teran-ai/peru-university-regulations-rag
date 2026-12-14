@@ -1,10 +1,10 @@
 # Base para proyectos RAG
 
-Todo lo aprendido construyendo dos RAG locales entre el 28/11 y el 11/12 de 2026, ordenado por fases para repetirlo en el
+Todo lo aprendido construyendo dos RAG locales entre el 28/11 y el 14/12 de 2026, ordenado por fases para repetirlo en el
 próximo: decisiones y su porqué, errores y su arreglo, prompts y checklists.
 
 - **Parte I (28/11 – 05/12):** primer RAG, privado, sobre manuales en Word. Aquí va solo el método, sin nombres ni contenido.
-- **Parte II (07/12 – 11/12):** este repo, sobre normas en PDF. Los números `#N` son filas de `eval/questions.csv`.
+- **Parte II (07/12 – 14/12):** este repo, sobre normas en PDF. Los números `#N` son filas de `eval/questions.csv`.
 - **Detalle:** [`log.md`](log.md) (cada experimento), [`playbook.es.md`](playbook.es.md) (método),
   [ADR 0001](adr/0001-static-demo-with-pregenerated-answers.md) (demo estática).
 
@@ -18,7 +18,7 @@ commits, traducciones o retoques de textos.
 1. [Reglas que valieron en todas las fases](#1-reglas-que-valieron-en-todas-las-fases)
 2. [Línea de tiempo](#2-línea-de-tiempo)
 3. [Parte I · Primer RAG](#3-parte-i--primer-rag-2811--0512): fases 0 a 6
-4. [Parte II · RAG de normativa](#4-parte-ii--rag-de-normativa-0712--1112): fases 7 a 15
+4. [Parte II · RAG de normativa](#4-parte-ii--rag-de-normativa-0712--1412): fases 7 a 16
 5. [Checklists](#5-checklists): datos personales, chunking, evaluación, set ciego, deploy
 6. [Configuración de partida](#6-configuración-de-partida)
 7. [Qué quedó abierto](#7-qué-quedó-abierto)
@@ -70,6 +70,7 @@ commits, traducciones o retoques de textos.
 | 13 · Set ciego | 10 – 11/12 | Una corrida; apagó la regla de nombres | 13 / 1 / 1 (anterior a la regla) |
 | 14 · Enriquecimiento v2 | vie 11/12 | 4 modos medidos, ninguno adoptado | 43–45 de 59 fuentes |
 | 15 · Demo y deploy | vie 11/12 | Sitio estático en Vercel | 34 / 8 / 3 publicado |
+| 16 · Publicación del repo | lun 14/12 | Repo público, `NOTICE`, corpus descargable | Historial sin reescribir; enlace del pie 200 |
 
 ---
 
@@ -715,7 +716,7 @@ Revisa todo el historial de este proyecto (docs/bitacora.md, commits, código y 
 
 ---
 
-## 4. Parte II · RAG de normativa (07/12 – 11/12)
+## 4. Parte II · RAG de normativa (07/12 – 14/12)
 
 ### Fase 7 · Corpus, ingesta e índice (lun 07/12)
 
@@ -2036,6 +2037,56 @@ Commits en inglés, uno por paso, sin push hasta que apruebe.
 
 </details>
 
+### Fase 16 · Publicación del repo (lun 14/12)
+
+**Qué:** revisar el repo y su historial antes de hacerlo público, publicarlo y activar el enlace a GitHub de la demo.
+
+**Decisiones y porqué**
+
+- **Revisar los textos de terceros, no solo los secretos:** sin secretos ni PDF en el historial, pero el reglamento de la
+  UTP dice en cada página "Prohibida la reproducción total o parcial" y los `.xlsx` de las corridas citan hasta ~9.700
+  caracteres literales de él.
+- **Los `.xlsx` se versionan:** son la evidencia de la calificación manual. Primero se sacaron de git a favor de
+  `eval/results/verdicts.csv` (id, corrida, nota, comentario, chequeos; 419 filas de 17 corridas), y el mismo día se
+  volvió atrás. `verdicts.csv` se queda como resumen sin respuestas ni texto de las normas.
+- **No se reescribe el historial** (se descarta `git filter-repo`): con los `.xlsx` versionados otra vez, sacarlos del
+  historial ya no tenía sentido, y reescribirlo habría cambiado los hashes, incluido el commit que registra el export.
+- **`NOTICE` aparte de `LICENSE`:** `LICENSE` queda con el texto MIT exacto para que GitHub lo detecte; la aclaración de
+  que las normas son de sus emisores y no las cubre la MIT va en `NOTICE`, enlazado desde los README.
+- **Corpus reproducible sin versionar los PDF:** `scripts/fetch_sources.py` baja los oficiales y verifica su sha256. Con
+  ellos el chunker da los mismos 177 + 52 + 81 fragmentos que las copias locales. La RCD 0003-2026 sigue siendo manual.
+- **Limpieza:** `.claude/` al `.gitignore` y rutas locales de los playbooks reemplazadas por `<tmp>/preguntas-ciegas/`.
+- **Orden:** PR con *merge commit* → repo público → comprobar sin sesión que abre → `repoPublic: true`, tests, build y
+  deploy → comprobar que el enlace del pie responde 200.
+
+**Errores → solución**
+
+- La nota de textos de terceros dentro de `LICENSE` impedía que GitHub lo reconociera como MIT → se pasó a `NOTICE`.
+- Sacar los `.xlsx` de git dejaba sin evidencia las notas manuales y a `export_demo.py` sin de dónde heredarlas →
+  vuelven a versionarse.
+
+<details><summary><b>Prompts exactos</b></summary>
+
+*Los prompts de la revisión previa (textos de terceros, `.xlsx`, `NOTICE`, historial) no se conservan en esta sesión.*
+
+**Activar el enlace al repo y desplegar** · 14/12
+
+```text
+Contexto: el repo teran-ai/peru-university-regulations-rag acaba de
+hacerse público. La demo está en web/ (Next.js estático) y se
+despliega con la CLI de Vercel desde web/.
+
+Tarea:
+1. Pon repoPublic: true en web/src/shared/config/site.ts.
+2. Corre pnpm test y pnpm build en web/.
+3. Commit en inglés en main y push.
+4. Despliega con pnpm dlx vercel --prod desde web/.
+5. Confirma que el enlace a GitHub del pie de
+   https://rag-normativa-universitaria.vercel.app/ abre el repo sin 404.
+```
+
+</details>
+
 ---
 
 ## 5. Checklists
@@ -2055,6 +2106,8 @@ Commits en inglés, uno por paso, sin push hasta que apruebe.
 - [ ] Si algo privado llegó al remoto: sacarlo, ignorar el patrón y recordar que un commit nuevo **no lo borra del historial.**
 - [ ] Antes de hacer público un repo: buscar nombres prohibidos y secretos en archivos, historial y mensajes de commit. Si hay
       algo, repo nuevo con historial limpio.
+- [ ] Buscar también texto literal de terceros (resultados, Excel, fixtures) y si su fuente prohíbe reproducirlo.
+- [ ] `LICENSE` con el texto exacto de la licencia; las aclaraciones sobre textos de terceros, en `NOTICE`.
 - [ ] Borrar clones de prueba y copias temporales de documentos privados.
 
 ### Chunking
