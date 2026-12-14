@@ -2,9 +2,9 @@
 
     .venv/Scripts/python -m eval.export_verdicts
 
-Reads the "results" sheet of each eval/results/*.xlsx (not versioned: they quote the regulations at length) and
-keeps only id, run, verdict, comment and checks_failed. An ungraded run is listed with an empty verdict; runs made
-with --retrieval-only have no "results" sheet and are skipped. Same CSV dialect as eval/questions.csv.
+Reads the "results" sheet of each eval/results/*.xlsx (versioned: the evidence of the manual grade, with the full
+answers) and keeps only id, run, verdict, comment and checks_failed. An ungraded run is listed with an empty verdict;
+runs made with --retrieval-only have no "results" sheet and are skipped. Same CSV dialect as eval/questions.csv.
 """
 import csv
 import pathlib

@@ -228,10 +228,8 @@ data/*.pdf
 data/processed/
 data/index/
 
-# Eval runs: full answers of every run
+# Eval runs: full answers of every run (the xlsx in eval/results/ is versioned)
 eval/runs/
-# The xlsx quote the regulations at length; their grades are versioned in eval/results/verdicts.csv
-eval/results/*.xlsx
 
 # Local Claude Code settings and skills
 .claude/

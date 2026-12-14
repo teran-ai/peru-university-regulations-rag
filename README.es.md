@@ -108,9 +108,11 @@ la evaluación:
 ```
 
 Ambos escriben un `.xlsx` en `eval/results/`; el del primero trae la columna `verdict` vacía para la calificación manual.
-Los `.xlsx` no se versionan porque citan las normas por extenso: `.venv/Scripts/python -m eval.export_verdicts`
-copia las notas de cada corrida (id, run, verdict, comment, checks_failed) a
-[`eval/results/verdicts.csv`](eval/results/verdicts.csv), que sí se versiona.
+Los `.xlsx` se versionan: son la evidencia de la calificación manual, con las respuestas completas.
+`.venv/Scripts/python -m eval.export_verdicts` copia las notas de cada corrida (id, run, verdict, comment,
+checks_failed) a [`eval/results/verdicts.csv`](eval/results/verdicts.csv), un resumen sin respuestas ni texto de las
+normas. `scripts/export_demo.py` lee las notas de los `.xlsx` (no del CSV): una pregunta de la demo hereda una nota
+solo si su respuesta es idéntica a la calificada.
 
 ## Instalación
 
