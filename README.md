@@ -218,5 +218,6 @@ docs/         sources, log, playbook, decisions (ADR)
 
 ## License
 
-Code under the [MIT License](LICENSE). The regulations belong to their issuers and are not included: the PDFs are not
-versioned, and the site shows only excerpts of the UTP rules, which forbid reproduction.
+Code under the [MIT License](LICENSE). The regulations belong to their issuers and are not covered by the MIT License.
+The repo quotes fragments of them for evaluation purposes, each with its source ([`docs/sources.md`](docs/sources.md)):
+the PDFs are not versioned, and the site shows only excerpts of the UTP rules, which forbid reproduction.

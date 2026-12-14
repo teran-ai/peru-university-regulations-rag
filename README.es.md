@@ -224,5 +224,6 @@ docs/         fuentes, bitácora, playbook, decisiones (ADR)
 
 ## Licencia
 
-Código bajo la [licencia MIT](LICENSE). Las normas son de sus emisores y no se incluyen: los PDF no se versionan y el
-sitio solo muestra extractos del reglamento de la UTP, que prohíbe su reproducción.
+Código bajo la [licencia MIT](LICENSE). Las normas pertenecen a sus emisores y no están cubiertas por la licencia MIT.
+El repo cita fragmentos de ellas con fines de evaluación, cada uno con su fuente ([`docs/sources.md`](docs/sources.md)):
+los PDF no se versionan y el sitio solo muestra extractos del reglamento de la UTP, que prohíbe su reproducción.

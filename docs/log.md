@@ -323,3 +323,10 @@
 - **Set ciego:** quedó consumido el 2026-12-11. **El próximo vivirá fuera de git** (ni en el repo ni en su historial), para que hacer público el repo no lo contamine.
 - **Estructura:** el `.gitignore` de Python ignoraba `lib/`, `build/`, `dist/`… en cualquier nivel (ocultaba `web/src/shared/lib/`); ahora están anclados a la raíz.
 - **Pendiente en el kit (`mi-kit`, no tocado aquí):** (1) `cwd` opcional por regla en `kit.json` (onEdit / beforeDone): hoy los hooks solo miran la raíz y en `web/` se saltan prettier, eslint y typecheck sin avisar; (2) variante "static export" en la plantilla Next.js (sin server actions, i18n ni DB; `generateStaticParams` + `dynamicParams = false`).
+
+
+## 2026-12-14 · Preparación para hacer público el repo
+
+- **Revisión previa:** sin secretos ni PDF/índices en todo el historial; el reglamento de la UTP no trae datos personales (solo cargos), pero cada página dice "Prohibida la reproducción total o parcial".
+- **Limpieza:** `.claude/` va al `.gitignore`; las rutas `D:\tmp\...` de los playbooks pasan a `<tmp>/preguntas-ciegas/`.
+- **Licencia:** `LICENSE` y los README aclaran que los textos normativos son de sus emisores, no los cubre la MIT y se citan fragmentos con fines de evaluación, con su fuente.
