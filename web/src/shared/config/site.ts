@@ -6,8 +6,8 @@ export const site = {
   /** Public address: social networks need absolute links to the share image. */
   url: "https://rag-normativa-universitaria.vercel.app",
   repoUrl: "https://github.com/teran-ai/peru-university-regulations-rag",
-  // The repo is private for now: a link to it would be a 404 for visitors. Set to true once it is public.
-  repoPublic: false,
+  // Set to false if the repo ever goes private again: the link would be a 404 for visitors.
+  repoPublic: true,
   portfolioUrl: "https://carlosteran.vercel.app",
   author: "Carlos Terán",
 } as const;
