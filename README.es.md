@@ -108,6 +108,9 @@ la evaluación:
 ```
 
 Ambos escriben un `.xlsx` en `eval/results/`; el del primero trae la columna `verdict` vacía para la calificación manual.
+Los `.xlsx` no se versionan porque citan las normas por extenso: `.venv/Scripts/python -m eval.export_verdicts`
+copia las notas de cada corrida (id, run, verdict, comment, checks_failed) a
+[`eval/results/verdicts.csv`](eval/results/verdicts.csv), que sí se versiona.
 
 ## Instalación
 

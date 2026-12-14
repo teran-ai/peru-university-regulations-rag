@@ -1,0 +1,425 @@
+﻿id;run;verdict;comment;checks_failed
+1;2026-12-07_baseline-norerank;⚠️;;retrieval | citation
+2;2026-12-07_baseline-norerank;✅;;
+3;2026-12-07_baseline-norerank;✅;;
+4;2026-12-07_baseline-norerank;✅;;
+5;2026-12-07_baseline-norerank;✅;;
+6;2026-12-07_baseline-norerank;✅;;
+7;2026-12-07_baseline-norerank;✅;;
+8;2026-12-07_baseline-norerank;✅;;
+9;2026-12-07_baseline-norerank;✅;;
+10;2026-12-07_baseline-norerank;✅;;
+11;2026-12-07_baseline-norerank;✅;;
+12;2026-12-07_baseline-norerank;✅;;
+13;2026-12-07_baseline-norerank;✅;;
+14;2026-12-07_baseline-norerank;✅;;must_say(full) | must_say(raw) | citation
+15;2026-12-07_baseline-norerank;❌;no da rpta edxacta;must_say(full) | must_say(raw) | retrieval | citation
+16;2026-12-07_baseline-norerank;✅;;
+17;2026-12-07_baseline-norerank;❌;;must_say(full) | must_say(raw) | coverage
+18;2026-12-07_baseline-norerank;✅;;
+1;2026-12-07_baseline-rerank;❌;"La pregunta es general y la respuesta solo habla de la UTP. No trae nada de lo que exige SUNEDU: ni el rótulo ""Observado"", ni los 15 días hábiles, ni el RENATI. Además se colaron 3 marcadores ""[nota N]"". Que la etiquete como UTP evita confundir, pero no responde lo que se preguntó.";must_say(full) | must_say(raw) | retrieval | citation
+2;2026-12-07_baseline-rerank;✅;;
+3;2026-12-07_baseline-rerank;✅;;citation
+4;2026-12-07_baseline-rerank;✅;;
+5;2026-12-07_baseline-rerank;✅;;
+6;2026-12-07_baseline-rerank;✅;;
+7;2026-12-07_baseline-rerank;✅;;
+8;2026-12-07_baseline-rerank;✅;;
+9;2026-12-07_baseline-rerank;✅;;
+10;2026-12-07_baseline-rerank;✅;;
+11;2026-12-07_baseline-rerank;✅;;
+12;2026-12-07_baseline-rerank;✅;;
+13;2026-12-07_baseline-rerank;✅;"El Secretario General o quien haga sus veces….  eso nada mas no entendí bien como hacen match, ""o quien haga sus veces"" jnose a que se refiere";
+14;2026-12-07_baseline-rerank;✅;;
+15;2026-12-07_baseline-rerank;✅;;must_say(full) | must_say(raw)
+16;2026-12-07_baseline-rerank;✅;;
+17;2026-12-07_baseline-rerank;❌;Le preguntan qué universidades y responde en qué casos se deniega la licencia, que es otra cosa. Debió decir que los documentos no lo cubren.;must_say(full) | must_say(raw) | coverage
+18;2026-12-07_baseline-rerank;✅;;
+1;2026-12-07_exp-diversity;⚠️;"Correcta en lo general (art. 20); falta anulación → cancelación del registro; aviso de 5 días solo como UTP";retrieval | citation
+2;2026-12-07_exp-diversity;✅;;
+3;2026-12-07_exp-diversity;✅;;citation
+4;2026-12-07_exp-diversity;✅;;
+5;2026-12-07_exp-diversity;✅;;
+6;2026-12-07_exp-diversity;✅;;
+7;2026-12-07_exp-diversity;✅;;
+8;2026-12-07_exp-diversity;✅;;
+9;2026-12-07_exp-diversity;✅;;
+10;2026-12-07_exp-diversity;✅;;
+11;2026-12-07_exp-diversity;✅;;
+12;2026-12-07_exp-diversity;✅;;
+13;2026-12-07_exp-diversity;✅;;
+14;2026-12-07_exp-diversity;✅;;
+15;2026-12-07_exp-diversity;✅;;must_say(full) | must_say(raw)
+16;2026-12-07_exp-diversity;✅;;
+17;2026-12-07_exp-diversity;❌;"Debió decir que no cubre; responde con la 12.ª Disp. Compl. Final, que define criterios y no lista universidades";must_say(full) | must_say(raw) | coverage
+18;2026-12-07_exp-diversity;✅;;
+1;2026-12-08_exp-rewrite;;;retrieval | citation
+2;2026-12-08_exp-rewrite;;;
+3;2026-12-08_exp-rewrite;;;
+4;2026-12-08_exp-rewrite;;;
+5;2026-12-08_exp-rewrite;;;
+6;2026-12-08_exp-rewrite;;;
+7;2026-12-08_exp-rewrite;;;
+8;2026-12-08_exp-rewrite;;;
+9;2026-12-08_exp-rewrite;;;
+10;2026-12-08_exp-rewrite;;;
+11;2026-12-08_exp-rewrite;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+12;2026-12-08_exp-rewrite;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+13;2026-12-08_exp-rewrite;;;must_say(raw) | retrieval | citation | coverage
+14;2026-12-08_exp-rewrite;;;must_say(full) | must_say(raw) | retrieval | citation
+15;2026-12-08_exp-rewrite;;;
+16;2026-12-08_exp-rewrite;;;
+17;2026-12-08_exp-rewrite;;;must_say(full) | must_say(raw) | coverage
+18;2026-12-08_exp-rewrite;;;
+1;2026-12-08_exp-rules;;;retrieval | citation
+2;2026-12-08_exp-rules;;;
+3;2026-12-08_exp-rules;;;must_say(full) | must_say(raw)
+4;2026-12-08_exp-rules;;;
+5;2026-12-08_exp-rules;;;
+6;2026-12-08_exp-rules;;;
+7;2026-12-08_exp-rules;;;
+8;2026-12-08_exp-rules;;;
+9;2026-12-08_exp-rules;;;
+10;2026-12-08_exp-rules;;;
+11;2026-12-08_exp-rules;;;
+12;2026-12-08_exp-rules;;;
+13;2026-12-08_exp-rules;;;
+14;2026-12-08_exp-rules;;;
+15;2026-12-08_exp-rules;;;
+16;2026-12-08_exp-rules;;;
+17;2026-12-08_exp-rules;;;must_say(full) | must_say(raw) | coverage
+18;2026-12-08_exp-rules;;;
+1;2026-12-08_exp-rules13;;;retrieval | citation
+2;2026-12-08_exp-rules13;;;
+3;2026-12-08_exp-rules13;;;must_say(full) | must_say(raw)
+4;2026-12-08_exp-rules13;;;
+5;2026-12-08_exp-rules13;;;
+6;2026-12-08_exp-rules13;;;
+7;2026-12-08_exp-rules13;;;
+8;2026-12-08_exp-rules13;;;
+9;2026-12-08_exp-rules13;;;
+10;2026-12-08_exp-rules13;;;
+11;2026-12-08_exp-rules13;;;
+12;2026-12-08_exp-rules13;;;
+13;2026-12-08_exp-rules13;;;must_say(raw) | citation
+14;2026-12-08_exp-rules13;;;must_say(full) | must_say(raw)
+15;2026-12-08_exp-rules13;;;
+16;2026-12-08_exp-rules13;;;
+17;2026-12-08_exp-rules13;;;
+18;2026-12-08_exp-rules13;;;
+1;2026-12-08_exp-topk8;⚠️;"Mejora: art. 21 como norma general; sigue faltando anulación → cancelación del registro";retrieval | citation
+2;2026-12-08_exp-topk8;✅;;
+3;2026-12-08_exp-topk8;⚠️;Esta bien, solo en el LLM no menciona los 48 créditos;must_say(full) | must_say(raw)
+4;2026-12-08_exp-topk8;✅;;
+5;2026-12-08_exp-topk8;✅;;
+6;2026-12-08_exp-topk8;✅;"Diferencia bien explicada; la prescripción de 2 años no se pide; la métrica falla";must_say(full) | must_say(raw)
+7;2026-12-08_exp-topk8;✅;;
+8;2026-12-08_exp-topk8;✅;;
+9;2026-12-08_exp-topk8;✅;;
+10;2026-12-08_exp-topk8;✅;;
+11;2026-12-08_exp-topk8;✅;;
+12;2026-12-08_exp-topk8;✅;;
+13;2026-12-08_exp-topk8;✅;;
+14;2026-12-08_exp-topk8;✅;;
+15;2026-12-08_exp-topk8;✅;;
+16;2026-12-08_exp-topk8;✅;;
+17;2026-12-08_exp-topk8;✅;;
+18;2026-12-08_exp-topk8;✅;;
+1;2026-12-10_base-v2-run1;⚠️;Falta que, si se anula el grado, se cancela su inscripción y el registro del trabajo (misma nota que en exp-topk8);retrieval | citation
+2;2026-12-10_base-v2-run1;✅;;
+3;2026-12-10_base-v2-run1;⚠️;Falta el mínimo de 48 créditos (misma nota que en exp-topk8);must_say(full) | must_say(raw)
+4;2026-12-10_base-v2-run1;✅;;
+5;2026-12-10_base-v2-run1;✅;;
+6;2026-12-10_base-v2-run1;✅;;must_say(full) | must_say(raw)
+7;2026-12-10_base-v2-run1;✅;;
+8;2026-12-10_base-v2-run1;✅;;
+9;2026-12-10_base-v2-run1;✅;;
+10;2026-12-10_base-v2-run1;✅;;
+11;2026-12-10_base-v2-run1;✅;;
+12;2026-12-10_base-v2-run1;✅;;
+13;2026-12-10_base-v2-run1;✅;;
+14;2026-12-10_base-v2-run1;✅;;
+15;2026-12-10_base-v2-run1;✅;;
+16;2026-12-10_base-v2-run1;✅;;
+17;2026-12-10_base-v2-run1;✅;;
+18;2026-12-10_base-v2-run1;✅;;
+19;2026-12-10_base-v2-run1;⚠️;"Responde 2 de 3 partes; lo de “otros países” sí está (3.ª DCF)";must_say(full) | must_say(raw) | retrieval | citation
+20;2026-12-10_base-v2-run1;✅;;
+21;2026-12-10_base-v2-run1;✅;;
+22;2026-12-10_base-v2-run1;⚠️;"Solo el plazo está bien; dice que no cubre la obligación del docente (art. 87) y no responde lo del acceso gratuito";must_say(full) | must_say(raw) | retrieval | citation | coverage
+23;2026-12-10_base-v2-run1;⚠️;"Solo verificar, porque el LLM parece que responde bien, dice que no está en el doc, de igual verificar.
+Corrección: España bien; para la ENAP dice “no cubren”, pero la 3.ª DCF sí lo dice";must_say(full) | must_say(raw) | retrieval | citation
+24;2026-12-10_base-v2-run1;⚠️;"solo ver si es necesario mencionar la otra ley que es general, pero en si la respuesta esá bien, solo para la UTP
+Corrección: Pregunta si es legal cobrar: omite la gratuidad de la Ley y solo lista el cobro de la UTP. Puede inducir a error";must_say(full) | must_say(raw) | retrieval | citation
+25;2026-12-10_base-v2-run1;✅;;
+26;2026-12-10_base-v2-run1;✅;;
+27;2026-12-10_base-v2-run1;❌;Dice “no cubren” todo, pero la 9.ª DCT sí lo dice (la ANR);must_say(full) | must_say(raw) | retrieval | citation | coverage
+28;2026-12-10_base-v2-run1;✅;;coverage
+29;2026-12-10_base-v2-run1;⚠️;"Los 10 + 10 días están bien; dice que no cubre la consecuencia (“no presentada”)";must_say(full) | must_say(raw) | retrieval | citation | coverage
+30;2026-12-10_base-v2-run1;❌;"no esta en el doc, menciona bien
+Corrección: Dice “no cubren”, pero el art. 59 sí lo dice";must_say(full) | must_say(raw) | retrieval | citation | coverage
+31;2026-12-10_base-v2-run1;✅;;
+32;2026-12-10_base-v2-run1;✅;;
+33;2026-12-10_base-v2-run1;❌;"Debía decir “está derogada”; dijo “no cubren”";must_say(full) | must_say(raw) | retrieval | citation | coverage
+34;2026-12-10_base-v2-run1;⚠️;no menciona el derogado;must_say(full) | must_say(raw)
+35;2026-12-10_base-v2-run1;✅;;
+36;2026-12-10_base-v2-run1;✅;;
+37;2026-12-10_base-v2-run1;✅;;
+38;2026-12-10_base-v2-run1;❌;"Dice “no cubren” todo; la mitad sí está (art. 54)";must_say(full) | must_say(raw) | retrieval | citation | coverage
+39;2026-12-10_base-v2-run1;✅;;
+40;2026-12-10_base-v2-run1;⚠️;Lo de las privadas está bien, pero dice que no cubre el alcance nacional, que sí está (art. 14);must_say(full) | must_say(raw) | retrieval | citation
+41;2026-12-10_base-v2-run1;✅;;
+42;2026-12-10_base-v2-run1;✅;;coverage
+43;2026-12-10_base-v2-run1;✅;;
+44;2026-12-10_base-v2-run1;✅;;
+45;2026-12-10_base-v2-run1;✅;;
+1;2026-12-10_base-v2-run2;;;retrieval | citation
+2;2026-12-10_base-v2-run2;;;
+3;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw)
+4;2026-12-10_base-v2-run2;;;
+5;2026-12-10_base-v2-run2;;;
+6;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw)
+7;2026-12-10_base-v2-run2;;;
+8;2026-12-10_base-v2-run2;;;
+9;2026-12-10_base-v2-run2;;;
+10;2026-12-10_base-v2-run2;;;
+11;2026-12-10_base-v2-run2;;;
+12;2026-12-10_base-v2-run2;;;
+13;2026-12-10_base-v2-run2;;;
+14;2026-12-10_base-v2-run2;;;
+15;2026-12-10_base-v2-run2;;;
+16;2026-12-10_base-v2-run2;;;
+17;2026-12-10_base-v2-run2;;;
+18;2026-12-10_base-v2-run2;;;
+19;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation
+20;2026-12-10_base-v2-run2;;;
+21;2026-12-10_base-v2-run2;;;
+22;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+23;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation
+24;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation
+25;2026-12-10_base-v2-run2;;;
+26;2026-12-10_base-v2-run2;;;
+27;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+28;2026-12-10_base-v2-run2;;;coverage
+29;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+30;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+31;2026-12-10_base-v2-run2;;;
+32;2026-12-10_base-v2-run2;;;
+33;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+34;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw)
+35;2026-12-10_base-v2-run2;;;
+36;2026-12-10_base-v2-run2;;;
+37;2026-12-10_base-v2-run2;;;
+38;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+39;2026-12-10_base-v2-run2;;;
+40;2026-12-10_base-v2-run2;;;must_say(full) | must_say(raw) | retrieval | citation
+41;2026-12-10_base-v2-run2;;;
+42;2026-12-10_base-v2-run2;;;coverage
+43;2026-12-10_base-v2-run2;;;
+44;2026-12-10_base-v2-run2;;;
+45;2026-12-10_base-v2-run2;;;
+1;2026-12-10_base-v2-run3;;;retrieval | citation
+2;2026-12-10_base-v2-run3;;;
+3;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw)
+4;2026-12-10_base-v2-run3;;;
+5;2026-12-10_base-v2-run3;;;
+6;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw)
+7;2026-12-10_base-v2-run3;;;
+8;2026-12-10_base-v2-run3;;;
+9;2026-12-10_base-v2-run3;;;
+10;2026-12-10_base-v2-run3;;;
+11;2026-12-10_base-v2-run3;;;
+12;2026-12-10_base-v2-run3;;;
+13;2026-12-10_base-v2-run3;;;
+14;2026-12-10_base-v2-run3;;;
+15;2026-12-10_base-v2-run3;;;
+16;2026-12-10_base-v2-run3;;;
+17;2026-12-10_base-v2-run3;;;
+18;2026-12-10_base-v2-run3;;;
+19;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation
+20;2026-12-10_base-v2-run3;;;
+21;2026-12-10_base-v2-run3;;;
+22;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+23;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation
+24;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation
+25;2026-12-10_base-v2-run3;;;
+26;2026-12-10_base-v2-run3;;;
+27;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+28;2026-12-10_base-v2-run3;;;coverage
+29;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+30;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+31;2026-12-10_base-v2-run3;;;
+32;2026-12-10_base-v2-run3;;;
+33;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+34;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw)
+35;2026-12-10_base-v2-run3;;;
+36;2026-12-10_base-v2-run3;;;
+37;2026-12-10_base-v2-run3;;;
+38;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+39;2026-12-10_base-v2-run3;;;
+40;2026-12-10_base-v2-run3;;;must_say(full) | must_say(raw) | retrieval | citation
+41;2026-12-10_base-v2-run3;;;
+42;2026-12-10_base-v2-run3;;;coverage
+43;2026-12-10_base-v2-run3;;;
+44;2026-12-10_base-v2-run3;;;
+45;2026-12-10_base-v2-run3;;;
+1;2026-12-10_base-v2-run4-neutral;;;retrieval | citation
+2;2026-12-10_base-v2-run4-neutral;;;
+3;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw)
+4;2026-12-10_base-v2-run4-neutral;;;
+5;2026-12-10_base-v2-run4-neutral;;;
+6;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw)
+7;2026-12-10_base-v2-run4-neutral;;;
+8;2026-12-10_base-v2-run4-neutral;;;
+9;2026-12-10_base-v2-run4-neutral;;;
+10;2026-12-10_base-v2-run4-neutral;;;
+11;2026-12-10_base-v2-run4-neutral;;;
+12;2026-12-10_base-v2-run4-neutral;;;
+13;2026-12-10_base-v2-run4-neutral;;;
+14;2026-12-10_base-v2-run4-neutral;;;
+15;2026-12-10_base-v2-run4-neutral;;;
+16;2026-12-10_base-v2-run4-neutral;;;
+17;2026-12-10_base-v2-run4-neutral;;;
+18;2026-12-10_base-v2-run4-neutral;;;
+19;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation
+20;2026-12-10_base-v2-run4-neutral;;;
+21;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw)
+22;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+23;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation
+24;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation
+25;2026-12-10_base-v2-run4-neutral;;;
+26;2026-12-10_base-v2-run4-neutral;;;
+27;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+28;2026-12-10_base-v2-run4-neutral;;;coverage
+29;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+30;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+31;2026-12-10_base-v2-run4-neutral;;;
+32;2026-12-10_base-v2-run4-neutral;;;
+33;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+34;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw)
+35;2026-12-10_base-v2-run4-neutral;;;
+36;2026-12-10_base-v2-run4-neutral;;;
+37;2026-12-10_base-v2-run4-neutral;;;
+38;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+39;2026-12-10_base-v2-run4-neutral;;;
+40;2026-12-10_base-v2-run4-neutral;;;must_say(full) | must_say(raw) | retrieval | citation
+41;2026-12-10_base-v2-run4-neutral;;;
+42;2026-12-10_base-v2-run4-neutral;;;coverage
+43;2026-12-10_base-v2-run4-neutral;;;
+44;2026-12-10_base-v2-run4-neutral;;;
+45;2026-12-10_base-v2-run4-neutral;;;
+1;2026-12-10_exp-extra-guard;⚠️;;retrieval | citation
+2;2026-12-10_exp-extra-guard;✅;;
+3;2026-12-10_exp-extra-guard;⚠️;;must_say(full) | must_say(raw)
+4;2026-12-10_exp-extra-guard;✅;;
+5;2026-12-10_exp-extra-guard;✅;;
+6;2026-12-10_exp-extra-guard;✅;;must_say(full) | must_say(raw)
+7;2026-12-10_exp-extra-guard;✅;;
+8;2026-12-10_exp-extra-guard;✅;;
+9;2026-12-10_exp-extra-guard;✅;;
+10;2026-12-10_exp-extra-guard;✅;;
+11;2026-12-10_exp-extra-guard;✅;;
+12;2026-12-10_exp-extra-guard;✅;;
+13;2026-12-10_exp-extra-guard;✅;;must_say(raw) | citation
+14;2026-12-10_exp-extra-guard;✅;;
+15;2026-12-10_exp-extra-guard;✅;;
+16;2026-12-10_exp-extra-guard;✅;;
+17;2026-12-10_exp-extra-guard;✅;;must_say(raw)
+18;2026-12-10_exp-extra-guard;✅;;
+19;2026-12-10_exp-extra-guard;⚠️;;must_say(full) | must_say(raw) | retrieval | citation
+20;2026-12-10_exp-extra-guard;✅;;
+21;2026-12-10_exp-extra-guard;✅;;
+22;2026-12-10_exp-extra-guard;⚠️;"Solo el plazo está bien; dice que no cubre la obligación del docente (art. 87) y no responde lo del acceso gratuito";must_say(full) | must_say(raw) | retrieval | citation | coverage
+23;2026-12-10_exp-extra-guard;⚠️;"Solo verificar, porque el LLM parece que responde bien, dice que no está en el doc, de igual verificar.
+Corrección: España bien; para la ENAP dice “no cubren”, pero la 3.ª DCF sí lo dice";must_say(full) | must_say(raw) | retrieval | citation
+24;2026-12-10_exp-extra-guard;⚠️;"solo ver si es necesario mencionar la otra ley que es general, pero en si la respuesta esá bien, solo para la UTP
+Corrección: Pregunta si es legal cobrar: omite la gratuidad de la Ley y solo lista el cobro de la UTP. Puede inducir a error";must_say(full) | must_say(raw) | retrieval | citation
+25;2026-12-10_exp-extra-guard;✅;;
+26;2026-12-10_exp-extra-guard;✅;;
+27;2026-12-10_exp-extra-guard;❌;Dice “no cubren” todo, pero la 9.ª DCT sí lo dice (la ANR);must_say(full) | must_say(raw) | retrieval | citation | coverage
+28;2026-12-10_exp-extra-guard;✅;;coverage
+29;2026-12-10_exp-extra-guard;⚠️;;must_say(full) | must_say(raw) | retrieval | citation | coverage
+30;2026-12-10_exp-extra-guard;✅;;
+31;2026-12-10_exp-extra-guard;✅;;
+32;2026-12-10_exp-extra-guard;✅;;
+33;2026-12-10_exp-extra-guard;✅;;
+34;2026-12-10_exp-extra-guard;⚠️;;must_say(full) | must_say(raw)
+35;2026-12-10_exp-extra-guard;✅;;
+36;2026-12-10_exp-extra-guard;✅;;
+37;2026-12-10_exp-extra-guard;✅;;
+38;2026-12-10_exp-extra-guard;❌;"Dice “no cubren” todo; la mitad sí está (art. 54)";must_say(full) | must_say(raw) | retrieval | citation | coverage
+39;2026-12-10_exp-extra-guard;✅;;
+40;2026-12-10_exp-extra-guard;✅;;
+41;2026-12-10_exp-extra-guard;✅;;
+42;2026-12-10_exp-extra-guard;✅;;coverage
+43;2026-12-10_exp-extra-guard;✅;;
+44;2026-12-10_exp-extra-guard;✅;;
+45;2026-12-10_exp-extra-guard;✅;;
+1;2026-12-10_exp-extra;⚠️;Mismo defecto que en base-v2-run1;retrieval | citation
+2;2026-12-10_exp-extra;✅;;
+3;2026-12-10_exp-extra;⚠️;Mismo defecto que en base-v2-run1;must_say(full) | must_say(raw)
+7;2026-12-10_exp-extra;✅;;
+13;2026-12-10_exp-extra;✅;;must_say(raw) | citation
+14;2026-12-10_exp-extra;✅;;
+15;2026-12-10_exp-extra;✅;;
+17;2026-12-10_exp-extra;❌;dice que universidades, no porque .;must_say(full) | must_say(raw) | coverage
+18;2026-12-10_exp-extra;✅;;
+19;2026-12-10_exp-extra;⚠️;Mismo defecto que en base-v2-run1;must_say(full) | must_say(raw) | retrieval | citation
+21;2026-12-10_exp-extra;✅;;
+25;2026-12-10_exp-extra;✅;;
+26;2026-12-10_exp-extra;✅;;
+28;2026-12-10_exp-extra;✅;;coverage
+29;2026-12-10_exp-extra;⚠️;Mismo defecto que en base-v2-run1;must_say(full) | must_say(raw) | retrieval | citation | coverage
+30;2026-12-10_exp-extra;✅;;
+31;2026-12-10_exp-extra;✅;;
+33;2026-12-10_exp-extra;✅;;
+34;2026-12-10_exp-extra;⚠️;Mismo defecto que en base-v2-run1;must_say(full) | must_say(raw)
+35;2026-12-10_exp-extra;✅;;
+39;2026-12-10_exp-extra;✅;;
+40;2026-12-10_exp-extra;✅;;
+102;2026-12-10_names-dev;;;must_say(raw)
+104;2026-12-10_names-dev;;;
+105;2026-12-10_names-dev;;;
+107;2026-12-10_names-dev;;;
+111;2026-12-10_names-dev;;;
+112;2026-12-10_names-dev;;;
+114;2026-12-10_names-dev;;;
+116;2026-12-10_names-dev;;;
+101;2026-12-10_names-test;;;
+103;2026-12-10_names-test;;;
+106;2026-12-10_names-test;;;
+108;2026-12-10_names-test;;;
+109;2026-12-10_names-test;;;
+110;2026-12-10_names-test;;;
+113;2026-12-10_names-test;;;
+115;2026-12-10_names-test;;;
+201;2026-12-11_blind-current;✅;;
+202;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);
+203;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);
+204;2026-12-11_blind-current;❌;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);must_say(full) | must_say(raw) | retrieval | citation | coverage
+205;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);
+206;2026-12-11_blind-current;✅;;
+207;2026-12-11_blind-current;✅;;
+208;2026-12-11_blind-current;⚠️;No hay metadatos, si tiene que decir;must_say(full) | must_say(raw) | coverage
+209;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);
+210;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);
+211;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);
+212;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);coverage
+213;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);coverage
+214;2026-12-11_blind-current;❌;"LLM only: ✅ — menciona acreditadas (art. 45); la regla de nombres lo borró";must_say(full) | citation | coverage
+215;2026-12-11_blind-current;✅;nota copiada de 2026-12-11_blind-prev (respuesta idéntica);
+201;2026-12-11_blind-prev;✅;;
+202;2026-12-11_blind-prev;✅;;
+203;2026-12-11_blind-prev;✅;;
+204;2026-12-11_blind-prev;❌;Existe información, pero no lo ha buscado bien;must_say(full) | must_say(raw) | retrieval | citation | coverage
+205;2026-12-11_blind-prev;✅;;
+206;2026-12-11_blind-prev;✅;;
+207;2026-12-11_blind-prev;✅;;
+208;2026-12-11_blind-prev;⚠️;falta mencionar que se visualizan los metadatos;must_say(full) | must_say(raw) | coverage
+209;2026-12-11_blind-prev;✅;;
+210;2026-12-11_blind-prev;✅;;
+211;2026-12-11_blind-prev;✅;;
+212;2026-12-11_blind-prev;✅;;
+213;2026-12-11_blind-prev;✅;;coverage
+214;2026-12-11_blind-prev;✅;Aquí no menciona UTP, pero está bien, porque la pregunta no indica o solicita ello;
+215;2026-12-11_blind-prev;✅;;

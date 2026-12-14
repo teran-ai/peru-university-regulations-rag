@@ -14,7 +14,8 @@
     python -m eval.run --rerank on --enrich embed --retrieval-only --label exp-enrich-v2   # no LLM: sources and ranks
 
 Writes eval/runs/<date>_<label>.jsonl (everything, not versioned) and eval/results/<date>_<label>.xlsx (sheets
-"results" and "summary", versioned). The summary is split into v1 (rows 1–18, the ones the system was tuned on),
+"results" and "summary", not versioned: they quote the regulations; eval.export_verdicts copies the grades to
+eval/results/verdicts.csv). The summary is split into v1 (rows 1–18, the ones the system was tuned on),
 v2-nuevas (rows 19–45) and total, then by type. A question with a failed check is asked again in the SAME configuration
 (--repeats times) to see whether the LLM varies. No verdict is computed: the xlsx has empty "verdict" and
 "comment" columns for the manual review.

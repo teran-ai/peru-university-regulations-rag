@@ -102,6 +102,9 @@ in [`eval/experiments.csv`](eval/experiments.csv), and the graded runs in `eval/
 ```
 
 Both write an `.xlsx` to `eval/results/`; the first one has an empty `verdict` column for the manual grade.
+The `.xlsx` are not versioned because they quote the regulations at length: `.venv/Scripts/python -m eval.export_verdicts`
+copies the grades of every run (id, run, verdict, comment, checks_failed) to
+[`eval/results/verdicts.csv`](eval/results/verdicts.csv), which is.
 
 ## Installation
 
