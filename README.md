@@ -94,6 +94,10 @@ required terms) only guide the review. Results of the current default configurat
   of its modes beat the baseline) and the names guard. Query rewriting, the rules, enrichment v2 and the guard remain
   as switched-off options.
 
+What I discarded and why, in a short [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7538257088913764352/) (in Spanish):
+
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7538257088913764352/"><img src="docs/img/linkedin-post.png" alt="LinkedIn post image: what I learned from what I discarded. 13 of 15 correct on the blind set, 34 of 45 on the development set; reranker and cap per document kept; query rewriting discarded." width="360"></a>
+
 The questions and grading rules are in [`eval/README.md`](eval/README.md), every experiment with its before and after
 in [`eval/experiments.csv`](eval/experiments.csv), and the graded runs in `eval/results/`. To run the evaluation:
 

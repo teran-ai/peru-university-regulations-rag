@@ -99,6 +99,10 @@ citadas, términos obligatorios) solo orientan la revisión. Resultados de la co
   contextual de los fragmentos (ninguno de sus modos superó la línea base) y la regla de nombres. La reescritura, las
   reglas, el enriquecimiento v2 y la regla de nombres quedan como opciones apagadas.
 
+Lo que descarté y por qué, en un [post breve de LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7538257088913764352/):
+
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7538257088913764352/"><img src="docs/img/linkedin-post.png" alt="Imagen del post de LinkedIn: lo que más me enseñó fue lo que descarté. 13 de 15 correctas en el set ciego y 34 de 45 en el de desarrollo; se conservan el reranker y el tope por documento; se descarta la reescritura de la consulta." width="360"></a>
+
 Las preguntas y las reglas de calificación están en [`eval/README.md`](eval/README.md); cada experimento, con su antes
 y después, en [`eval/experiments.csv`](eval/experiments.csv), y las corridas calificadas, en `eval/results/`. Para correr
 la evaluación:
