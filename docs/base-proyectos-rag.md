@@ -7,6 +7,8 @@ próximo: decisiones y su porqué, errores y su arreglo, prompts y checklists.
 - **Parte II (07/12 – 14/12):** este repo, sobre normas en PDF. Los números `#N` son filas de `eval/questions.csv`.
 - **Detalle:** [`log.md`](log.md) (cada experimento), [`playbook.es.md`](playbook.es.md) (método),
   [ADR 0001](adr/0001-static-demo-with-pregenerated-answers.md) (demo estática).
+- **Siguiente RAG (PDF escaneados, columnas y tablas):**
+  [playbook de sunat-hard-pdfs-rag](https://github.com/teran-ai/sunat-hard-pdfs-rag/blob/main/docs/playbook.es.md) (repo privado).
 
 **Sobre los prompts.** Son el texto literal que se envió, erratas incluidas, sacado de las sesiones de trabajo. Lo que
 va entre `‹ ›` sustituye nombres o datos que no se publican, o resume un fragmento omitido. Los pocos que no se conservan
